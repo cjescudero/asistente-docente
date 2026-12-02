@@ -1,5 +1,9 @@
 # Historial
 
+## 0.16.1
+
+- La inicialización propone el árbol numerado completo para nuevos cursos en español. Incluye «Alumnado» y «Salidas de campo» directamente en «02 Organización del curso» y conserva la selección expresa de fuentes para el Mapa docente.
+
 ## 0.16.0
 
 - Nueva skill «Inglés técnico claro / Plain Technical English», inspirada directamente en ASD-STE100. Se puede pedir por separado o al crear materiales con otra skill.

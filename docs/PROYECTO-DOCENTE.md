@@ -12,7 +12,30 @@ Abre la carpeta del curso y pide **«Inicia mi proyecto docente»** o **«Adapta
 
 En un curso vacío se crean los tres primeros espacios, la carpeta de gestión y `AGENTS.md`. En un curso existente, se pueden asignar por ejemplo «Temas» y «Laboratorio» al primero y «Producción» al segundo. Las raíces deben ser carpetas independientes dentro del curso. Los archivos sueltos en la raíz conservan su ubicación. Si deben quedar dentro de un espacio, el agente propone una carpeta raíz que los abarque o un traslado que el docente pueda aprobar. Los espacios definen el destino y el tratamiento de los archivos. Los permisos siguen correspondiendo al sistema de almacenamiento. El agente conserva las instrucciones del profesor y consulta los conflictos antes de modificarlas. `.agents/` solo se necesita si el curso utiliza recursos específicos.
 
-En la estructura propuesta, «Alumnado» y «Salidas de campo» son carpetas de uso docente reservado situadas directamente en `02 Organización del curso/`. «Alumnado» reúne listados, informes de la oficina de apoyo a la diversidad (ADI) y documentación similar sobre las circunstancias del alumnado. Ambas carpetas quedan fuera de las fuentes del Mapa docente.
+## Propuesta de estructura numerada en español
+
+Presenta este árbol completo al proponer una estructura nueva en español o cuando el docente pida organizar un curso con el esquema numerado. En un curso existente, compara primero el árbol actual y conserva las rutas que el docente quiera mantener. Pide aprobación de cada traslado de originales.
+
+```text
+01 Material docente/
+  Teoria/
+  Practicas/
+  Ejercicios/
+  Trabajos/
+02 Organización del curso/
+  Alumnado/
+  Salidas de campo/
+03 Material generado por IA/
+04 Entregas/
+05 Anotaciones durante el curso/
+06 Referencias/
+07 Archivo docente/
+Archivos de gestión del proyecto/
+```
+
+Asigna «01 Material docente» a fuentes, «03 Material generado por IA» a producción, «04 Entregas» a entregas y «05 Anotaciones durante el curso» a notas. Para el Mapa docente, propone únicamente `Teoria/`, `Practicas/` y `Ejercicios/` dentro de «01 Material docente». Requiere la selección expresa del docente y conserva las exclusiones vigentes. «Trabajos» queda fuera de esta propuesta de fuentes.
+
+«Alumnado» y «Salidas de campo» son de uso docente reservado. En «Alumnado» se guardan los listados, los informes de la oficina de apoyo a la diversidad (ADI) y documentación similar. Ambas carpetas son hijas directas de «02 Organización del curso» y se excluyen del catálogo y del Mapa docente. Los permisos de acceso se gestionan en el almacenamiento.
 
 ## Guardar ideas y borradores del profesor
 
