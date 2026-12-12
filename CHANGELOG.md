@@ -1,5 +1,10 @@
 # Historial
 
+## 0.18.2
+
+- Los comentarios de evaluación comienzan con un logro comprobado y siguen el orden de los ejercicios. Cada observación explica una sola cuestión con la evidencia, la interpretación correcta y su fundamento.
+- El asistente distingue errores, omisiones, contradicciones e imprecisiones de terminología o unidades. En Moodle mantiene un párrafo y numera las observaciones cuando hay varias. La revisión de redacción conserva las calificaciones.
+
 ## 0.18.1
 
 - Al crear o actualizar el CSV acumulativo, el plugin omite la columna «Última descarga de este curso». Así se evita que Moodle rechace una fecha de exportación vacía. Se conservan las calificaciones, los comentarios y el orden de las demás columnas. La auditoría identifica la columna excluida y mantiene la huella de las cabeceras originales.

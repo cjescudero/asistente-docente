@@ -38,7 +38,7 @@ Una entrega ausente, ilegible o pendiente nunca se convierte en un cero. Una cor
 
 ## Libro acumulativo
 
-Cada actividad tiene una única corrección vigente. Al pedir una nueva corrección, partir de los originales y evaluar sin consultar ni conservar los resultados anteriores de esa actividad, salvo petición expresa. Al editar solo los comentarios, mantener las notas y las evidencias actuales. Numerar los temas dentro del párrafo y explicar cada observación junto a la evidencia concreta.
+Cada actividad tiene una única corrección vigente. Al pedir una nueva corrección, partir de los originales y evaluar sin consultar ni conservar los resultados anteriores de esa actividad, salvo petición expresa. Al editar solo los comentarios, mantener las notas y las evidencias actuales. Seguir la [guía del comentario individual](../skills/actividades-evaluacion/references/evaluacion.md#comentario-informativo-en-moodle). El agente redacta la explicación con las evidencias del trabajo. La utilidad conserva ese contenido al exportarlo en una línea.
 
 La utilidad separa tres fuentes.
 

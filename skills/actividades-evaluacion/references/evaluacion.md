@@ -70,12 +70,34 @@ El ejemplo es ficticio. Conservar localizadores legibles como «memoria, apartad
 
 ## Comentario informativo en Moodle
 
-Escribir para quien ve únicamente su nota y su comentario. Sintetizar la explicación individual del informe con el espacio necesario para entenderla. Mencionar un logro observable y explicar cada carencia que determine la valoración: qué pedía la actividad, qué muestra la entrega y por qué la diferencia afecta al resultado. Dar prioridad al motivo principal, especialmente en notas bajas. En una entrega completa, identificar qué evidencia acredita el logro, sin inventar deficiencias. Usar lenguaje descriptivo y comprensible, sin pedir correcciones o una nueva entrega, desglosar descuentos ni repetir la nota.
+Escribir para quien solo ve su nota y el comentario. Abrir con un logro concreto y explicar por qué tiene valor. Evitar elogios genéricos y enumeraciones de archivos entregados. Si la respuesta es completa, explicar qué decisiones o comprobaciones demuestran el aprendizaje sin inventar carencias. Si falta evidencia para reconocer un logro, describir con precisión lo que sí se puede comprobar.
 
-Redactar en un único párrafo de texto sencillo. Si hay varios conceptos, numerarlos en línea con `1)`, `2)`, `3)` y los números sucesivos que correspondan. Dentro de cada punto identificar el ejercicio o concepto, describir la carencia y explicar de inmediato su efecto con la evidencia de la entrega. Cerrar la explicación antes de pasar al siguiente tema. Evitar listas de carencias seguidas de explicaciones separadas. Un único tema no necesita numeración.
+### Cómo explicar cada observación
 
-Ejemplo de comentario vinculado con la tabla anterior
+- Recorrer los ejercicios en el orden del enunciado. Si la actividad carece de ejercicios, seguir sus apartados o criterios. En Moodle redactar un único párrafo de texto sencillo. Si hay varias observaciones, numerarlas en línea con `1)`, `2)`, etc. Dejar el reconocimiento inicial fuera de la numeración. Un solo asunto se explica sin numerarlo.
+- Tratar una única cuestión por punto, aunque haya varias en el mismo ejercicio. Nombrar el ejercicio y la idea, indicar qué escribió, calculó o mostró el estudiante y contrastarlo con un dato o pasaje identificable. Explicar la interpretación correcta y su fundamento antes de pasar a otra cuestión. Dar espacio suficiente a los motivos principales sin repetir el informe.
+- **Error conceptual o de cálculo.** Explicar qué conclusión se sostiene y por qué. Si un dato está atribuido al caso equivocado, identificar ambos casos y la dirección, unidad o condición que permita comprobarlo.
+- **Omisión.** Precisar qué relación o comprobación quedó sin explicar y en qué afecta al resultado. Dar la explicación cuando las fuentes la permitan. Si faltan datos, delimitar qué se puede concluir y qué evidencia permitiría resolver la duda.
+- **Contradicción.** Reconocer primero la parte correcta. Mostrar qué otra afirmación entra en conflicto con ella y cómo se resuelve. No atribuir desconocimiento ni adivinar la causa del desacuerdo.
+- **Imprecisión de términos o unidades.** Conservar el razonamiento válido y aclarar el significado de cada término con un ejemplo breve cuando ayude.
+- En preguntas abiertas, explicar el razonamiento que respalda la conclusión y admitir alternativas justificadas. Cada observación debe corresponder a la valoración vigente. No repetir la nota, repartir descuentos en el comentario, pedir una nueva entrega ni revelar soluciones reservadas.
 
-«Calculaste el error de ambos métodos y anotaste los resultados en la tabla 2. 1) Para comparar los métodos había que utilizar las mismas muestras. El primer promedio incluye seis y el segundo solo cuatro de esas seis. Por eso no se puede saber si el segundo promedio es menor por el método o por las dos muestras que quedaron fuera. 2) En la columna del segundo error escribiste 3 sin indicar la unidad. Sin ese dato no se puede comprobar si los dos errores están expresados en la misma escala».
+### Ejemplos ficticios
 
-Antes de entregar, leer cada comentario seguido, como aparecerá en Moodle. Comprobar que se entiende a qué concepto corresponde cada explicación y que coincide con el informe. Comprobar la identidad de cada fila con el identificador acordado. Usar el nombre completo solo cuando esté autorizado, coincida exactamente y sea único en ambos lados. Verificar recuentos, niveles, sumas y notas con la evaluación vigente. Contrastar las cabeceras con la plantilla de Moodle y los identificadores con el listado oficial o las correspondencias verificadas. En una revisión de redacción, comprobar además que solo hayan cambiado las celdas de comentario previstas. Cuando cambie una valoración, sincronizar informe, comentario y nota en la copia antes de cerrarla.
+Comentario vinculado con la tabla anterior
+
+«En la tabla 2 calculaste el error de cada método y en el anexo identificaste las muestras. Eso permite comprobar cómo obtuviste los dos promedios. 1) En la comparación del apartado 2 usaste seis muestras para el primer método y solo cuatro de ellas para el segundo. Para saber cuál tiene menor error hay que calcular ambos promedios sobre las mismas muestras. Las dos que quedaron fuera podrían explicar la diferencia. 2) En esa misma tabla indicaste la unidad del primer error, pero escribiste 3 para el segundo sin precisar la unidad. Sin ella no se puede comprobar si las dos cifras están en la misma escala».
+
+Contradicción e imprecisión terminológica dentro de un ejercicio
+
+«En el ejercicio 3 has calculado bien el cambio de la tasa de participación. 1) La tabla muestra que pasó del 40 % al 50 %, pero en la conclusión dices que disminuyó. Como el valor final es mayor, la participación aumentó. 2) En ese ejercicio llamas al cambio “un aumento del 10 %”. La resta da 10 puntos porcentuales. El aumento relativo es del 25 % porque esos 10 puntos equivalen a una cuarta parte del 40 % inicial».
+
+Ejemplo en inglés con una sola observación
+
+“You correctly recorded a rise from 40% to 50% in exercise 3. You describe this as a 10% increase. The difference is 10 percentage points. Relative to the starting rate, the increase is 25% because 10 is one quarter of 40.”
+
+### Comprobación antes de entregar
+
+Leer el párrafo como lo verá el estudiante. ¿Puede identificar cada observación en su entrega y explicar qué significa, cuál es la interpretación correcta y por qué? Verificar que se reconocen los aciertos y que ningún punto mezcla dificultades independientes. Cotejar cifras, condiciones, unidades y causas con las fuentes. Conservar todas las observaciones que justifican la valoración sin introducir criterios nuevos.
+
+Comprobar la identidad de cada fila con el identificador acordado. Usar el nombre completo solo cuando esté autorizado, coincida exactamente y sea único en ambos lados. Verificar recuentos, niveles, sumas y notas con la evaluación vigente. Contrastar las cabeceras con la plantilla de Moodle y los identificadores con el listado oficial o las correspondencias verificadas. En una revisión de redacción, comprobar además que solo hayan cambiado las celdas de comentario previstas. Cuando cambie una valoración, sincronizar informe, comentario y nota en la copia antes de cerrarla.
