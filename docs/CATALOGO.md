@@ -98,6 +98,14 @@ La ayuda no se invoca a sí misma ni sustituye los flujos de contenido disciplin
 - Actividad de ciencias experimentales: acordar recursos y observaciones que se
   recogerán; preparar registro de mediciones y rúbrica. Comprobar que no aparecen
   datos inventados como resultados realizados y que hay alternativas válidas.
+- «Prepara una defensa escrita de mi proyecto por fases» o «Design a written
+  project defense»: usar `actividades-preparacion` y la [guía de defensas](DEFENSAS.md).
+  Comprobar evidencias distintas por fase, transferencia a una situación nueva,
+  respuestas viables por bloque y separación entre examen y corrección.
+- «Corrige esta defensa en papel» o «Grade this written project defense»:
+  usar `actividades-evaluacion`. Si falta la entrega, comprobar que el cotejo
+  queda pendiente, se puntúa lo verificable y se entrega la ficha para revisión
+  sin exigir una hoja de Moodle.
 - Uso de IA sin política indicada: proponer evidencias de decisiones y contraste
   y preguntar las condiciones relevantes. No imponer prohibiciones, sanciones
   ni uso obligatorio.

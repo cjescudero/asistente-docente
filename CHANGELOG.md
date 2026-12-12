@@ -1,5 +1,11 @@
 # Historial
 
+## 0.18.0
+
+- El asistente prepara defensas escritas de prácticas con preguntas comunes y evidencias elegidas por cada estudiante. Distingue las fases de un proyecto, relaciona las observaciones con la teoría y plantea cómo comprobar una predicción en una situación nueva.
+- Para ajustar el examen al tiempo disponible, estima la duración de cada bloque con respuestas de máxima puntuación. En papel deja espacio para contestar y separa el ejemplar resuelto del enunciado.
+- El profesor y el asistente comparten una rúbrica y una ficha de corrección. Distinguen el dominio de la entrega de la competencia demostrada, justifican el crédito parcial y dejan pendientes los indicadores que aún requieren comprobación. Se puede corregir sin una hoja de Moodle.
+
 ## 0.17.0
 
 - El libro de Moodle en Excel aporta solo las cabeceras. Un listado independiente identifica al alumnado. Cada actividad tiene su CSV y el curso conserva un único acumulado con las demás calificaciones.

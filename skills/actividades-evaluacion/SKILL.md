@@ -1,6 +1,6 @@
 ---
 name: actividades-evaluacion
-description: "Evaluar actividades, trabajos, informes o notebooks descargados de Moodle con su enunciado, rúbrica y resolución disponibles; generar puntuaciones justificadas y feedback en un CSV para importar en Moodle. No usar para crear materiales, procesar cuestionarios ofuscados ni atribuir uso de IA sin pruebas. Evaluate submissions against the assignment brief and rubric and prepare Moodle grades and individual feedback. E.g. “Grade these submissions.”"
+description: "Corregir defensas escritas de prácticas, exámenes abiertos sobre entregas, trabajos, informes o notebooks con su enunciado, rúbrica y resolución disponibles. Justificar puntuaciones y preparar feedback en CSV cuando el destino sea Moodle. No usar para crear materiales, procesar cuestionarios ofuscados ni atribuir uso de IA sin pruebas. Grade written project defenses and evaluate submissions against the assignment brief and rubric and prepare Moodle grades and individual feedback. E.g. “Grade these submissions.”"
 ---
 
 # Actividades: evaluación
@@ -54,6 +54,15 @@ y la regla docente para repartir la calificación. Examinar solo el lote solicit
 
 Si no existe rúbrica suficiente, proponer criterios antes de asignar calificaciones definitivas. Se puede avanzar con un análisis cualitativo explícitamente provisional. Usar la [referencia de evaluación](references/evaluacion.md) para extracción, evidencias y casos ambiguos.
 
+## Defensa escrita de prácticas
+
+Al corregir un examen abierto sobre una entrega, aplicar la
+[guía de defensas escritas](../../docs/DEFENSAS.md) y la rúbrica de la versión
+examinada. Registrar las evidencias del examen y los cotejos que exija cada
+indicador. Presentar los puntos y las decisiones pendientes para revisión
+docente. Si se pide preparar la rúbrica sin corregir exámenes, usar
+[preparación de actividades](../actividades-preparacion/SKILL.md).
+
 ## Formato de entrada y entrega para Moodle
 
 Entregar un CSV importable con las notas y el feedback cuando el destino sea Moodle. Preparar un Excel adicional únicamente si el docente lo pide para revisión.
@@ -63,6 +72,10 @@ La hoja sin conexión de una tarea
 usa su propio identificador de participante.
 
 ## Flujo
+
+Para una defensa sin exportación, aplicar los pasos 1–5 a los materiales disponibles
+y entregar la valoración, el registro y las incidencias. Omitir las operaciones
+sobre hojas, perfiles, columnas y CSV en ese caso.
 
 1. Inventariar las entregas y la exportación Moodle elegida: hoja de calificación sin conexión de una tarea o CSV del libro de calificaciones. Distinguir su identificador de participante del ID de usuario; no intercambiarlos. Resolver correspondencias con archivos explícitos cuando proceda. Separar ausencias, archivos ilegibles y entregas válidas; una falla de extracción no es una respuesta incorrecta.
 2. Leer contenido y anexos pertinentes. En notebooks, examinar texto, código y salidas; no ejecutar automáticamente código de estudiantes. Una respuesta puede estar en un bloque de código o junto al texto de la pregunta.
