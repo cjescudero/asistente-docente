@@ -1,5 +1,10 @@
 # Historial
 
+## 0.18.3
+
+- El libro acumulativo de Moodle y las carpetas de cada actividad se guardan en `Correcciones/`. Si el curso ya utiliza `Corrección/`, renombra esa carpeta con todo su contenido antes de exportar.
+- Si el acumulado ya existe en la otra ruta, la exportación se detiene antes de crear un duplicado. Las hojas de calificación sin conexión mantienen la carpeta `correccion/` de cada lote.
+
 ## 0.18.2
 
 - Los comentarios de evaluación comienzan con un logro comprobado y siguen el orden de los ejercicios. Cada observación explica una sola cuestión con la evidencia, la interpretación correcta y su fundamento.

@@ -17,7 +17,7 @@ de IA.
    y prepara la hoja de Moodle con notas y feedback».
    El agente identifica los criterios disponibles; si faltan, presenta una
    propuesta antes de calcular notas definitivas.
-4. Revisa las evidencias, las notas, los comentarios y las incidencias en la carpeta de la actividad. Para el libro, consulta el acumulado de Corrección.
+4. Revisa las evidencias, las notas, los comentarios y las incidencias en la carpeta de la actividad. Para el libro, consulta el acumulado de `Correcciones/`.
 5. Importa manualmente el CSV de la actividad. Comprueba en la vista previa los identificadores y las dos columnas de destino.
 
 El agente prepara el perfil de columnas y la evaluación estructurada; el profesor
@@ -46,17 +46,19 @@ La utilidad separa tres fuentes.
 - **Listado oficial.** Usar XLSX o CSV independiente. Incluir en `identity_columns` los encabezados de identificación compartidos, en particular el identificador de cruce. Las columnas vacías de institución y departamento se conservan. Si hace falta, preparar un listado independiente con correspondencias verificadas. En ausencia de listado, un acumulado ya verificado puede aportar las identidades para una plantilla XLSX. Nunca deducir altas desde la plantilla.
 - **Resultados vigentes.** Combinar en el acumulado únicamente las columnas de otras actividades con la valoración ya calculada. Conservar campos ajenos por nombre de columna e identificador exacto. Los campos nuevos sin fuente quedan vacíos. Antes de migrar una colección antigua de CSV, verificar sus cabeceras e identificadores, resolver discrepancias y consolidar las columnas ajenas a la nueva evaluación. No copiar filas del Excel.
 
+Si el curso ya tiene un acumulado en `Corrección/`, conservarlo junto con las carpetas de las actividades al renombrar la carpeta a `Correcciones/`. Si ambas rutas contienen resultados, consultar al docente antes de combinar o sustituir archivos. Evitar crear un segundo acumulado.
+
 Ejemplo de uso con los archivos del curso. En el ejemplo de configuración cambiar `profile` a `gradebook` y añadir los campos `"activity_label": "práctica 4"` e `"identity_columns": ["Nombre", "Apellido(s)", "Número de ID", "Institución", "Departamento", "Dirección de correo"]`. Declarar `identifier_column`, `grade_column` y `feedback_column` con los encabezados exactos de la plantilla para la actividad. Confirmar que la pareja corresponde al mismo elemento. Usar `template_sheet` o `roster_sheet` si hay varias hojas, y `roster_delimiter` cuando sea necesario para un listado CSV.
 
 ```sh
 python "$ASISTENTE_DOCENTE/scripts/docencia.py" export-grades evaluacion.json \
   --input "Entregas/Calificaciones.xlsx" --roster "Alumnado/Lista.xlsx" \
-  --config perfil-moodle.json --output "Entregas/Corrección/Práctica 4"
+  --config perfil-moodle.json --output "Entregas/Correcciones/Práctica 4"
 ```
 
 En Python, pasar el listado mediante `roster_path` a `export_grades`. Para usar una plantilla CSV, indicar también el listado y el delimitador de la plantilla. No usar filtros por fila de actividad o convocatoria con este libro por columnas. La carpeta de salida identifica una actividad y la carpeta superior reúne las actividades del mismo libro. En cursos con varias convocatorias, mantener separados los libros y resultados de cada convocatoria.
 
-- `Corrección/Calificaciones y comentarios de todas las entregas.csv` conserva el orden y las columnas de la plantilla salvo el campo técnico «Última descarga de este curso» (en inglés, «Last downloaded from this course»). Moodle valida esa fecha incluso si se ignora en la asignación. Omitirla también al actualizar acumulados anteriores. La auditoría conserva la huella de las cabeceras originales y registra la columna excluida. El CSV individual `Corrección/Práctica 4/Calificaciones y comentarios de la práctica 4.csv` contiene la identificación y la pareja de nota y comentario. Se escriben en UTF-8 con BOM, coma y el formato decimal del perfil.
+- `Correcciones/Calificaciones y comentarios de todas las entregas.csv` conserva el orden y las columnas de la plantilla salvo el campo técnico «Última descarga de este curso» (en inglés, «Last downloaded from this course»). Moodle valida esa fecha incluso si se ignora en la asignación. Omitirla también al actualizar acumulados anteriores. La auditoría conserva la huella de las cabeceras originales y registra la columna excluida. El CSV individual `Correcciones/Práctica 4/Calificaciones y comentarios de la práctica 4.csv` contiene la identificación y la pareja de nota y comentario. Se escriben en UTF-8 con BOM, coma y el formato decimal del perfil.
 - `grading-report.json` contiene las evidencias y la auditoría vigente. La evaluación parte de campos de nota y comentario vacíos. Las huellas de los CSV reflejan la exportación del momento. El acumulado cambia cuando se corrige otra actividad.
 - Se permiten nuevas columnas, reordenaciones y altas identificadas. Ante columnas con datos que se perderían, bajas, duplicados, discrepancias de identidad o una actividad sin cobertura suficiente, detener la sustitución y consultar al profesor. Incluir estados explícitos para ausencias o entregas pendientes, con celdas vacías en la nueva corrección. Un error devuelve `blocked` con incidencias y conserva la última salida válida.
 - Verificar los informes y ambos CSV antes de cerrar la entrega. Sustituir solo derivados reconocidos de la misma actividad. No dejar carpetas fechadas, duplicados ni archivos antiguos salvo petición expresa. Para la vía CSV independiente, generar en una zona temporal y sustituir solo los derivados validados.

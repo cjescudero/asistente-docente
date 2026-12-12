@@ -31,6 +31,7 @@ class CourseSpacesTests(unittest.TestCase):
                          {"AGENTS.md", MANAGEMENT_DIR, *(v[0] for v in DEFAULT_SPACES.values())})
         self.assertEqual(load_project(self.root)["spaces"], DEFAULT_SPACES)
         self.assertEqual(find_project(self.root / "Entregas"), self.root)
+        self.assertIn("`Correcciones/`", (self.root / "AGENTS.md").read_text(encoding="utf-8"))
         folder = self.root / MANAGEMENT_DIR
         if sys.platform == "darwin":
             self.assertTrue(folder.stat().st_flags & stat.UF_HIDDEN)

@@ -39,7 +39,7 @@ feedback, e indica las incidencias». No necesitas preparar archivos JSON.
 
 ## Qué recibirás
 
-Para el libro, el CSV acumulado estará en `Corrección/` y la evaluación, el CSV individual y la auditoría en una única carpeta por actividad. Una nueva corrección parte de cero y sustituye la anterior una vez comprobada, salvo petición expresa. Para la hoja sin conexión, se usará `correccion/` del lote.
+Para el libro, el CSV acumulado estará en `Correcciones/` y la evaluación, el CSV individual y la auditoría en una única carpeta por actividad. Una nueva corrección parte de cero y sustituye la anterior una vez comprobada, salvo petición expresa. Para la hoja sin conexión, se usará `correccion/` del lote.
 Los archivos originales de `recibidos/` se conservan. Los casos ausentes,
 ilegibles o pendientes no reciben un cero automático; las correspondencias
 ambiguas deben resolverse antes de exportar.

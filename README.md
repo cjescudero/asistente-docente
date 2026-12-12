@@ -137,7 +137,7 @@ con el mismo nombre en el espacio de entregas. Allí colocarás los trabajos en
 `recibidos/entregas/` y el CSV original de Moodle en `recibidos/`. Al pedir la
 corrección, consulta el enunciado y la rúbrica de la actividad y entrega una copia
 con notas y feedback en `correccion/`. Cada lote incluye un LEEME con los pasos.
-Para el [libro acumulativo](docs/CALIFICACIONES.md#libro-acumulativo), solo se usan las cabeceras del Excel junto con un listado independiente. El CSV del curso queda en `Corrección/`, con una sola carpeta de resultados vigentes por actividad. Una nueva corrección parte de cero.
+Para el [libro acumulativo](docs/CALIFICACIONES.md#libro-acumulativo), solo se usan las cabeceras del Excel junto con un listado independiente. El CSV del curso queda en `Correcciones/`, con una sola carpeta de resultados vigentes por actividad. Una nueva corrección parte de cero.
 Las importaciones en Moodle son manuales. También puedes pedir apuntes,
 infografías y diapositivas visuales individuales. La skill de infografías trabaja en formato de imagen.
 

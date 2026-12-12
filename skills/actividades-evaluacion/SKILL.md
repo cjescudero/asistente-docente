@@ -32,7 +32,7 @@ En `curso-v4`, organizar el lote en `Entregas/<actividad>/<convocatoria>/`,
 con el mismo identificador y nombre de carpeta que la actividad. Guardar los
 trabajos en `recibidos/entregas/`, la hoja Moodle original en `recibidos/` y las
 correspondencias explícitas, cuando sean necesarias, en `recibidos/identificacion/`.
-Para el libro, guardar el acumulado en `Corrección/` del espacio de entregas y cada informe, auditoría y CSV individual en `Corrección/<actividad>/`. La hoja sin conexión usa `correccion/` del lote. Mantener todo resultado fuera de la wiki.
+Para el libro, guardar el acumulado en `Correcciones/` del espacio de entregas y cada informe, auditoría y CSV individual en `Correcciones/<actividad>/`. La hoja sin conexión usa `correccion/` del lote. Mantener todo resultado fuera de la wiki.
 Reutilizar el lote preparado y su LEEME; si falta, prepararlo dentro del encargo
 de evaluación según [Recepción y corrección](../../docs/ACTIVIDADES.md#recepción-y-corrección).
 La convocatoria distingue entrega ordinaria, recuperación u otros lotes acordados.

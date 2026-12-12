@@ -18,7 +18,7 @@ class CourseGrades(unittest.TestCase):
         self.root = Path(tmp.name)
         self.template = self.root / "Moodle.xlsx"
         self.roster = self.root / "people.xlsx"
-        self.parent = self.root / "Corrección"
+        self.parent = self.root / "Correcciones"
         self.full = self.parent / "Calificaciones y comentarios de todas las entregas.csv"
         self.ids = ["Nombre", "ID", "Email"]
         self.head = self.ids + ["N1", "C1", "N2", "C2", "Total"]
@@ -181,6 +181,23 @@ class CourseGrades(unittest.TestCase):
         self.run_book(success=False)
         self.assertFalse(self.output.exists())
 
+    def test_folder_rename_keeps_one_gradebook_and_previous_marks(self):
+        self.run_book()
+        previous = self.parent.rename(self.root / "Corrección")
+        original = (previous / self.full.name).read_bytes()
+        self.run_book(2, success=False)
+        self.assertFalse(self.parent.exists())
+        self.assertEqual((previous / self.full.name).read_bytes(), original)
+        previous.rename(self.parent)
+        self.mark.update(total_points=8, feedback="Another assignment.")
+        self.mark["criteria"][0]["score"] = 8
+        self.run_book(2)
+        self.assertEqual(self.rows(self.full)[1][3:7],
+                         ["7.00", "1) First. 2) Second.", "8.00", "Another assignment."])
+        self.parent = previous
+        self.run_book(success=False)
+        self.assertFalse(previous.exists())
+
     def test_configured_course_and_official_roster_outside_submissions(self):
         from docencia.project import initialize_course
         course = self.root / "course"
@@ -191,7 +208,7 @@ class CourseGrades(unittest.TestCase):
         self.template = target
         self.roster = course / "students.xlsx"
         self.xls(self.roster, [self.ids, *self.people])
-        self.parent = course / "Entregas" / "Corrección"
+        self.parent = course / "Entregas" / "Correcciones"
         self.run_book()
         self.assertTrue((self.parent / self.full.name).exists())
 

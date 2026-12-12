@@ -177,7 +177,7 @@ def export_book(evaluation, template, config_path, output_dir, roster):
         parent = course_output(output.parent, "submissions", inputs=inputs)
         _check(parent != _PACKAGE_ROOT and _PACKAGE_ROOT not in parent.parents
                and output != parent and output.parent == parent,
-               "Usa una carpeta de actividad dentro de Corrección.", "Use an activity folder inside Marking.")
+               "Usa una carpeta de actividad dentro de Correcciones.", "Use an activity folder inside Marking.")
         config = json.loads(config_path.read_text(encoding="utf-8-sig"))
         _validate_config(config)
         _check(config["profile"] == "gradebook" and "activity_column" not in config
@@ -209,6 +209,14 @@ def export_book(evaluation, template, config_path, output_dir, roster):
                "Una salida coincide con una entrada.", "Output would replace an input.")
         other = parent / ("Grades and feedback for all assignments.csv" if current_language() == "es"
                           else "Calificaciones y comentarios de todas las entregas.csv")
+        # A stale output path after a rename must not start a second course CSV.
+        folder = unicodedata.normalize("NFC", parent.name)
+        alternative = {"Correcciones": "Corrección", "Corrección": "Correcciones"}.get(folder)
+        if alternative:
+            sibling = parent.with_name(alternative)
+            _check(not any((sibling / f.name).is_file() for f in (full, other)),
+                   f"Ya hay un acumulado en {alternative}. Revisa la ruta antes de exportar a {folder}.",
+                   f"A gradebook already exists in {alternative}. Check the path before exporting to {folder}.")
         _check(not other.exists(), "Utiliza el idioma del acumulado existente.",
                "Use the language of the existing cumulative gradebook.")
         if parent.is_dir():

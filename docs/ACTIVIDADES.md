@@ -139,7 +139,7 @@ conservar sus archivos, integrar solo información necesaria y mostrar qué falt
 no duplicar carpetas, reglas o enlaces ni sobrescribir descargas o correcciones.
 La estructura vacía significa «pendiente de entregas», no «recibido» ni «evaluado».
 
-Para una hoja de tarea sin conexión, usar el CSV de `recibidos/` y la carpeta `correccion/` del lote. Para el [libro acumulativo](CALIFICACIONES.md#libro-acumulativo), la plantilla XLSX aporta exclusivamente las cabeceras y el listado independiente aporta las identidades. En esa vía, guardar una sola corrección por actividad en `Corrección/<actividad>/` y el CSV acumulado en `Corrección/` del curso. No crear además una carpeta vacía de corrección en el lote. Al volver a evaluar, partir de cero y sustituir los derivados validados sin conservar históricos salvo petición expresa.
+Para una hoja de tarea sin conexión, usar el CSV de `recibidos/` y la carpeta `correccion/` del lote. Para el [libro acumulativo](CALIFICACIONES.md#libro-acumulativo), la plantilla XLSX aporta exclusivamente las cabeceras y el listado independiente aporta las identidades. En esa vía, guardar una sola corrección por actividad en `Correcciones/<actividad>/` y el CSV acumulado en `Correcciones/` del curso. No crear además una carpeta vacía de corrección en el lote. Al volver a evaluar, partir de cero y sustituir los derivados validados sin conservar históricos salvo petición expresa.
 
 Los JSON de evaluación, perfil de columnas y auditoría son preparados por el
 agente y no tiene que rellenarlos el profesor. Todo el lote queda fuera del

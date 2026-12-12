@@ -133,7 +133,7 @@ Entregas/<actividad>/<convocatoria>/
     └── Informes, incidencias y copia del CSV para importar
 ```
 
-El ejemplo anterior corresponde a la hoja sin conexión. Para el libro, el Excel aporta solo las cabeceras y el listado oficial identifica al alumnado. En `Corrección/` se guarda el CSV del curso y una carpeta de resultados por actividad.
+El ejemplo anterior corresponde a la hoja sin conexión. Para el libro, el Excel aporta solo las cabeceras y el listado oficial identifica al alumnado. En `Correcciones/` se guarda el CSV del curso y una carpeta de resultados por actividad.
 No asociar personas por semejanza de nombres. La valoración cualitativa puede
 avanzar mientras se resuelven incidencias; la exportación ambigua se bloquea.
 [Evaluar actividades](../skills/actividades-evaluacion/SKILL.md) · [Calificaciones](CALIFICACIONES.md).
