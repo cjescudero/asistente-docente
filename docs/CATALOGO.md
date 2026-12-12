@@ -102,6 +102,30 @@ La ayuda no se invoca a sí misma ni sustituye los flujos de contenido disciplin
   project defense»: usar `actividades-preparacion` y la [guía de defensas](DEFENSAS.md).
   Comprobar evidencias distintas por fase, transferencia a una situación nueva,
   respuestas viables por bloque y separación entre examen y corrección.
+- En una práctica ficticia de historia se pidió comparar dos testimonios.
+  Usar el [ejemplo de defensa](DEFENSAS.md#ejemplo-de-aplicación) y comprobar
+  que recordar la discrepancia solo acredita D1. La explicación basada en
+  el destinatario y la prueba con una fuente nueva tienen indicadores propios.
+  Repetir en inglés con una segunda fase que solo pide elaborar una tabla.
+  Verificar que se parte de la tarea real, se pide una inferencia distinta
+  y se conserva la duración sin inventar preguntas originales.
+- Revisar la defensa con informes y feedback sintéticos. Si dos de seis entregas
+  confunden dos conceptos y el CSV repite esos dos avisos, comprobar que la guía
+  registra 2 de 6, propone un caso distinto y vincula su solución con un indicador.
+  El enunciado no identifica a nadie. Repetir sin antecedentes en inglés y
+  comprobar que el diseño continúa sin atribuir errores al grupo. Si solo se pide
+  la rúbrica, conservar preguntas y puntuaciones.
+- Defensa con dos apartados. El primero pide justificar qué variable se
+  mantuvo constante. El último empieza con «Como mantuviste la temperatura
+  constante…». Comprobar que se detecta la pista posterior, se plantea un
+  experimento independiente y se conservan los datos necesarios para resolverlo.
+  Repetir con la pista en el pie de una figura anterior. Si el encargo solo
+  pide una rúbrica, avisar sin reescribir el examen.
+- Dos modelos con preguntas de distintos bancos. Solo en uno, una opción
+  reproduce la definición que se pide en otra pregunta. Identificar el par y
+  el modelo, revisar la nueva selección y conservar cuotas, soluciones y
+  correspondencia con el manifiesto. Mantener una tabla común que aporta datos
+  de partida sin anticipar el resultado.
 - «Corrige esta defensa en papel» o «Grade this written project defense»:
   usar `actividades-evaluacion`. Si falta la entrega, comprobar que el cotejo
   queda pendiente, se puntúa lo verificable y se entrega la ficha para revisión

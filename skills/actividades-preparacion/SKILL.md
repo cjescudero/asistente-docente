@@ -43,9 +43,16 @@ Consultar la [guía de actividades](references/actividades.md) y el [registro de
 
 ## Defensa escrita de prácticas
 
-Para preparar una defensa escrita de prácticas o su rúbrica, seguir la
-[guía de defensas escritas](../../docs/DEFENSAS.md). Usar el flujo de actividades
-con preguntas comunes, evidencias propias, razonamiento y una continuación.
+Al preparar o revisar una defensa escrita de prácticas o su rúbrica, seguir la
+[guía de defensas escritas](../../docs/DEFENSAS.md). Antes de elegir preguntas,
+revisar de forma habitual las correcciones y el feedback al alumnado disponibles
+y autorizados para esas prácticas. Usar las dificultades recurrentes para diseñar
+preguntas comunes e indicadores que permitan demostrar qué se ha aprendido.
+Si faltan antecedentes, continuar con los objetivos y fuentes vigentes.
+Revisar las preguntas y tareas de cada enunciado original. Elegir las que
+permitan profundizar en un resultado propio mediante la teoría de clase o
+una situación nueva. Comprobar qué razonamiento se evalúa en cada práctica
+o fase y cómo se puntúa.
 Respetar el alcance pedido y el tiempo de cada bloque. Si se solicita corregir
 respuestas, usar [evaluación de actividades](../actividades-evaluacion/SKILL.md).
 
@@ -68,6 +75,7 @@ respuestas, usar [evaluación de actividades](../actividades-evaluacion/SKILL.md
 
 ## Criterios de entrega
 
+- Al preparar o revisar exámenes y defensas, aplicar la [revisión cruzada de los enunciados](../../docs/ACTIVIDADES.md#revisión-cruzada-de-los-enunciados) antes de cerrar cada versión. Contrastar todas las preguntas y subapartados con las respuestas esperadas y la rúbrica en ambos sentidos. Repetir la comprobación tras cualquier cambio.
 - Mantener separados enunciado y plantillas del estudiante, rúbrica completa y guía del profesor. Revisar también enlaces y adjuntos: el material estudiantil no debe revelar soluciones, notas privadas ni referencias a documentos reservados.
 - Si se piden notebooks, separar texto, actividad y comprobación; no entregar como validación una celda que revele la solución. Revisar las salidas guardadas y metadatos antes de crear la versión de estudiante.
 - Conservar el material fuente y regenerar sus derivados; no arreglar solo el PDF dejando un Markdown incoherente.

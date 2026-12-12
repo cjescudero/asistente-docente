@@ -13,24 +13,33 @@ uso de IA.
    sobre la modalidad del trabajo y de la defensa, el tiempo por bloque, los
    apoyos permitidos, la escala y los pesos. Si solo se pide una rúbrica para
    un examen existente, conservar sus preguntas, condiciones y puntuaciones.
-2. **Distribuir los aprendizajes.** Para cada fase o práctica, relacionar
-   objetivo, evidencia, pregunta, puntos y minutos. En un proyecto por fases,
+2. **Revisar las dificultades observadas.** Antes de elegir o revisar preguntas,
+   [contrastar las correcciones y el feedback](#dificultades-observadas-en-las-prácticas)
+   de las prácticas incluidas. Hacerlo también si el profesor no menciona
+   dificultades concretas. Si solo se pide la rúbrica, identificar qué puede
+   comprobarse con las preguntas existentes y señalar las lagunas al profesor.
+3. **Distribuir los aprendizajes.** Revisar las preguntas y tareas de cada
+   enunciado original y [elegir cuáles conviene retomar](#de-la-práctica-al-razonamiento).
+   Para cada fase o práctica, relacionar objetivo, evidencia, pregunta,
+   razonamiento esperado, puntos y minutos. En un proyecto por fases,
    seguir una misma evidencia cuando ayude y evaluar un avance distinto en
    cada fase. Tratar las prácticas independientes por separado. Evitar contar
    dos veces la misma habilidad.
-3. **Partir del trabajo propio.** Proponer un enunciado común que permita
+4. **Partir del trabajo propio.** Proponer un enunciado común que permita
    elegir una evidencia de la entrega y explicar qué se hizo, por qué y con
    qué resultado. En una defensa individual, usar la primera persona singular.
    Si el trabajo fue colectivo, distinguir la contribución personal del
    resultado compartido según lo acordado. Sin consulta, incluir los datos
    comunes imprescindibles y permitir reconstrucciones y cifras aproximadas
    cuando la precisión de memoria sea ajena al objetivo.
-4. **Pedir razonamiento.** Donde encaje, vincular una observación con una idea
-   de clase y pedir el mecanismo que la explica. Reservar puntuación explícita
-   para ese razonamiento. Incluir una continuación inédita y pedir qué cambiaría
-   el estudiante, qué mantendría fijo, qué prevé, cómo lo comprobaría y qué
-   resultado le haría revisar su predicción. Ajustar la exigencia a la materia.
-5. **Comprobar la duración.** Redactar respuestas breves de máxima puntuación
+5. **Pedir razonamiento.** Comprobar en cada práctica o fase qué apartado
+   exige explicar un resultado con la teoría de clase o aplicarla a otro caso.
+   Incluir una continuación inédita en la defensa. Pedir una predicción
+   justificada y una forma de contrastarla. Según la disciplina, concretar
+   qué cambiaría, qué mantendría fijo o qué evidencia le haría revisar su
+   explicación. Si un objetivo no admite esa conexión, explicar el límite
+   al profesor y evaluar la competencia que sí corresponde.
+6. **Comprobar la duración.** Redactar respuestas breves de máxima puntuación
    con los recursos permitidos. Estimar por pregunta la lectura, el recuerdo,
    el razonamiento y la escritura o los dibujos. Añadir revisión y comprobar
    cada bloque por separado. Si falta tiempo, reducir repeticiones y cargas
@@ -38,6 +47,12 @@ uso de IA.
    cronometradas. Si se contesta sobre papel, dejar huecos amplios sin rayas,
    mantener juntos pregunta y respuesta y revisar las páginas impresas o
    renderizadas.
+7. **Revisar las pistas entre apartados.** Aplicar la [revisión cruzada de los
+   enunciados](ACTIVIDADES.md#revisión-cruzada-de-los-enunciados) a toda la
+   defensa. Comprobar especialmente que la continuación hipotética no revele
+   una decisión o un resultado que el estudiante deba reconstruir de su entrega.
+   Si la continuación necesita ese dato, usar otro montaje o caso con valores
+   propios. Verificarlo también frente a los indicadores de crédito parcial.
 
 Conservar la [versión de la actividad](ACTIVIDADES.md#registro-ligero-de-actividad).
 Separar el examen del alumnado de la rúbrica, la ficha de corrección y el
@@ -45,6 +60,58 @@ ejemplar resuelto del profesor. Para el resuelto, mostrar dentro de cada hueco
 una respuesta viable y distinguirla de las notas del corrector. Identificar
 los datos ficticios y comprobar que son coherentes de principio a fin.
 Una respuesta modelo representa una solución admisible entre otras.
+
+## De la práctica al razonamiento
+
+1. **Elegir el punto de partida.** Localizar en el enunciado vigente las
+   preguntas, predicciones, comparaciones y conclusiones que se pidieron.
+   Elegir las que permitan distinguir entre recordar un resultado y poder
+   justificarlo. Si la práctica no formulaba preguntas, partir de una tarea,
+   una decisión o una evidencia exigida. Si falta el original, indicar qué
+   queda sin verificar y usar solo los objetivos y materiales disponibles.
+2. **Profundizar.** Pedir que el estudiante recupere un resultado de su
+   entrega y explique por qué lo obtuvo, bajo qué condiciones es válido o
+   qué cambiaría si se modifica una condición. Verificar el concepto en
+   los materiales de clase. Evitar que baste recitar una definición, copiar
+   la conclusión de la memoria o repetir las instrucciones de la práctica.
+   Preferir ampliar o sustituir un apartado descriptivo antes que alargar
+   la prueba. Una continuación puede cubrir varias fases si en cada una se
+   evalúa una inferencia diferente.
+3. **Comprobar la respuesta y la puntuación.** En la guía docente, vincular
+   el apartado de origen y la referencia de teoría con la pregunta de la
+   defensa y el indicador que valora la explicación. Identificar qué aporta
+   el caso nuevo. Reservar puntos explícitos para el razonamiento dentro
+   de los pesos acordados. Comprobar con una respuesta breve qué crédito
+   obtiene quien solo recuerda el resultado y qué justificación permite
+   obtener el máximo. Revisar tiempo y pistas tras la adaptación.
+
+## Dificultades observadas en las prácticas
+
+**Acotar la consulta.** Usar en modo de lectura los informes de corrección y
+los comentarios al alumnado que el docente haya aportado o autorizado en el
+espacio de correcciones del curso. Comprobar actividad, versión y convocatoria.
+Consultar solo los criterios y comentarios pertinentes. Distinguir el feedback
+comunicado de las notas internas o los borradores. Si falta una de las fuentes,
+aprovechar la otra e indicar el límite. Si ninguna se puede consultar, continuar
+con los objetivos vigentes sin atribuir dificultades al grupo. Mantener estos
+datos fuera del Mapa docente y del material del alumnado.
+
+**Identificar patrones.** Agrupar por objetivo y fase. Contrastar la evidencia
+que faltó o fue incorrecta con la explicación o recomendación que recibió el
+estudiante. Distinguir un error conceptual de una omisión en el informe o de una
+comprobación insuficiente. Una nota baja por sí sola no identifica la causa.
+Contar cada entrega una vez por dificultad, aunque se repita en el informe y
+en el comentario. Si se dan cifras, indicar la base revisada y sus límites.
+Evitar generalizar casos aislados o sumar recuentos de fases solapadas.
+
+**Convertir el patrón en una prueba.** Priorizar dificultades recurrentes y
+relevantes para los objetivos. Pedir que se justifique una decisión, se detecte
+un fallo o se aplique la recomendación a un caso nuevo. Reformular o sustituir
+preguntas antes de añadir otras. Conservar cobertura, pesos y tiempo por bloque.
+En la guía reservada, relacionar cada dificultad elegida con su fuente agregada,
+la pregunta, el indicador y la evidencia de que se ha superado. Omitir nombres,
+citas identificables y detalles que permitan reconocer a una persona. Al adaptar
+un caso individual, usar datos ficticios. Evitar que baste repetir el comentario.
 
 ## Rúbrica y registro compartidos
 
@@ -64,6 +131,15 @@ descriptores y puntos explícitos. Incluir ejemplos de respuestas límite,
 alternativas válidas y aproximaciones aceptables. Comprobar que todos los
 indicadores responden a lo pedido y que sus máximos cuadran por pregunta,
 bloque, dimensión y total.
+
+Admitir una rectificación razonada. Si el estudiante localiza un error propio,
+explica su causa y justifica cómo lo corregiría, puede alcanzar el máximo de
+los indicadores que demuestre. Distinguir una prueba propuesta de una realizada.
+La dificultad previa no añade puntos ni descuentos. Si el docente solicita
+seguimiento individual, comparar la respuesta con el comentario pertinente
+solo después de puntuar, por separado y sin alterar la nota. Si antes solo
+faltaba documentación, indicar qué se acredita ahora sin inferir desconocimiento
+previo ni atribuir el cambio al feedback.
 
 Preparar una ficha por defensa con identificador verificado, versión y bloque.
 Registrar cada indicador por separado, con una fila propia o una casilla
@@ -100,13 +176,24 @@ en la revisión asistida. La rúbrica define los códigos y los importes una sol
 
 ## Ejemplo de aplicación
 
-En una práctica de historia, «Elijo dos testimonios de mi trabajo. ¿En qué
+Ejemplo ficticio de historia. En el apartado 2 de la práctica se preguntaba
+«¿En qué discrepan los dos testimonios?». En clase se estudió cómo influye
+el destinatario de una fuente en la selección de los hechos que se narran.
+Varias entregas describían el desacuerdo sin explicarlo. El feedback sugería
+revisar a quién se dirigía cada texto. La defensa retoma la comparación y
+añade una posible fuente nueva.
+
+«Elijo dos testimonios de mi trabajo. ¿En qué
 discrepan? ¿Cómo influye el destinatario en esa diferencia? Si apareciera
 una carta privada, ¿qué buscaría para poner a prueba mi explicación?».
 
 En una escala ilustrativa de tres puntos, D1 vale uno por situar el desacuerdo
 en los dos testimonios, C1 uno por justificar cómo influye el destinatario y
 C2 uno por proponer una comprobación que pueda cuestionar la explicación.
+Recordar solo el desacuerdo concreto acredita D1 tras el cotejo. Para C2
+serviría proponer «Compararía cómo narra el mismo autor el incidente en
+público y en privado. Si mantiene la misma omisión en su carta, revisaría
+mi explicación basada en el destinatario».
 Si el estudiante identifica el desacuerdo y explica el mecanismo, pero solo
 dice «leería la carta», obtiene 2 de 3 tras verificar la entrega. Si falta la
 entrega y el examen es legible, C1 suma uno, C2 recibe cero y D1 queda pendiente

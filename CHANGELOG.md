@@ -1,5 +1,11 @@
 # Historial
 
+## 0.18.4
+
+- Al preparar defensas, el asistente revisa las preguntas y tareas originales de cada práctica. Retoma resultados de la entrega para que el estudiante los explique con la teoría de clase o aplique lo aprendido a una situación nueva. La guía docente identifica qué razonamiento se puntúa y comprueba que la respuesta cabe en el tiempo previsto.
+- Antes de cerrar exámenes, defensas y modelos de cuestionario, el asistente contrasta cada pregunta y subapartado con el resto de la prueba para detectar pistas sobre otras respuestas. Revisa también opciones, tablas, figuras y material de apoyo.
+- Al preparar o revisar una defensa de prácticas, el asistente consulta las correcciones y el feedback autorizados. Usa las dificultades recurrentes para orientar preguntas e indicadores, sin trasladar la nota previa a la defensa.
+
 ## 0.18.3
 
 - El libro acumulativo de Moodle y las carpetas de cada actividad se guardan en `Correcciones/`. Si el curso ya utiliza `Corrección/`, renombra esa carpeta con todo su contenido antes de exportar.

@@ -27,6 +27,43 @@ solución a la luz de observaciones propias. No se impone usar IA, una prohibici
 una defensa oral ni una sanción sin decisión del profesor. Esas evidencias evalúan
 comprensión y proceso; no prueban la autoría de un texto por sí solas.
 
+## Revisión cruzada de los enunciados
+
+Al preparar o revisar un examen, una defensa o un cuestionario, comprobar
+qué puede deducir el estudiante al leer la prueba completa. Hacerlo antes de
+cerrar cada modelo, también si se ha cambiado un solo apartado.
+
+1. **Identificar lo que se puntúa.** Para cada pregunta y subapartado,
+   separar los datos que se facilitan de la respuesta, el procedimiento y las
+   justificaciones que debe aportar el estudiante. Usar la solución, las
+   alternativas válidas y los indicadores de la rúbrica cuando existan.
+2. **Buscar pistas en ambos sentidos.** Contrastar cada respuesta esperada
+   con todo lo que verá el estudiante, incluidas las preguntas anteriores y
+   posteriores, los apartados de una misma pregunta, las opciones, los títulos,
+   las instrucciones, las fórmulas, los ejemplos, las tablas, las figuras, sus
+   rótulos y las plantillas. ¿Se puede ganar parte de los puntos, descartar
+   opciones o reconstruir un paso clave leyendo otra parte de la prueba sin
+   demostrar el aprendizaje? Considerar también paráfrasis y pistas que solo
+   se entienden al combinar varios datos.
+3. **Distinguir las dependencias previstas.** Conservar los datos necesarios
+   y las tareas encadenadas intencionadamente. Si un apartado reutiliza un
+   resultado anterior, pedir que se use el resultado propio cuando sea viable.
+   Si se aporta un valor para poder continuar, comprobar que no resuelva lo
+   que se puntuaba antes. Compartir un caso o un término no basta para
+   identificar una pista.
+4. **Corregir y volver a comprobar.** Reformular la parte que da la pista,
+   cambiar el ejemplo o usar un caso independiente. Cambiar solo el orden
+   deja la pista accesible. Mantener la claridad, los objetivos, la dificultad,
+   los puntos y el tiempo. Resolver de nuevo los apartados afectados, actualizar
+   los criterios y derivados correspondientes y repetir el contraste en la
+   versión final del alumnado, incluida la maquetación.
+
+Comunicar al profesor las incidencias relevantes con el origen de la pista,
+el apartado afectado y la corrección o limitación. Reservar este detalle al
+profesorado. Si el encargo solo autoriza revisar, preparar la rúbrica o
+corregir una prueba ya aplicada, señalar el problema sin cambiar el enunciado
+ni la puntuación por iniciativa propia.
+
 ## Archivos entregados
 
 - **Enunciado:** Markdown editable y PDF cuando pueda generarse y comprobarse.
