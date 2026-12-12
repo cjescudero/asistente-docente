@@ -6,6 +6,12 @@ Una decisión revisable incluye criterio, evidencia, interpretación, puntuació
 
 En disciplinas interpretativas, comprobar consistencia del argumento, uso de fuentes y respuesta al problema; no imponer una conclusión ideológica. En disciplinas cuantitativas, distinguir resultado, procedimiento y supuestos según los pesos de la rúbrica. Conservar signos, unidades y tolerancias.
 
+## Nueva corrección o revisión de redacción
+
+Al corregir de nuevo una actividad, partir de las entregas originales y del enunciado, la rúbrica y la solución vigentes. Evaluar desde cero, sin consultar notas, comentarios, informes ni auditorías anteriores de esa actividad, incluidas sus columnas en el acumulado. Tras validar el nuevo resultado, sustituir los derivados de esa actividad en su única carpeta y actualizar sus columnas, conservando las demás actividades. Consultar o conservar versiones previas solo por petición expresa del profesor. Si falla la validación, conservar la última versión válida.
+
+Si el encargo consiste solo en mejorar la redacción, basarse en la evaluación vigente. Conservar sus notas, evidencias y motivos. Sincronizar los comentarios en el informe, la auditoría y los CSV afectados.
+
 ## Extraer antes de juzgar
 
 Un documento puede contener respuestas en tablas, imágenes, anexos o bloques con formato de código. Un notebook puede mezclar scaffolding y contenido del estudiante. Retirar únicamente elementos de plantilla identificables; no borrar toda una celda porque conserve parte del enunciado.
@@ -24,7 +30,7 @@ Si la extracción devuelve muchas respuestas vacías pero el documento parece tr
 
 Trabajar sobre una copia, preservar identificadores como texto y no eliminar ceros iniciales. Confirmar separador, codificación, decimales y significado de cada columna. Un cero, una celda vacía, una columna ausente y un no presentado no significan lo mismo.
 
-Comprobar conteo de filas, unicidad del identificador y correspondencia entre comentario y estudiante. Si hay cambios de nota, dejar trazabilidad del valor original y del criterio, sin incluir datos personales de otros estudiantes en el feedback individual.
+Comprobar conteo de filas, unicidad del identificador y correspondencia entre comentario y estudiante. Justificar la nota vigente por criterio y evitar datos de otras personas en cada comentario.
 
 La hoja de calificación sin conexión usa un identificador de participante que no
 debe tratarse como ID de usuario del libro de calificaciones. Un nombre de carpeta
@@ -58,13 +64,18 @@ Preparar un informe por actividad con el enunciado aplicable, las aclaraciones d
 | Criterio y requisito del enunciado | Parte cubierta o pendiente | Evidencia y observación | Nivel o puntuación y motivo |
 | --- | --- | --- | --- |
 | Comparar dos métodos aplicados a las mismas muestras y justificar cuál tiene menor error. | Se calcularon ambos errores. La comparación incluye conjuntos distintos. | Memoria, tabla 2 y anexo de datos, columna «muestra». El promedio del primer método incluye seis muestras y el del segundo, cuatro de esas seis. | Parcial. La diferencia observada puede deberse tanto al método como a las muestras incluidas. |
+| Identificar las unidades de ambos errores. | Se indica la unidad del primero. | Tabla 2. El segundo error figura como 3 sin unidad. | Parcial. Falta comprobar si ambas medidas utilizan la misma escala. |
 
-El ejemplo es ficticio. Conservar localizadores legibles como «memoria, apartado 3» o «archivo de instrucciones, apartados 6 y 7». Explicar en la propia observación qué hace cada función, herramienta o técnica necesaria para interpretar la evidencia. Una ruta o un nombre de biblioteca por sí solos no explican el resultado. Registrar incidencias y, en revisiones, el cambio de valoración y su fundamento.
+El ejemplo es ficticio. Conservar localizadores legibles como «memoria, apartado 3» o «archivo de instrucciones, apartados 6 y 7». Explicar en la propia observación qué hace cada función, herramienta o técnica necesaria para interpretar la evidencia. Una ruta o un nombre de biblioteca por sí solos no explican el resultado. Registrar las incidencias de la evaluación vigente. Omitir comparaciones históricas salvo petición expresa.
 
 ## Comentario informativo en Moodle
 
 Escribir para quien ve únicamente su nota y su comentario. Sintetizar la explicación individual del informe con el espacio necesario para entenderla. Mencionar un logro observable y explicar cada carencia que determine la valoración: qué pedía la actividad, qué muestra la entrega y por qué la diferencia afecta al resultado. Dar prioridad al motivo principal, especialmente en notas bajas. En una entrega completa, identificar qué evidencia acredita el logro, sin inventar deficiencias. Usar lenguaje descriptivo y comprensible, sin pedir correcciones o una nueva entrega, desglosar descuentos ni repetir la nota.
 
-Comentario para el ejemplo anterior: «Calculaste el error de los dos métodos y recogiste los resultados en la tabla 2. El enunciado pedía compararlos sobre las mismas muestras. El primer promedio incluye seis y el segundo solo cuatro de esas seis. Por eso, aunque el segundo promedio sea menor, los datos de la tabla no permiten saber si se debe al método o a las dos muestras que quedaron fuera».
+Redactar en un único párrafo de texto sencillo. Si hay varios conceptos, numerarlos en línea con `1)`, `2)`, `3)` y los números sucesivos que correspondan. Dentro de cada punto identificar el ejercicio o concepto, describir la carencia y explicar de inmediato su efecto con la evidencia de la entrega. Cerrar la explicación antes de pasar al siguiente tema. Evitar listas de carencias seguidas de explicaciones separadas. Un único tema no necesita numeración.
 
-Antes de entregar, leer cada comentario junto a su informe: ¿podría el estudiante explicar con sus propias palabras el motivo principal y reconocerlo en su trabajo? Comprobar la identidad de cada fila con el identificador acordado. Usar el nombre completo solo cuando esté autorizado, coincida exactamente y sea único en ambos lados. Verificar recuentos, niveles, sumas y notas, y comparar la copia con el original. En una revisión de redacción, comprobar además que solo hayan cambiado las celdas de comentario previstas. Cuando cambie una valoración, sincronizar informe, comentario y nota en la copia antes de cerrarla.
+Ejemplo de comentario vinculado con la tabla anterior
+
+«Calculaste el error de ambos métodos y anotaste los resultados en la tabla 2. 1) Para comparar los métodos había que utilizar las mismas muestras. El primer promedio incluye seis y el segundo solo cuatro de esas seis. Por eso no se puede saber si el segundo promedio es menor por el método o por las dos muestras que quedaron fuera. 2) En la columna del segundo error escribiste 3 sin indicar la unidad. Sin ese dato no se puede comprobar si los dos errores están expresados en la misma escala».
+
+Antes de entregar, leer cada comentario seguido, como aparecerá en Moodle. Comprobar que se entiende a qué concepto corresponde cada explicación y que coincide con el informe. Comprobar la identidad de cada fila con el identificador acordado. Usar el nombre completo solo cuando esté autorizado, coincida exactamente y sea único en ambos lados. Verificar recuentos, niveles, sumas y notas con la evaluación vigente. Contrastar las cabeceras con la plantilla de Moodle y los identificadores con el listado oficial o las correspondencias verificadas. En una revisión de redacción, comprobar además que solo hayan cambiado las celdas de comentario previstas. Cuando cambie una valoración, sincronizar informe, comentario y nota en la copia antes de cerrarla.

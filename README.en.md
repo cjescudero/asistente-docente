@@ -30,7 +30,7 @@ Try the [bilingual sample course](examples/bilingual-course/README.md). An Engli
 | --- | --- |
 | “Build my course map in English.” | Linked explanatory pages, source references, an offline HTML reader and a concept graph. Ask “What does the map say about measurement?” to consult it. |
 | “Design a measurement activity and a rubric.” | A dialogue about outcomes, evidence and resources, followed by a student brief and templates. The detailed rubric and marking guide are for the teacher. |
-| “Grade these submissions using the rubric.” | Evidence-based feedback and a copy of your Moodle grading CSV with the approved grades and comments. Supply the downloaded submissions, the original worksheet and its identification columns. |
+| “Grade these submissions using the rubric.” | Evidence-based feedback and a copy of your Moodle grading CSV with the approved grades and comments. For a cumulative gradebook supply the submissions, the current XLSX template (headers only) and a separate official roster. Each assignment has one current folder. Regrading starts from scratch. Offline worksheets still use CSV. |
 | “Create a question bank from this unit.” | Questions linked to the source, with variants, suggested coverage and an editable GIFT bank. |
 | “Prepare four printable quiz forms.” | Student forms, separate answer keys, masked Moodle GIFT files and a frozen manifest. Review and print the PDFs. Import the GIFT categories into Moodle, select the corresponding form and disable question and answer shuffling. |
 | “Give my students feedback on this quiz.” | Supply the frozen manifest, Moodle's question-level results and the target gradebook/profile. Review the feedback CSV and import it manually. The existing quiz grades are preserved. |

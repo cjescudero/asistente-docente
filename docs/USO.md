@@ -346,7 +346,7 @@ Se generan CSV por modelo cuando no hay incidencias bloqueantes. `--consolidated
 
 ### Calificaciones de actividades
 
-Una vez revisadas las entregas y preparada la evaluación estructurada, generar
+Para el [libro acumulativo](CALIFICACIONES.md#libro-acumulativo) usar la plantilla XLSX y un listado independiente con `--roster`. Para el CSV independiente, generar
 la copia importable desde el archivo Moodle elegido:
 
 ```sh

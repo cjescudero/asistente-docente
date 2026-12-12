@@ -16,7 +16,7 @@ locales no equivalen a una importación real.
 Descargar las entregas y la hoja de calificaciones correspondientes a la actividad
 y convocatoria. Guardar los originales en
 `Entregas/<actividad>/<convocatoria>/recibidos/`, con la identificación
-explícita correspondiente. Guardar notas y feedback nuevos en `correccion/`. El lote queda fuera
+explícita correspondiente. La hoja sin conexión usa `correccion/` del lote. En el [libro acumulativo](CALIFICACIONES.md#libro-acumulativo), usar solo la cabecera de la plantilla Excel y el listado oficial independiente. Importar preferentemente el CSV de la actividad de `Corrección/<actividad>/`. Comprobar la nota y el comentario, ignorar las demás columnas y revisar el párrafo numerado. El lote queda fuera
 de la wiki.
 
 La corrección usa el enunciado aplicado, la rúbrica y la guía o resolución

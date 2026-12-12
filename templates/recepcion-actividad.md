@@ -24,15 +24,10 @@ destinadas al alumnado.
    en `recibidos/entregas/`, conservando la estructura e identificadores de la
    descarga. Si llegan en ZIP, conserva el archivo original; el agente podrá
    preparar una extracción de trabajo para revisarlos.
-2. Descarga el CSV de calificaciones correspondiente a la vía elegida —hoja
-   sin conexión de la tarea o libro de calificaciones— y guárdalo en `recibidos/`.
-   No cambies identificadores, nombres de columnas ni notas anteriores.
+2. Para el libro, facilita la plantilla de Moodle y el listado oficial del curso por separado. Solo se usarán las cabeceras del Excel de Moodle. Para la hoja sin conexión, guarda el CSV original en `recibidos/`.
 3. Si hace falta identificar equipos o asociar trabajos a participantes, aporta
    una correspondencia explícita en `recibidos/identificacion/`. El agente
    indicará qué información falta; no basta el parecido de los nombres.
-
-La utilidad admite CSV. Si solo tienes un `.xlsx`, indícalo: habrá que obtener
-el CSV de Moodle o convertir una copia verificando sus identificadores y datos.
 
 El lote pertenece al espacio privado de Entregas. Conserva la hoja y las correspondencias personales dentro del lote.
 
@@ -44,8 +39,7 @@ feedback, e indica las incidencias». No necesitas preparar archivos JSON.
 
 ## Qué recibirás
 
-En `correccion/`: evaluación con evidencias y puntuaciones por criterio, una
-copia del CSV con notas y comentarios, y las incidencias y cambios registrados.
+Para el libro, el CSV acumulado estará en `Corrección/` y la evaluación, el CSV individual y la auditoría en una única carpeta por actividad. Una nueva corrección parte de cero y sustituye la anterior una vez comprobada, salvo petición expresa. Para la hoja sin conexión, se usará `correccion/` del lote.
 Los archivos originales de `recibidos/` se conservan. Los casos ausentes,
 ilegibles o pendientes no reciben un cero automático; las correspondencias
 ambiguas deben resolverse antes de exportar.

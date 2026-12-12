@@ -78,7 +78,7 @@ reutilizar el identificador estable y el mismo nombre de carpeta de la actividad
 aclarar diferencias entre ambos antes de crear otro lote. Reutilizar la convocatoria
 conocida; si falta y no hay ambigüedad, usar `ordinaria` e indicarlo. Preguntar
 si existen lotes o datos que impidan elegir sin riesgo de mezclar entregas. Crear `Entregas/<actividad>/<convocatoria>/recibidos/entregas/`,
-`correccion/` y un `LEEME.md` del lote adaptado desde la
+una carpeta `correccion/` solo para la hoja sin conexión y un `LEEME.md` del lote adaptado desde la
 [plantilla de recepción](../../templates/recepcion-actividad.md).
 
 Enlazar desde el LEEME los documentos docentes reales, sin copiarlos, y desde
@@ -93,4 +93,4 @@ Invocar [Proyecto docente: ayuda](../proyecto-docente-ayuda/SKILL.md) para prepa
 el [cierre contextual de los flujos](../../docs/FLUJOS-DOCENTES.md), una sola vez
 por respuesta y reutilizando el contexto y las comprobaciones disponibles:
 proponer de uno a tres pasos pertinentes basados en resultados comprobados,
-sin iniciar otra tarea por el mero hecho de sugerirla. Proponer evaluar esta versión de la actividad cuando haya entregas identificadas. Si todavía no las hay, ofrecer preparar su carpeta de recepción si no existe y explicar dónde colocar las entregas y el CSV de Moodle; también puede proponerse un banco asociado a la actividad.
+sin iniciar otra tarea por el mero hecho de sugerirla. Proponer evaluar esta versión de la actividad cuando haya entregas identificadas. Si todavía no las hay, ofrecer preparar su carpeta de recepción si no existe y explicar dónde colocar las entregas y la plantilla del libro con su listado o el CSV de tarea sin conexión; también puede proponerse un banco asociado a la actividad.

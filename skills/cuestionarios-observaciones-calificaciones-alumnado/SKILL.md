@@ -58,6 +58,8 @@ La configuración JSON debe identificar la columna de estudiante, modelo, estado
 
 Conservar notas, identificadores y columnas ajenas al feedback. Dejar vacío el comentario de no presentados. Cuando falten conceptos u orientaciones, señalar la limitación y no inventar consejos específicos. Los comentarios deben ser respetuosos, breves y accionables, sin incluir información de otras personas.
 
+Moodle muestra el comentario en un único párrafo. Si se seleccionan varios conceptos, numerarlos en línea con `1)`, `2)`, `3)` y agrupar en cada uno la dificultad observada, la evidencia de las preguntas, la orientación y el material de repaso autorizado. Si solo hay un concepto, prescindir de la numeración. Releer el texto seguido para comprobar que se entiende a qué dificultad corresponde cada explicación. Mantener el detalle de respuestas reservado al modo solicitado.
+
 La importación final es manual: revisar el identificador, la columna de comentarios y la conservación de las notas conforme a la guía Moodle; algunos flujos de importación requieren mapear también la nota original. Generar un CSV no prueba que Moodle lo haya aceptado. Para valorar trabajos abiertos con rúbrica, usar [evaluar entregas](../actividades-evaluacion/SKILL.md).
 
 ## Sugerir el siguiente paso

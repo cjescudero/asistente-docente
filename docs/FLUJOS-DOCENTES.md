@@ -74,7 +74,7 @@ entregas personales solo para orientar.
 | Actividad preparada | Registro de actividad con versión y archivos asociados existentes; estado común coherente con el alcance. |
 | Banco utilizable | Entrada del catálogo, GIFT y metadatos localizados; validación y revisión suficientes para lo que se propone. |
 | Modelos preparados | Manifiesto del cuestionario, modelos y snapshots correspondientes; un HTML no acredita PDF disponible. |
-| Recepción preparada | LEEME del lote y carpetas `recibidos/entregas/` y `correccion/`; no acredita trabajos recibidos. |
+| Recepción preparada | LEEME del lote y carpeta `recibidos/entregas/` y destino de corrección según la vía; no acredita trabajos recibidos. |
 | Lote recibido | Lote e identificación explícitos; no darlo por corregido porque exista `correccion/`. |
 | Corrección o feedback generado | Informe de ejecución e incidencias, archivos resultantes y correspondencia con actividad, convocatoria o manifiesto. Un CSV no prueba importación en Moodle. |
 
@@ -134,7 +134,7 @@ anfitrión ni garantizan por sí solos el comportamiento de un modelo.
 | Actividad completa, recepción sin preparar | Ofrecer preparar el lote; crearlo solo si se acepta o ya forma parte del encargo. |
 | Recepción preparada y vacía | Mostrar rutas para entregas y CSV, sin afirmar recepción ni corrección y sin recrear el lote. |
 | Profesor acepta preparar recepción | Reutilizar ID y convocatoria; crear carpetas y LEEME con enlaces reales, sin CSV ficticios. |
-| Lote recibido con hoja Excel | Conservar original; explicar que la utilidad usa CSV y resolver la conversión o descarga antes de exportar. |
+| Lote recibido con hoja Excel | Conservar el original. Usar solo las cabeceras del Excel del libro y un listado independiente. Generar los dos CSV según [Libro acumulativo](CALIFICACIONES.md#libro-acumulativo). |
 | Corrección y CSV pedidos juntos | Ejecutar ambos pasos cuando existan las entradas; no exigir otro encargo para exportar. |
 | `correccion/` existe pero está vacía | No dar por corregido el lote; verificar el informe mínimo o decir que la corrección no está comprobada. |
 | Banco válido y modelos de la misma versión presentes | Ofrecer revisar esos modelos; con resultados detallados, manifiesto y hoja, ofrecer feedback. |

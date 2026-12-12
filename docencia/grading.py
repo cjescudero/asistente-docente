@@ -68,7 +68,8 @@ def _validate_config(config):
     _object(config, ("schema_version", "profile", "activity_id", "attempt_id",
                      "identifier_column", "grade_column", "feedback_column",
                      "grade_max", "decimals", "rounding"),
-            ("delimiter", "decimal_separator", "advanced_grading",
+            ("delimiter", "decimal_separator", "advanced_grading", "identity_columns",
+             "activity_label", "template_sheet", "roster_sheet", "roster_delimiter",
              "activity_column", "attempt_column", "activity_record"), label=message("Perfil Moodle"))
     if type(config["schema_version"]) is not int or config["schema_version"] != 1:
         raise ValueError(message("Versión de perfil Moodle no compatible."))
@@ -258,7 +259,7 @@ def _assessment(entry, rubric, config):
                      "unrounded_grade": str(grade)}
 
 
-def _export_grades(evaluation_path, input_path, config_path, output_dir):
+def _export_grades(evaluation_path, input_path, config_path, output_dir, *, template_mode=False):
     """Prepare one worksheet/gradebook copy, or only a report when validation fails.
 
     All identifiers must match exactly. ``activity_id`` and ``attempt_id`` bind
@@ -312,7 +313,9 @@ def _export_grades(evaluation_path, input_path, config_path, output_dir):
         if config["profile"] == "worksheet" and config["advanced_grading"]:
             incident("ADVANCED_GRADING_UNSUPPORTED",
                      message("Moodle no permite subir notas y feedback mediante la hoja sin conexión con rúbrica o guía de evaluación avanzada activada. Conserva el análisis y acuerda el procedimiento con el docente; no se cambia a libro de calificaciones."))
-        header, rows, formatting = _read_csv(input_file, config.get("delimiter"))
+        if not template_mode and ("identity_columns" in config or "activity_label" in config):
+            raise ValueError(message("El libro CSV acumulativo requiere --roster."))
+        header, rows, formatting = _read_csv(input_file, "," if template_mode else config.get("delimiter"))
         positions = {name: index for index, name in enumerate(header)}
         columns = [config[name] for name in ("identifier_column", "grade_column", "feedback_column",
                                              "activity_column", "attempt_column") if name in config]
@@ -329,6 +332,8 @@ def _export_grades(evaluation_path, input_path, config_path, output_dir):
     for index, entry in enumerate(evaluation["evaluations"], 1):
         try:
             members, grade = _assessment(entry, rubric, config)
+            if grade is not None:
+                entry["feedback"] = " ".join(entry["feedback"].split())
             if "group_id" in entry:
                 if entry["group_id"] in group_ids:
                     raise ValueError(message("El mismo grupo tiene varias valoraciones para esta convocatoria."))
@@ -404,8 +409,11 @@ def _export_grades(evaluation_path, input_path, config_path, output_dir):
     return finish()
 
 
-def export_grades(evaluation_path, input_path, config_path, output_dir, *, language=None):
-    """Write the teacher report in the selected language; preserve submitted feedback and CSV headers."""
+def export_grades(evaluation_path, input_path, config_path, output_dir, *, language=None, roster_path=None):
+    """XLSX or a separate roster selects the cumulative workflow. Legacy CSVs remain standalone."""
     from .project import course_language
     with use_language(course_language(output_dir, language=language, purpose="conversation")):
+        if Path(input_path).suffix.lower() == ".xlsx" or roster_path is not None:
+            from .gradebook import export_book
+            return export_book(evaluation_path, input_path, config_path, output_dir, roster_path)
         return _export_grades(evaluation_path, input_path, config_path, output_dir)

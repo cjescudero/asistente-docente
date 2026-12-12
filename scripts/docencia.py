@@ -77,6 +77,7 @@ def main(argv=None):
     grades = commands.add_parser("export-grades", help="Comprobar una evaluación y preparar una copia de la hoja Moodle")
     grades.add_argument("evaluation", type=Path)
     grades.add_argument("--input", type=Path, required=True)
+    grades.add_argument("--roster", type=Path, help="Listado oficial XLSX/CSV separado de la plantilla del libro")
     grades.add_argument("--config", type=Path, required=True)
     grades.add_argument("--output", type=Path, required=True)
     markdown = commands.add_parser("render-markdown", help="Convertir Markdown a HTML autocontenido y PDF")
@@ -168,6 +169,7 @@ def main(argv=None):
         elif args.command == "export-grades":
             from docencia.grading import export_grades
             result = export_grades(args.evaluation, args.input, args.config, args.output,
+                                   roster_path=args.roster,
                                    language=course_language(args.evaluation, language=args.language))
             status = 0 if result["status"] == "ok" else 1
         elif args.command == "render-markdown":
@@ -178,6 +180,7 @@ def main(argv=None):
         else:
             from docencia.render import MATHJAX
             result = {"python": sys.version.split()[0], "python_supported": sys.version_info >= (3,10),
+                      "excel": bool(importlib.util.find_spec("openpyxl")),
                       "mathjax": MATHJAX.is_file(), "markdown": bool(importlib.util.find_spec("markdown_it")),
                       "playwright": bool(importlib.util.find_spec("playwright")), "chromium": False}
             if result["playwright"]:

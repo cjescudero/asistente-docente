@@ -403,6 +403,50 @@ class FeedbackTests(unittest.TestCase):
         self.assertIn("Dificultad acusada en parcial", text)
         self.assertNotIn("leve", text)
 
+    def test_concepts_keep_evidence_guidance_and_student_material_together(self):
+        questions = [{"number": i, "source_id": str(i), "concepts": [concept]}
+                     for i, concept in enumerate(("scale", "scale", "sign"), 1)]
+        scores = {"1": (None, Decimal(1)), "2": (Decimal(0), Decimal(1)),
+                  "3": (Decimal("0.5"), Decimal(1))}
+        metadata = {"concepts": {
+            "scale": {"label": "Escala", "guidance": "Compara\nlas unidades.",
+                      "references": [{"access": "estudiante", "title": "SI", "path": "si.pdf"}],
+                      "translations": {"en": {"label": "Scale", "guidance": "Compare\nunits."}}},
+            "sign": {"label": "Signo", "guidance": "Comprueba el sentido.",
+                     "translations": {"en": {"label": "Sign", "guidance": "Check the direction."}}}},
+            "questions": {"1": {"guidance": "Compara las unidades",
+                                "translations": {"en": {"guidance": "Compare units"}}}}}
+        for language, first, evidence, advice, second, result in (
+                ("es", "Dificultad acusada en Escala", "En 2 de las 2 preguntas", "Compara las unidades.",
+                 "Aspecto a revisar: Signo", "Comprueba el sentido."),
+                ("en", "Priority for review: Scale", "on 2 of the 2 questions", "Compare units.",
+                 "Topic to review: Sign", "Check the direction.")):
+            with self.subTest(language=language):
+                text = _conceptual(questions, scores, metadata, language=language)
+                self.assertEqual(len(text.splitlines()), 1)
+                self.assertTrue(text.startswith("1) " + first))
+                self.assertEqual(text.count(advice), 1)
+                positions = [text.index(key) for key in
+                             (evidence, advice, "si.pdf", "2) " + second, result)]
+                self.assertEqual(positions, sorted(positions))
+                single = _conceptual(questions, scores, metadata, {"max_concepts": 1}, language)
+                self.assertTrue(single.startswith(first))
+                self.assertNotIn(second, single)
+
+    def test_multiline_guidance_and_optional_details_preserve_other_cells(self):
+        self.config["answer_columns"] = {"1": "Eleccion"}
+        self.config["translations"] = {"questions": {"one": {
+            "guidance": "Relaciona\r\n  las unidades.",
+            "option_feedback": {"1": "Comprueba\u2028el tiempo."}}}}
+        self.rows[0][-1] = "Línea 1\nLínea 2"
+        result = self.run_feedback(detailed=True)
+        self.assertEqual(result["status"], "ok", result)
+        row = self.output_rows(result)[1]
+        self.assertEqual(row[7:], self.rows[0][7:])
+        self.assertIn("Relaciona las unidades.", row[6])
+        self.assertIn("Comprueba el tiempo.", row[6])
+        self.assertEqual(len(row[6].splitlines()), 1)
+
     def test_correct_questions_count_towards_concept_threshold(self):
         questions = [{"number": index, "source_id": str(index), "concepts": ["concepto"]}
                      for index in (1, 2)]

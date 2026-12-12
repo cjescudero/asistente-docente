@@ -12,30 +12,20 @@ de IA.
    o pide «Prepara la carpeta para recibir las entregas de esta actividad».
    Tendrá el mismo identificador y nombre de carpeta, bajo
    `Entregas/<actividad>/<convocatoria>/`, y un LEEME con los pasos y criterios.
-2. Descarga las entregas y el CSV de calificaciones de la misma actividad y
-   convocatoria. Guarda los trabajos en `recibidos/entregas/` y la hoja original
-   en `recibidos/`, conservando nombres e identificadores.
+2. Conserva los trabajos en `recibidos/entregas/`. Para el libro utiliza la plantilla vigente de Moodle y el listado oficial. Para la hoja sin conexión conserva el CSV descargado en `recibidos/`.
 3. Pide: «Evalúa estas entregas con el enunciado y la rúbrica de esta actividad
    y prepara la hoja de Moodle con notas y feedback».
    El agente identifica los criterios disponibles; si faltan, presenta una
    propuesta antes de calcular notas definitivas.
-4. Revisa las evidencias y puntuaciones por criterio, el feedback y las
-   incidencias. Los resultados de corrección se guardan en `correccion/`, separada de `recibidos/`
-   dentro del lote; los identificadores y su correspondencia con las entregas se
-   conservan junto a los originales.
-5. Importa manualmente la copia CSV de `correccion/` siguiendo la vía Moodle
-   elegida. Comprueba la vista previa antes de confirmar la importación.
+4. Revisa las evidencias, las notas, los comentarios y las incidencias en la carpeta de la actividad. Para el libro, consulta el acumulado de Corrección.
+5. Importa manualmente el CSV de la actividad. Comprueba en la vista previa los identificadores y las dos columnas de destino.
 
 El agente prepara el perfil de columnas y la evaluación estructurada; el profesor
 no tiene que escribir JSON. Si el encargo incluye notas y feedback para Moodle,
 la copia CSV forma parte de esa misma tarea. Si falta la hoja o una correspondencia,
 se explica qué aportar y se conserva el análisis cualitativo disponible.
 
-El entregable para importar en Moodle es **CSV**. Si la exportación disponible
-está en Excel, conservarla y convertir una copia cuando se puedan comprobar
-identificadores, ceros iniciales, columnas, filas y notas. Mantener la vía elegida
-entre hoja de tarea y libro de calificaciones. Para el libro, seguir las
-[instrucciones de asignación](MOODLE.md#importar-notas-y-comentarios-en-el-libro).
+La importación se realiza mediante **CSV**. Sigue las [instrucciones de asignación](MOODLE.md#importar-notas-y-comentarios-en-el-libro) para el libro y respeta la vía elegida.
 
 El identificador puede ser el de participante de la hoja de tareas, el ID de
 usuario, el nombre de usuario, el correo del perfil o el identificador institucional de un libro,
@@ -44,18 +34,39 @@ por semejanza del nombre del estudiante. Una valoración grupal declara todos
 sus miembros con esos mismos identificadores; no se infiere la pertenencia por
 el nombre de una carpeta.
 
-Una entrega ausente, ilegible o pendiente conserva su nota y comentario
-anteriores. No se convierte en cero. Una fila sin valoración también se
-conserva y queda registrada como incidencia. Las correspondencias ambiguas o
-los datos obligatorios inconsistentes bloquean todo el CSV del lote; el informe
-conserva las valoraciones para poder revisarlas.
+Una entrega ausente, ilegible o pendiente nunca se convierte en un cero. Una correspondencia ambigua bloquea la exportación. Conservar el análisis cualitativo disponible.
+
+## Libro acumulativo
+
+Cada actividad tiene una única corrección vigente. Al pedir una nueva corrección, partir de los originales y evaluar sin consultar ni conservar los resultados anteriores de esa actividad, salvo petición expresa. Al editar solo los comentarios, mantener las notas y las evidencias actuales. Numerar los temas dentro del párrafo y explicar cada observación junto a la evidencia concreta.
+
+La utilidad separa tres fuentes.
+
+- **Plantilla del libro.** Localizar el Excel vigente en el espacio de entregas en cada ejecución. Si varias versiones difieren y no se conoce la vigente, resolver la duda antes de exportar. Leer solo las cabeceras y en su orden. Ignorar las filas, incluidos nombres, notas, totales y fechas. Si se autoriza expresamente usar datos del Excel, acordar los campos y preparar una entrada independiente verificada sin modificar el original.
+- **Listado oficial.** Usar XLSX o CSV independiente. Incluir en `identity_columns` los encabezados de identificación compartidos, en particular el identificador de cruce. Las columnas vacías de institución y departamento se conservan. Si hace falta, preparar un listado independiente con correspondencias verificadas. En ausencia de listado, un acumulado ya verificado puede aportar las identidades para una plantilla XLSX. Nunca deducir altas desde la plantilla.
+- **Resultados vigentes.** Combinar en el acumulado únicamente las columnas de otras actividades con la valoración ya calculada. Conservar campos ajenos por nombre de columna e identificador exacto. Los campos nuevos sin fuente quedan vacíos. Antes de migrar una colección antigua de CSV, verificar sus cabeceras e identificadores, resolver discrepancias y consolidar las columnas ajenas a la nueva evaluación. No copiar filas del Excel.
+
+Ejemplo de uso con los archivos del curso. En el ejemplo de configuración cambiar `profile` a `gradebook` y añadir los campos `"activity_label": "práctica 4"` e `"identity_columns": ["Nombre", "Apellido(s)", "Número de ID", "Institución", "Departamento", "Dirección de correo"]`. Declarar `identifier_column`, `grade_column` y `feedback_column` con los encabezados exactos de la plantilla para la actividad. Confirmar que la pareja corresponde al mismo elemento. Usar `template_sheet` o `roster_sheet` si hay varias hojas, y `roster_delimiter` cuando sea necesario para un listado CSV.
+
+```sh
+python "$ASISTENTE_DOCENTE/scripts/docencia.py" export-grades evaluacion.json \
+  --input "Entregas/Calificaciones.xlsx" --roster "Alumnado/Lista.xlsx" \
+  --config perfil-moodle.json --output "Entregas/Corrección/Práctica 4"
+```
+
+En Python, pasar el listado mediante `roster_path` a `export_grades`. Para usar una plantilla CSV, indicar también el listado y el delimitador de la plantilla. No usar filtros por fila de actividad o convocatoria con este libro por columnas. La carpeta de salida identifica una actividad y la carpeta superior reúne las actividades del mismo libro. En cursos con varias convocatorias, mantener separados los libros y resultados de cada convocatoria.
+
+- `Corrección/Calificaciones y comentarios de todas las entregas.csv` reproduce la estructura completa. El CSV individual `Corrección/Práctica 4/Calificaciones y comentarios de la práctica 4.csv` contiene la identificación y la pareja de nota y comentario. Se escriben en UTF-8 con BOM, coma y el formato decimal del perfil.
+- `grading-report.json` contiene las evidencias y la auditoría vigente. La evaluación parte de campos de nota y comentario vacíos. Las huellas de los CSV reflejan la exportación del momento. El acumulado cambia cuando se corrige otra actividad.
+- Se permiten nuevas columnas, reordenaciones y altas identificadas. Ante columnas con datos que se perderían, bajas, duplicados, discrepancias de identidad o una actividad sin cobertura suficiente, detener la sustitución y consultar al profesor. Incluir estados explícitos para ausencias o entregas pendientes, con celdas vacías en la nueva corrección. Un error devuelve `blocked` con incidencias y conserva la última salida válida.
+- Verificar los informes y ambos CSV antes de cerrar la entrega. Sustituir solo derivados reconocidos de la misma actividad. No dejar carpetas fechadas, duplicados ni archivos antiguos salvo petición expresa. Para la vía CSV independiente, generar en una zona temporal y sustituir solo los derivados validados.
 
 ## Dos vías de importación distintas
 
 | Perfil | Archivo y uso |
 | --- | --- |
 | `worksheet` | Hoja de calificación sin conexión descargada desde una tarea. Conserva sus identificadores de participante y columnas. |
-| `gradebook` | CSV exportado desde el libro de calificaciones, con columna de nota y columna de comentario de la actividad elegida. |
+| `gradebook` | Plantilla XLSX o CSV con listado, o exportación CSV independiente del libro, con columna de nota y columna de comentario de la actividad elegida. |
 
 Una rúbrica local usada para revisar trabajos no implica que la tarea tenga
 activada la calificación avanzada de Moodle. Si la tarea sí utiliza una rúbrica
@@ -225,13 +236,12 @@ de resolver enlaces simbólicos. Sin una raíz conocida se informa de que no se 
 verificado ese límite. Sin un registro de actividad disponible se emite un aviso explícito: solo se han comprobado los ID de actividad y
 convocatoria, sin vincular los documentos ni su versión.
 
-La salida es `calificaciones_<actividad>_<convocatoria>.csv`, UTF-8 con BOM,
+En la vía CSV independiente, la salida es `calificaciones_<actividad>_<convocatoria>.csv`, UTF-8 con BOM,
 conservando delimitador, orden de filas y columnas, identificadores y textos
 ajenos a la nota y el comentario configurados. El informe `grading-report.json`
 incluye las huellas de entradas, evaluación original, incidencias y auditoría
 por participante: valores anteriores, nuevos, cálculo y justificación.
-Repetir el proceso nunca sobrescribe un CSV; los informes reciben un nombre
-numerado cuando hace falta. La salida debe quedar fuera del plugin.
+En esta vía independiente, ejecutar en una carpeta temporal vacía. La utilidad protege los CSV existentes de una escritura accidental. Tras verificar la nueva corrección, conservar solo los archivos vigentes en la carpeta de actividad. La salida debe quedar fuera del plugin.
 
 ## Feedback posterior a cuestionarios
 

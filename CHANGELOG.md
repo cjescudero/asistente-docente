@@ -1,5 +1,11 @@
 # Historial
 
+## 0.17.0
+
+- El libro de Moodle en Excel aporta solo las cabeceras. Un listado independiente identifica al alumnado. Cada actividad tiene su CSV y el curso conserva un único acumulado con las demás calificaciones.
+- Al corregir de nuevo, el agente evalúa desde cero y sustituye los resultados de esa actividad después de validarlos. Una revisión de redacción conserva las notas.
+- Los comentarios se leen en un párrafo. Las observaciones de distintos conceptos se numeran y cada una reúne su evidencia y su explicación. Los cuestionarios aplican este formato también en inglés.
+
 ## 0.16.1
 
 - La inicialización propone el árbol numerado completo para nuevos cursos en español. Incluye «Alumnado» y «Salidas de campo» directamente en «02 Organización del curso» y conserva la selección expresa de fuentes para el Mapa docente.

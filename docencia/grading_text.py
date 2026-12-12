@@ -3,6 +3,7 @@
 from .language_context import current_language
 
 _ENGLISH = {
+    "El libro CSV acumulativo requiere --roster.": "Cumulative CSV export requires --roster.",
     "Perfil Moodle":
         "Moodle profile",
     "Versión de perfil Moodle no compatible.":

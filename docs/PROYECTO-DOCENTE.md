@@ -6,7 +6,7 @@ Abre la carpeta del curso y pide **«Inicia mi proyecto docente»** o **«Adapta
 | --- | --- |
 | Material de la asignatura | Material aportado por el docente y documentos incorporados expresamente como referencia del curso. |
 | Material generado por IA | Apuntes, actividades, bancos, cuestionarios, propuestas y wiki producidos durante el trabajo. |
-| Entregas | Originales del alumnado y hojas Moodle en `<actividad>/<convocatoria>/recibidos/`, calificaciones y comentarios privados en `correccion/`. |
+| Entregas | Originales del alumnado y hojas Moodle en `<actividad>/<convocatoria>/recibidos/`, hoja sin conexión en `correccion/` o [libro acumulativo](CALIFICACIONES.md#libro-acumulativo) en `Corrección/` con una carpeta por actividad. |
 | Notas del curso (opcional) | Ideas de clase o de examen, notas de planificación y borradores que el profesor quiere guardar y editar. |
 | Archivos de gestión del proyecto | Configuración, catálogo, historial y estado de actualización. Al iniciar un curso nuevo se crea oculta en macOS y Windows. La configuración y el catálogo se guardan cuando hacen falta. |
 

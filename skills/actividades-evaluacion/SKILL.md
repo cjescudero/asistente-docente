@@ -32,12 +32,16 @@ En `curso-v4`, organizar el lote en `Entregas/<actividad>/<convocatoria>/`,
 con el mismo identificador y nombre de carpeta que la actividad. Guardar los
 trabajos en `recibidos/entregas/`, la hoja Moodle original en `recibidos/` y las
 correspondencias explícitas, cuando sean necesarias, en `recibidos/identificacion/`.
-`correccion/` contiene evaluaciones, CSV modificados, auditoría e incidencias.
+Para el libro, guardar el acumulado en `Corrección/` del espacio de entregas y cada informe, auditoría y CSV individual en `Corrección/<actividad>/`. La hoja sin conexión usa `correccion/` del lote. Mantener todo resultado fuera de la wiki.
 Reutilizar el lote preparado y su LEEME; si falta, prepararlo dentro del encargo
 de evaluación según [Recepción y corrección](../../docs/ACTIVIDADES.md#recepción-y-corrección).
 La convocatoria distingue entrega ordinaria, recuperación u otros lotes acordados.
 Conservar originales intactos y distinguir entrada de salida. Respetar los destinos explícitos. Todo el lote queda fuera de la wiki;
 esa exclusión no impide la evaluación expresamente solicitada.
+
+## Una sola corrección vigente
+
+Ante una nueva corrección, evaluar de cero con los trabajos originales y el material docente vigente. No consultar informes, CSV, notas, comentarios ni auditorías anteriores como evidencia, ni siquiera al repartir el trabajo. Solo después de cerrar la valoración, integrar las otras actividades del acumulado. Preparar y comprobar los nuevos resultados antes de sustituir los derivados de esa actividad. Retirar los derivados obsoletos identificados sin tocar originales, otras actividades ni archivos ajenos. No dejar históricos, comparaciones, nombres numerados o carpetas por fecha salvo petición expresa. Si se pide solo redacción, conservar la valoración vigente y comprobar que no cambia ninguna nota.
 
 ## Preparar la evaluación
 
@@ -54,15 +58,8 @@ Si no existe rúbrica suficiente, proponer criterios antes de asignar calificaci
 
 Entregar un CSV importable con las notas y el feedback cuando el destino sea Moodle. Preparar un Excel adicional únicamente si el docente lo pide para revisión.
 
-Partir de la exportación original de Moodle para la vía elegida. Si el único
-original disponible es Excel, aprovechar una copia convertida a CSV cuando
-se puedan verificar filas, identificadores, encabezados, ceros iniciales y
-valores. Mantener la vía acordada. Si falta una correspondencia verificable,
-dejar pendiente la exportación afectada y continuar el análisis cualitativo.
-
-Para el libro de calificaciones, preferir el correo de la exportación vigente
-cuando esté disponible y sea único en el lote. Conservar el valor exacto y
-comprobar su correspondencia con la entrega. La hoja sin conexión de una tarea
+Para el libro, seguir [Libro acumulativo](../../docs/CALIFICACIONES.md#libro-acumulativo). Antes de cada exportación localizar la plantilla vigente, incluso si hay una copia anterior convertida. Leer solo las cabeceras del Excel. No usar ninguna de sus filas, salvo encargo expreso del profesor. Obtener identificaciones del listado oficial o de correspondencias ya verificadas. Usar el correo exacto cuando sea único. Resolver ambigüedades con el profesor. Conservar columnas ajenas y comprobar las altas, bajas y cambios de estructura. Generar los dos CSV con la utilidad, sin pedir al docente que edite configuraciones.
+La hoja sin conexión de una tarea
 usa su propio identificador de participante.
 
 ## Flujo
@@ -73,8 +70,8 @@ usa su propio identificador de participante.
 4. Calcular la nota solo con la escala y ponderación establecidas. Comprobar sumas, máximos, penalizaciones autorizadas y coherencia entre casos comparables. No recalibrar notas por una distribución esperada sin instrucción del profesor.
 5. Revisar cada descuento y cada máxima calificación con el mismo criterio. Preparar un informe reservado por actividad y sintetizar sus motivos en el comentario individual que acompañará a la nota en Moodle. Aplicar las pautas y el ejemplo de la [referencia de evaluación](references/evaluacion.md#revisar-las-calificaciones).
 6. Guardar la evaluación estructurada con evidencias por criterio y preparar el perfil de columnas según [Calificaciones de actividades](../../docs/CALIFICACIONES.md). El agente y el profesor valoran las evidencias; la utilidad comprueba cálculos, correspondencias y exportación, sin corregir los trabajos por sí misma.
-7. Generar la copia CSV con nota y comentario de los casos evaluados, preservando filas, identificadores y columnas ajenas. En el CSV, escribir los comentarios nuevos en una sola línea sin recortar el contenido y verificar que el archivo se relee con la codificación y el separador indicados. Registrar valor anterior, valor nuevo y justificación. Los datos obligatorios inconsistentes o correspondencias ambiguas bloquean la exportación; conservar el análisis cualitativo para resolverlas. No transformar entregas ausentes, ilegibles o pendientes en cero.
-8. Entregar evaluación por criterio, CSV, registro de cambios e incidencias para revisión docente. Indicar qué codificación y separador usar. En el libro, explicar los dos desplegables de identificación y el destino de cada par de columnas. Si se usa correo, elegir la columna «Dirección de correo» en «Mapa desde» y el campo «Dirección de correo» en «Mapa a». Vincular «(Real)» con la actividad existente y «(Retroalimentación)» con «Retroalimentación para» esa misma actividad. Seguir la [guía de importación](../../docs/MOODLE.md#importar-notas-y-comentarios-en-el-libro) para revisar los valores por defecto, la vista previa y el resultado. Si se usa la hoja sin conexión, comprobar las restricciones de calificación avanzada descritas en la [guía Moodle](../../docs/MOODLE.md#entregas-de-actividades).
+7. Generar la copia CSV con nota y comentario de los casos evaluados, preservando filas, identificadores y columnas ajenas. En Moodle, redactar un párrafo con un logro concreto. Cuando haya varios temas, numerarlos dentro del párrafo con «1)», «2)», etc. y reunir en cada uno observación, evidencia y explicación. Leer el resultado como lo verá el estudiante. En el CSV, escribir los comentarios nuevos en una sola línea sin recortar el contenido y verificar que el archivo se relee con la codificación y el separador indicados. Registrar la valoración vigente y su justificación. No registrar versiones anteriores de la corrección salvo petición expresa. Los datos obligatorios inconsistentes o correspondencias ambiguas bloquean la exportación; conservar el análisis cualitativo para resolverlas. No transformar entregas ausentes, ilegibles o pendientes en cero.
+8. Entregar evaluación por criterio, CSV, auditoría vigente e incidencias para revisión docente. Indicar qué codificación y separador usar. En el libro, explicar los dos desplegables de identificación y el destino de cada par de columnas. Si se usa correo, elegir la columna «Dirección de correo» en «Mapa desde» y el campo «Dirección de correo» en «Mapa a». Vincular «(Real)» con la actividad existente y «(Retroalimentación)» con «Retroalimentación para» esa misma actividad. Seguir la [guía de importación](../../docs/MOODLE.md#importar-notas-y-comentarios-en-el-libro) para revisar los valores por defecto, la vista previa y el resultado. Si se usa la hoja sin conexión, comprobar las restricciones de calificación avanzada descritas en la [guía Moodle](../../docs/MOODLE.md#entregas-de-actividades).
 
 ## Cierre
 

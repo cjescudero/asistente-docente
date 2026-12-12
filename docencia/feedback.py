@@ -43,8 +43,13 @@ def _number(value):
     return result
 
 
+def _paragraph(text):
+    """Keep feedback on one line without modifying Moodle's other cells."""
+    return " ".join(line.strip() for line in text.splitlines() if line.strip())
+
+
 def _sentence(text):
-    text = str(text).strip()
+    text = _paragraph(str(text))
     return text if not text or text[-1] in ".!?…" else text + "."
 
 
@@ -207,15 +212,22 @@ def _conceptual(questions, scores, metadata, priorities=None, language="es"):
                 if value["score"] < value["maximum"]]
     selected.sort(key=lambda item: (-(1 - item[1]["score"] / item[1]["maximum"]), -item[1]["count"]))
     parts = []
-    for concept, value in selected[:priorities["max_concepts"]]:
+    selected = selected[:priorities["max_concepts"]]
+    for index, (concept, value) in enumerate(selected, 1):
         detail = metadata.get("concepts", {}).get(concept, {})
         label = _localized(detail, "label", language) or concept
         marked = (value["score"] / value["maximum"] < priorities["marked_threshold"]
                   and value["count"] >= priorities["min_evidence"])
         prefix = "Dificultad acusada en" if marked else "Aspecto a revisar:"
-        parts.append(_sentence(f"{t(prefix)} {label}"))
+        number = f"{index}) " if len(selected) > 1 else ""
+        parts.append(_sentence(f"{number}{t(prefix)} {label}"))
+        if value["count"] == 1:
+            parts.append(t("Esta observación se basa en una sola pregunta."))
+        else:
+            evidence = t("En {missed} de las {total} preguntas sobre este tema no obtuviste la puntuación máxima.")
+            parts.append(evidence.format(missed=len(value["entries"]), total=value["count"]))
         guidance = [_localized(detail, "guidance", language)] + [_localized(entry, "guidance", language) for entry in value["entries"]]
-        parts.extend(_sentence(advice) for advice in dict.fromkeys(guidance) if advice)
+        parts.extend(dict.fromkeys(_sentence(advice) for advice in guidance if advice))
         references = _student_references(detail, material_access)
         for entry in value["entries"]:
             references.extend(_student_references(entry, material_access))
@@ -586,6 +598,7 @@ def build_feedback(manifest_path, input_paths, config_path, output_dir, *,
                 except (KeyError, TypeError, ValueError, AttributeError) as exc:
                     incident("INVALID_METADATA", diagnostic("No se pudo generar feedback con los metadatos: ") + str(exc), **context)
                     continue
+                feedback = _paragraph(feedback)
                 report["students"]["with_feedback"] += 1
             result = list(cells)
             if gradebook is None:

@@ -110,7 +110,7 @@ exportación a Moodle tienen su propio [contrato](CALIFICACIONES.md).
 ## Recepción y corrección
 
 Al terminar la actividad, el agente ofrece preparar su carpeta de recepción.
-Al aceptar, crea el lote en el espacio asignado a **Entregas**. El ejemplo usa su nombre predeterminado y lleva el mismo nombre de carpeta e identificador
+Al aceptar, crea el lote en el espacio asignado a **Entregas**. El ejemplo de hoja sin conexión usa su nombre predeterminado y lleva el mismo nombre de carpeta e identificador
 que la actividad. Reutiliza la convocatoria conocida; si no se ha concretado
 y no hay ambigüedad, usa `ordinaria` e indica ese destino. Ante una diferencia entre el identificador registrado y el
 nombre de la carpeta, aclara la correspondencia antes de crear el lote.
@@ -139,15 +139,8 @@ conservar sus archivos, integrar solo información necesaria y mostrar qué falt
 no duplicar carpetas, reglas o enlaces ni sobrescribir descargas o correcciones.
 La estructura vacía significa «pendiente de entregas», no «recibido» ni «evaluado».
 
-El profesor coloca las entregas y el CSV de la misma actividad y convocatoria en
-`recibidos/` y pide: «Evalúa estas entregas y prepara la hoja de Moodle con notas
-y feedback». El agente consulta los criterios, comprueba identificadores y
-columnas, corrige y produce una copia importable en `correccion/`, junto con la
-evaluación por criterio y las incidencias. Un encargo completo no exige pedir la
-exportación una segunda vez. El profesor revisa el resultado y lo importa en Moodle.
+Para una hoja de tarea sin conexión, usar el CSV de `recibidos/` y la carpeta `correccion/` del lote. Para el [libro acumulativo](CALIFICACIONES.md#libro-acumulativo), la plantilla XLSX aporta exclusivamente las cabeceras y el listado independiente aporta las identidades. En esa vía, guardar una sola corrección por actividad en `Corrección/<actividad>/` y el CSV acumulado en `Corrección/` del curso. No crear además una carpeta vacía de corrección en el lote. Al volver a evaluar, partir de cero y sustituir los derivados validados sin conservar históricos salvo petición expresa.
 
-La utilidad trabaja con CSV, aunque pueda abrirse en Excel. Un `.xlsx` necesita
-conversión verificada o una nueva descarga CSV; no se admite directamente.
 Los JSON de evaluación, perfil de columnas y auditoría son preparados por el
 agente y no tiene que rellenarlos el profesor. Todo el lote queda fuera del
 corpus de la wiki. Los originales se conservan intactos.

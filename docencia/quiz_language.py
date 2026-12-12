@@ -28,6 +28,9 @@ _TEXT = {
     "Informe de cobertura": "Coverage report",
     "Has alcanzado la puntuación máxima en los aspectos evaluados.": "You earned full credit on the assessed topics.",
     "Dificultad acusada en": "Priority for review:", "Aspecto a revisar:": "Topic to review:",
+    "Esta observación se basa en una sola pregunta.": "This observation is based on a single question.",
+    "En {missed} de las {total} preguntas sobre este tema no obtuviste la puntuación máxima.":
+        "You received less than full credit on {missed} of the {total} questions on this topic.",
     "Material para repasar:": "Study materials:",
     "Revisa los contenidos evaluados con puntuación inferior al máximo.": "Review the topics on which you received less than full credit.",
     "Los metadatos no incluyen orientaciones conceptuales específicas.": "The question bank provides no further study guidance.",
