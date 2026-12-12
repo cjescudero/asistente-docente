@@ -61,6 +61,38 @@ class CourseGrades(unittest.TestCase):
         with Path(path).open(encoding="utf-8-sig", newline="") as stream:
             return list(csv.reader(stream, strict=True))
 
+    def test_export_date_omitted_but_grade_and_similar_columns_preserved(self):
+        date = "Última descarga de este curso"
+        other = "Tarea: Última descarga de este curso (Real)"
+        headers = self.head[:2] + [date] + self.head[2:] + [other]
+        self.xls(self.template, [headers])
+        first = self.run_book()
+        full = self.rows(self.full)
+        self.assertEqual(full[0], self.head + [other])
+        self.assertEqual(first["gradebook"]["excluded_columns"], [date])
+        self.assertEqual(self.rows(first["outputs"][1])[0], self.ids + ["N1", "C1"])
+        # A previous export may still contain this metadata, blank or populated.
+        full[0].append(date)
+        full[1].append("1234567890")
+        with self.full.open("w", encoding="utf-8-sig", newline="") as stream:
+            csv.writer(stream).writerows(full)
+        self.xls(self.template, [self.head + [other, "Last downloaded from this course"]])
+        second = self.run_book(2)
+        self.assertNotEqual(first["input_sha256"]["template_header"],
+                            second["input_sha256"]["template_header"])
+        updated = self.rows(self.full)
+        self.assertEqual(updated[0], self.head + [other])
+        self.assertEqual(updated[1][:5], full[1][:5])
+        self.assertEqual(updated[1][5:7], full[1][3:5])
+
+    def test_moodle_date_in_csv_template(self):
+        self.template = self.root / "template.csv"
+        with self.template.open("w", encoding="utf-8-sig", newline="") as stream:
+            csv.writer(stream).writerow(self.head + ["U\u0301ltima descarga de este curso"])
+        result = self.run_book()
+        self.assertEqual(self.rows(self.full)[0], self.head)
+        self.assertEqual(len(result["gradebook"]["excluded_columns"]), 1)
+
     def test_only_header_identity_and_feedback(self):
         self.xls(self.template, [self.head, ["BAD", 1, "invalid", 0, "fake", 10, "fake", 99],
                                  ["B", 2, "a@example.org", 0, "fake", 10, "fake", 99]])

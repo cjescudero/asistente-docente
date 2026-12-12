@@ -9,11 +9,22 @@ import json
 import os
 import re
 import tempfile
+import unicodedata
 from pathlib import Path
 
 from .course_outputs import course_output
 from .feedback import _PACKAGE_ROOT, _read_csv
 from .language_context import current_language
+
+
+def _export_timestamp(name):
+    """Match only Moodle's timeexported metadata, never a graded activity."""
+    normalized = unicodedata.normalize("NFC", " ".join(name.split())).casefold()
+    return normalized in {
+        "última descarga de este curso",
+        "última descarga deste curso",
+        "last downloaded from this course",
+    }
 
 
 def _msg(es, en):
@@ -183,8 +194,10 @@ def export_book(evaluation, template, config_path, output_dir, roster):
         _check(isinstance(ids, list) and key in _header(ids) and not set(ids).intersection(pair),
                "Revisa identity_columns e identifier_column.",
                "Check identity_columns and identifier_column.")
-        header, _ = _table(template, config.get("template_sheet"), template=True,
-                           delimiter=config.get("delimiter"))
+        template_header, _ = _table(template, config.get("template_sheet"), template=True,
+                                    delimiter=config.get("delimiter"))
+        # Moodle validates even an unmapped timestamp. A template has no export date.
+        header = [s for s in template_header if not _export_timestamp(s)]
         missing = [s for s in ids + pair if s not in header]
         _check(not missing, f"Faltan columnas en la plantilla: {missing}", f"Missing template columns: {missing}")
         full = parent / _msg("Calificaciones y comentarios de todas las entregas.csv",
@@ -240,7 +253,8 @@ def export_book(evaluation, template, config_path, output_dir, roster):
             if snapshots[full] is not None:
                 cols, values = _table(full, None, delimiter=",")
                 previous = _index(cols, values, key)
-                lost = [s for s in cols if s not in header and any(v[s] for v in previous.values())]
+                lost = [s for s in cols if s not in header and not _export_timestamp(s)
+                        and any(v[s] for v in previous.values())]
                 _check(not lost, f"Columnas con datos que se perderían: {lost}",
                        f"Nonempty columns would be lost: {lost}")
                 _check(previous.keys() <= students.keys(),
@@ -274,11 +288,12 @@ def export_book(evaluation, template, config_path, output_dir, roster):
                 merged.append([new[s] if s in new else prior.get(s, "") for s in header])
             data = {single: _csv_bytes([fields, *entries]), full: _csv_bytes([header, *merged])}
             report["input_sha256"].pop("moodle")
-            report["input_sha256"]["template_header"] = _digest(_csv_bytes([header]))
+            report["input_sha256"]["template_header"] = _digest(_csv_bytes([template_header]))
             report["input_sha256"]["identities"] = _digest(blank.read_bytes())
             report["gradebook"] = {"activity_id": config["activity_id"], "attempt_id": config["attempt_id"],
                                    "file": single.name, "columns": pair, "identity_columns": fields[:-2],
-                                   "template": template.name, "header_only": True}
+                                   "template": template.name, "header_only": True,
+                                   "excluded_columns": [s for s in template_header if _export_timestamp(s)]}
             report["outputs"] = [str(full), str(single)]
             report["output_sha256"] = {p.name: _digest(b) for p, b in data.items()}
             data[audit] = (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode()

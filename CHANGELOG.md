@@ -1,5 +1,9 @@
 # Historial
 
+## 0.18.1
+
+- Al crear o actualizar el CSV acumulativo, el plugin omite la columna «Última descarga de este curso». Así se evita que Moodle rechace una fecha de exportación vacía. Se conservan las calificaciones, los comentarios y el orden de las demás columnas. La auditoría identifica la columna excluida y mantiene la huella de las cabeceras originales.
+
 ## 0.18.0
 
 - El asistente prepara defensas escritas de prácticas con preguntas comunes y evidencias elegidas por cada estudiante. Distingue las fases de un proyecto, relaciona las observaciones con la teoría y plantea cómo comprobar una predicción en una situación nueva.
