@@ -53,7 +53,10 @@ Revisar las preguntas y tareas de cada enunciado original. Elegir las que
 permitan profundizar en un resultado propio mediante la teoría de clase o
 una situación nueva. Comprobar qué razonamiento se evalúa en cada práctica
 o fase y cómo se puntúa.
-Respetar el alcance pedido y el tiempo de cada bloque. Si se solicita corregir
+En una revisión por apartados, guardar cada acuerdo en el proyecto y actualizar
+a la vez la respuesta modelo, las evidencias y la rúbrica. Distinguir el tiempo
+estimado del que se comunica y adaptar el formato a dónde se responde.
+Comprobar el reparto de puntos y la viabilidad de la versión acordada. Si se solicita corregir
 respuestas, usar [evaluación de actividades](../actividades-evaluacion/SKILL.md).
 
 ## Diálogo de diseño

@@ -59,7 +59,10 @@ Si no existe rúbrica suficiente, proponer criterios antes de asignar calificaci
 Al corregir un examen abierto sobre una entrega, aplicar la
 [guía de defensas escritas](../../docs/DEFENSAS.md) y la rúbrica de la versión
 examinada. Registrar las evidencias del examen y los cotejos que exija cada
-indicador. Presentar los puntos y las decisiones pendientes para revisión
+indicador. Contrastar cada fase con su entrega original. Distinguir cumplimiento,
+rectificación y competencia actual. Aplicar los niveles de crédito acordados y
+dejar abiertas las discrepancias que requieran más evidencia.
+Presentar los puntos y las decisiones pendientes para revisión
 docente. Si se pide preparar la rúbrica sin corregir exámenes, usar
 [preparación de actividades](../actividades-preparacion/SKILL.md).
 

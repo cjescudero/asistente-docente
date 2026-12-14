@@ -10,7 +10,7 @@ uso de IA.
 
 1. **Delimitar la defensa.** Recuperar los enunciados, objetivos y criterios
    vigentes y las fuentes de teoría pertinentes. Confirmar solo lo que falte
-   sobre la modalidad del trabajo y de la defensa, el tiempo por bloque, los
+   sobre la modalidad del trabajo y de la defensa, el tiempo disponible, los
    apoyos permitidos, la escala y los pesos. Si solo se pide una rúbrica para
    un examen existente, conservar sus preguntas, condiciones y puntuaciones.
 2. **Revisar las dificultades observadas.** Antes de elegir o revisar preguntas,
@@ -42,11 +42,11 @@ uso de IA.
 6. **Comprobar la duración.** Redactar respuestas breves de máxima puntuación
    con los recursos permitidos. Estimar por pregunta la lectura, el recuerdo,
    el razonamiento y la escritura o los dibujos. Añadir revisión y comprobar
-   cada bloque por separado. Si falta tiempo, reducir repeticiones y cargas
+   cada práctica o agrupación acordada. Si falta tiempo, proponer reducir repeticiones y cargas
    descriptivas. Distinguir estimaciones, con sus supuestos, de pruebas
-   cronometradas. Si se contesta sobre papel, dejar huecos amplios sin rayas,
-   mantener juntos pregunta y respuesta y revisar las páginas impresas o
-   renderizadas.
+   cronometradas. Conservar el texto aprobado si el profesor prefiere ajustar el
+   tiempo. Mantener la estimación en la guía interna. Imprimir solo la duración
+   que se haya decidido comunicar.
 7. **Revisar las pistas entre apartados.** Aplicar la [revisión cruzada de los
    enunciados](ACTIVIDADES.md#revisión-cruzada-de-los-enunciados) a toda la
    defensa. Comprobar especialmente que la continuación hipotética no revele
@@ -56,10 +56,46 @@ uso de IA.
 
 Conservar la [versión de la actividad](ACTIVIDADES.md#registro-ligero-de-actividad).
 Separar el examen del alumnado de la rúbrica, la ficha de corrección y el
-ejemplar resuelto del profesor. Para el resuelto, mostrar dentro de cada hueco
+ejemplar resuelto del profesor. Para el resuelto, mostrar junto a cada apartado
 una respuesta viable y distinguirla de las notas del corrector. Identificar
 los datos ficticios y comprobar que son coherentes de principio a fin.
 Una respuesta modelo representa una solución admisible entre otras.
+
+## Revisión por apartados y cierre
+
+Cuando el profesor quiera revisar pregunta a pregunta, presentar una cada vez.
+Mostrar el texto que leerá el estudiante, una respuesta posible de máxima
+puntuación, qué debe explicar y qué permite evaluar. Indicar qué se cotejará
+con la entrega y qué alternativas, errores o respuestas incompletas cambian
+la puntuación. Explicar el motivo de cualquier cambio propuesto.
+
+Guardar cada acuerdo en un registro docente del proyecto, fuera de los originales.
+Vincular código, texto aprobado, respuesta, evidencia y localizador, matices de
+corrección, pesos y decisiones pendientes. Distinguir propuestas de acuerdos.
+Al reanudar, continuar por el primer pendiente. Si se aplazan los pesos, revisarlos
+al final según la exigencia y el razonamiento de cada tarea. Al fusionar o retirar
+apartados, trasladar los criterios que sigan vigentes y eliminar referencias
+obsoletas de todas las salidas. Repetir la revisión cruzada tras componer el examen.
+
+### Lectura y respuesta en papel
+
+- Leer como estudiante con los únicos recursos permitidos. Precisar acción,
+  resultado, referencia de comparación y unidades. Desarrollar las siglas al
+  primer uso sin adelantar la respuesta. Aportar fórmulas o datos cuando se
+  evalúe su aplicación. Aceptar esquemas cuando comuniquen el razonamiento.
+- Numerar cada pregunta una sola vez e identificar la práctica en su título.
+  Dar a los subapartados códigos inequívocos. Usar bloques solo si se han
+  acordado. Reservar la versión para el profesorado y los campos de identificación
+  necesarios para la primera página del enunciado.
+- Si se responde en el examen, dejar espacio suficiente sin rayas y mantener
+  juntos pregunta y espacio. Si se responde en hojas aparte, componer un
+  enunciado compacto sin huecos. Indicar el límite acordado por práctica y
+  total, si existe. Pedir letra legible, orden de respuesta, identificación
+  autorizada y códigos de apartado en cada hoja, con numeración arriba a la
+  derecha. Adaptar las tareas de señalar figuras a un croquis o referencia.
+- Revisar la impresión, la legibilidad de fórmulas y figuras y si la respuesta
+  modelo cabe en las hojas disponibles. Conservar el mismo texto y datos en
+  el resuelto. Recalcular los ejemplos conectados y distinguir casos independientes.
 
 ## De la práctica al razonamiento
 
@@ -107,7 +143,7 @@ Evitar generalizar casos aislados o sumar recuentos de fases solapadas.
 **Convertir el patrón en una prueba.** Priorizar dificultades recurrentes y
 relevantes para los objetivos. Pedir que se justifique una decisión, se detecte
 un fallo o se aplique la recomendación a un caso nuevo. Reformular o sustituir
-preguntas antes de añadir otras. Conservar cobertura, pesos y tiempo por bloque.
+preguntas antes de añadir otras. Conservar cobertura, pesos y tiempo disponible.
 En la guía reservada, relacionar cada dificultad elegida con su fuente agregada,
 la pregunta, el indicador y la evidencia de que se ha superado. Omitir nombres,
 citas identificables y detalles que permitan reconocer a una persona. Al adaptar
@@ -130,7 +166,7 @@ el crédito parcial mediante indicadores independientes o niveles con
 descriptores y puntos explícitos. Incluir ejemplos de respuestas límite,
 alternativas válidas y aproximaciones aceptables. Comprobar que todos los
 indicadores responden a lo pedido y que sus máximos cuadran por pregunta,
-bloque, dimensión y total.
+práctica, dimensión y total.
 
 Admitir una rectificación razonada. Si el estudiante localiza un error propio,
 explica su causa y justifica cómo lo corregiría, puede alcanzar el máximo de
@@ -141,7 +177,7 @@ solo después de puntuar, por separado y sin alterar la nota. Si antes solo
 faltaba documentación, indicar qué se acredita ahora sin inferir desconocimiento
 previo ni atribuir el cambio al feedback.
 
-Preparar una ficha por defensa con identificador verificado, versión y bloque.
+Preparar una ficha por defensa con identificador verificado, versión y práctica o agrupación acordada.
 Registrar cada indicador por separado, con una fila propia o una casilla
 identificada dentro de la pregunta. Mantener los mismos códigos en papel y
 en la revisión asistida. La rúbrica define los códigos y los importes una sola vez.
@@ -149,6 +185,37 @@ en la revisión asistida. La rúbrica define los códigos y los importes una sol
 | Pregunta e indicador | Evidencia del examen y página | Contraste con la entrega y localizador | Estado y motivo | Puntos / máximo |
 | --- | --- | --- | --- | --- |
 | | | | | |
+
+### Cotejo por fase y crédito parcial
+
+Cuando el cumplimiento forme parte de la evaluación, identificar qué tarea
+exigía el enunciado de cada fase y qué archivo, dato o figura permite comprobarla.
+Distinguir lo exigido, lo efectivamente entregado y lo que hoy se sabe explicar.
+Una mejora posterior puede acreditar aprendizaje, pero no ejecución anterior.
+No exigir retrospectivamente comprobaciones nuevas. Si el examen no permite
+valorar un requisito, señalar la laguna al profesor antes de fijar la rúbrica.
+
+Para cada indicador, concretar qué basta para el máximo, qué merece crédito
+parcial si procede y qué resulta insuficiente. Documentar la respuesta y su
+localización, la evidencia original y la discrepancia. Distinguir aproximación
+de memoria, limitación del método, omisión comprobada y contradicción sustancial.
+Una incoherencia aislada no demuestra falta de autoría ni uso de IA.
+
+Por ejemplo, una fase exigía dos ensayos y el segundo solo consta en la siguiente.
+Si el criterio de ejecución vale 1 punto y concede 0,5 por un ensayo documentado,
+asignar 0,5 tras verificar la omisión. Si explica bien por qué hacían falta ambos,
+puede obtener el punto completo de razonamiento. Si falta el archivo para decidir,
+dejar abierta la ejecución y conservar el punto acreditado.
+
+### Comprobación de las fichas
+
+Derivar las fichas de papel y digitales de los mismos indicadores. Si se usa
+una ficha interactiva, probar con datos ficticios máximo, cero, parcial, pendiente
+y sin revisar. Comparar subtotales y total con el cálculo manual sin redondeos
+intermedios. Verificar que guardar y recuperar conserva decisiones y evidencias,
+que se detectan versiones incompatibles y que reiniciar separa estudiantes.
+Una marca pendiente o sin revisar impide cerrar la nota. La revisión docente
+precede a cualquier exportación autorizada.
 
 ## Corregir una defensa
 

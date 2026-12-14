@@ -1,5 +1,10 @@
 # Historial
 
+## 0.18.5
+
+- La revisión de defensas conserva los acuerdos por apartado y sincroniza enunciado, respuesta modelo, criterios y evidencias. Permite responder en el examen o en hojas aparte.
+- La corrección distingue el cumplimiento de cada fase y el aprendizaje posterior. La guía incluye un caso de crédito parcial y comprobaciones para fichas en papel y digitales.
+
 ## 0.18.4
 
 - Al preparar defensas, el asistente revisa las preguntas y tareas originales de cada práctica. Retoma resultados de la entrega para que el estudiante los explique con la teoría de clase o aplique lo aprendido a una situación nueva. La guía docente identifica qué razonamiento se puntúa y comprueba que la respuesta cabe en el tiempo previsto.
