@@ -11,8 +11,8 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'scripts'))
-import setup_environment as setup
+sys.path.insert(0, str(ROOT))
+from scripts import setup_environment as setup
 
 
 class SetupTests(unittest.TestCase):
@@ -79,11 +79,63 @@ class SetupTests(unittest.TestCase):
                 self.assertEqual(setup.main(), 1)
                 self.assertEqual(run.call_count, 2)
 
+    def test_doctor_without_packages_keeps_reporting_system_tools(self):
+        with tempfile.TemporaryDirectory() as temp:
+            result = subprocess.run([sys.executable, "-S", str(ROOT / "scripts/docencia.py"),
+                                     "doctor", "--test-pdf"], cwd=temp, capture_output=True, encoding="utf-8")
+            self.assertEqual(result.returncode, 2, result.stderr)
+            info = json.loads(result.stdout)
+            self.assertTrue(info["system"])
+            self.assertIn("venv", info["setup_modules_found"])
+            self.assertIn("tesseract", info["optional_commands_found"])
+            self.assertIn("pptx", info["optional_modules_found"])
+            self.assertFalse(info["excel"])
+            self.assertEqual(info["pdf_test"], "missing_requirements")
+            self.assertEqual(list(Path(temp).iterdir()), [])
+
+    def test_diagnostics_survive_broken_driver_and_distinguish_optional_tools(self):
+        from docencia.capabilities import diagnose
+        with patch("docencia.capabilities.platform.system", return_value="Linux"), \
+             patch("docencia.capabilities.platform.freedesktop_os_release", return_value={"PRETTY_NAME": "Test OS"}), \
+             patch("docencia.capabilities.shutil.which", side_effect=lambda name: "/bin/tool" if name == "soffice" else None), \
+             patch("playwright.sync_api.sync_playwright", side_effect=OSError("blocked")):
+            info = diagnose(test_pdf=True)
+        self.assertEqual(info["distribution"], "Test OS")
+        self.assertTrue(info["optional_commands_found"]["soffice"])
+        self.assertFalse(info["optional_commands_found"]["tesseract"])
+        self.assertTrue(info["markdown"] and info["excel"])
+        self.assertFalse(info["pdf_ready"])
+        self.assertIn("blocked", info["errors"]["playwright"])
+
+    def test_pdf_generation_is_opt_in_and_verified(self):
+        from docencia.capabilities import diagnose
+        with patch("playwright.sync_api.sync_playwright"), \
+             patch.dict("os.environ", {"ASISTENTE_DOCENTE_CHROMIUM": sys.executable}), \
+             patch("docencia.capabilities.render.print_pdf", return_value=(False, "blocked")) as render:
+            self.assertEqual(diagnose()["pdf_test"], "not_requested")
+            render.assert_not_called()
+            info = diagnose(test_pdf=True)
+            self.assertTrue(info["chromium"])
+            self.assertFalse(info["pdf_ready"])
+            self.assertEqual(info["pdf_test"], "failed")
+            self.assertIn("blocked", info["errors"]["pdf"])
+            self.assertFalse(render.call_args.args[0].parent.exists())
+            render.return_value = (True, "generated")
+            self.assertEqual(diagnose(test_pdf=True)["pdf_test"], "failed")
+
+            def write_pdf(source, destination):
+                destination.write_bytes(b"%PDF-1.7")
+                return True, "generated"
+
+            render.side_effect = write_pdf
+            self.assertEqual(diagnose(test_pdf=True)["pdf_test"], "passed")
+            self.assertFalse(render.call_args.args[0].parent.exists())
+
     def test_doctor_accepts_basic_environment_but_reports_pdf_unavailable(self):
         spec = importlib.util.spec_from_file_location('docencia_cli', ROOT / 'scripts/docencia.py')
         cli = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(cli)
-        with patch.object(cli.importlib.util, 'find_spec', side_effect=lambda name: object() if name == 'markdown_it' else None):
+        with patch('docencia.capabilities.importlib.util.find_spec', side_effect=lambda name: object() if name == 'markdown_it' else None):
             output = io.StringIO()
             with redirect_stdout(output):
                 self.assertEqual(cli.main(['doctor']), 0)

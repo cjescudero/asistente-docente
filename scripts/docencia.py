@@ -4,9 +4,7 @@
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -98,6 +96,7 @@ def main(argv=None):
     review.add_argument("--model", required=True)
     doctor = commands.add_parser("doctor", help="Comprobar capacidades locales sin instalar dependencias")
     doctor.add_argument("--pdf", action="store_true", help="Exigir también las capacidades PDF")
+    doctor.add_argument("--test-pdf", action="store_true", help="Probar un PDF temporal / Test a temporary PDF offline")
     doctor.add_argument("--project", type=Path, help="Añadir diagnóstico del curso")
     for command in (catalog, questionnaire):
         command.add_argument("--direct-material", action="append", help="Actividad generada autorizada como entrada directa (ruta relativa o UUID)")
@@ -200,19 +199,10 @@ def main(argv=None):
                                      language=course_language(args.output, language=args.language))
             status = 2 if str(result["pdf_status"]).startswith(("PDF pendiente", "PDF pending")) else 0
         else:
-            from docencia.render import MATHJAX
-            result = {"python": sys.version.split()[0], "python_supported": sys.version_info >= (3,10),
-                      "excel": bool(importlib.util.find_spec("openpyxl")),
-                      "mathjax": MATHJAX.is_file(), "markdown": bool(importlib.util.find_spec("markdown_it")),
-                      "playwright": bool(importlib.util.find_spec("playwright")), "chromium": False}
-            if result["playwright"]:
-                from playwright.sync_api import sync_playwright
-                with sync_playwright() as playwright:
-                    browser_path = os.environ.get("ASISTENTE_DOCENTE_CHROMIUM") or playwright.chromium.executable_path
-                    result["chromium"] = Path(browser_path).is_file()
-            result["basic_ready"] = all(result[k] for k in ["python_supported", "mathjax", "markdown"])
-            result["pdf_ready"] = result["basic_ready"] and result["playwright"] and result["chromium"]
-            status = 0 if result["pdf_ready" if args.pdf else "basic_ready"] else 2
+            from docencia.capabilities import diagnose
+            result = diagnose(test_pdf=args.test_pdf)
+            require_pdf = args.pdf or args.test_pdf
+            status = 0 if result["pdf_ready" if require_pdf else "basic_ready"] else 2
             if args.project:
                 from docencia.project import check_project
                 result["project"] = check_project(args.project)

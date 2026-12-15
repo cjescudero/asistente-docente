@@ -75,6 +75,8 @@ Guarda una copia completa de Asistente docente y añade la ruta de su carpeta
 Tras la instalación, abre una conversación o inicia una sesión en la carpeta del
 curso. Escribe **«Inicia mi proyecto docente»**.
 
+Al empezar, el asistente [comprueba las herramientas disponibles](docs/INSTALACION.md#comprobación-de-herramientas-al-iniciar). Si falta alguna, te explica para qué sirve y te ofrece instalarla con tu permiso cuando sea posible. También puede guiarte paso a paso en Windows, macOS o Linux. Puedes dejar los complementos para más adelante.
+
 El agente te pregunta dónde guardas el material de la asignatura, los documentos generados por IA y las entregas. Si ya tienes carpetas, puedes conservarlas tal como están. En un curso nuevo prepara los tres espacios. Después puedes pedir «Crea el mapa con estas fuentes». El catálogo permite seguir encontrando un documento aunque cambies su nombre o ubicación.
 
 En ChatGPT y Claude, comprueba que tu espacio de trabajo haya sincronizado
@@ -255,7 +257,7 @@ el instalador muestra la ruta del intérprete y cómo ejecutar el diagnóstico.
 `--dev` conserva `.venv` para desarrollo. `doctor --project RUTA_CURSO` añade la
 comprobación del proyecto; `doctor` sin esa opción mantiene el diagnóstico de
 capacidades. Distingue `basic_ready` y `pdf_ready`; usa `doctor --pdf` para exigir
-las capacidades PDF. Un PDF concreto requiere comprobar su generación.
+las capacidades PDF y `doctor --test-pdf` para probar la generación de un PDF temporal.
 
 La instalación básica prepara Markdown y el lector de la wiki. Añade `--pdf`
 para instalar Playwright y Chromium; `--dev` prepara validaciones y pruebas.

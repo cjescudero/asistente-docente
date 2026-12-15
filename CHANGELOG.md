@@ -1,5 +1,17 @@
 # Historial
 
+## 0.22.0
+
+- Al iniciar o adaptar un curso, el asistente comprueba qué herramientas están disponibles para los materiales y tareas del profesor. Distingue entre herramientas ausentes, bloqueadas y pendientes de comprobación.
+- Si falta alguna, explica para qué sirve y ofrece instalarla con permiso cuando sea posible. También guía al profesor paso a paso en Windows, macOS y Linux. Las funciones opcionales pueden aplazarse.
+- El diagnóstico `doctor` revisa Markdown, Excel, MathJax, Playwright, Chromium y alternativas para leer documentos y reconocer texto. La nueva opción `doctor --test-pdf` comprueba la generación de un PDF temporal con una fórmula.
+
+### English
+
+- Course setup checks which tools are available for the teacher’s materials and tasks. It distinguishes missing, blocked and unverified capabilities.
+- The assistant explains what is needed and offers installation with permission where possible, or step-by-step guidance on Windows, macOS and Linux. Optional tools can be deferred.
+- The expanded `doctor` command checks Markdown, Excel, MathJax, Playwright, Chromium and optional document and OCR tools. Run `doctor --test-pdf` to test rendering a temporary PDF with a formula.
+
 ## 0.21.0
 
 - Al iniciar el curso, el asistente ofrece crear el mapa con todo el material docente admisible. Respeta las exclusiones y la selección anterior. La consulta comienza por `index.md` y profundiza en páginas y originales cuando hace falta.

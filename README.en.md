@@ -12,7 +12,7 @@ Turn course materials into a linked course wiki, assignments, study notes, print
 
 1. **Install in your teaching environment.** Choose your route from the table below. The GitHub marketplace address is `https://github.com/cjescudero/asistente-docente`. The plugin identifier is `asistente-docente`.
 2. **Open your course folder** and give the agent access. A locally available OneDrive or SharePoint folder also works. If your host does not automatically read project instructions, ask it to read the course's `AGENTS.md`.
-3. Say **“Set up my course.”** For a new English course the agent proposes **Course materials**, **AI-generated materials** and **Student submissions**. You can assign your existing folders and keep the original files in place. Choose which sources the course map may use. Ask **“What can I do next?”** at any point.
+3. Say **“Set up my course.”** The assistant checks the tools available for your course, explains what is missing and offers to install it with your permission where possible. If it cannot install a tool, it guides you step by step on Windows, macOS or Linux. You can defer optional tools. For a new English course the agent proposes **Course materials**, **AI-generated materials** and **Student submissions**. You can assign your existing folders and keep the original files in place. Choose which sources the course map may use. Ask **“What can I do next?”** at any point.
 
 | Environment | How to install |
 | --- | --- |

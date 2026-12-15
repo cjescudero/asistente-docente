@@ -1,6 +1,6 @@
 ---
 name: proyecto-docente-inicializacion-adaptacion
-description: "Use for course setup and adaptation, including requests to reorganise the course or to move or rename an original course file or folder. Reply in the user's language from the first message. Show exact paths and wait for approval before moving originals. “Set up my course” starts in English and keeps originals in place. Usar para iniciar o adaptar un curso, asignar carpetas, habilitar notas y cuando se pida reorganizar, mover o renombrar originales del curso. Responder en el idioma de la petición desde el primer mensaje y esperar confirmación explícita de las rutas de cada traslado."
+description: "Use for course setup, tool checks, installation guidance and adaptation, including requests to reorganise the course or to move or rename an original course file or folder. Reply in the user's language from the first message. Show exact paths and wait for approval before moving originals. “Set up my course” starts in English and keeps originals in place. Usar para iniciar o adaptar un curso, comprobar herramientas y ayudar a instalar las necesarias, asignar carpetas, habilitar notas y cuando se pida reorganizar, mover o renombrar originales del curso. Responder en el idioma de la petición desde el primer mensaje y esperar confirmación explícita de las rutas de cada traslado."
 ---
 
 # Proyecto docente: inicialización y adaptación
@@ -15,7 +15,7 @@ Elige el idioma a partir de la petición antes de enviar el primer mensaje visib
 
 Inspect the course folder using file tools. Use the [portable layout](../../docs/PORTABLE.md) for newly created paths, including when adapting a folder that already contains course materials. Keep existing folders at their exact paths. Follow the [setup and verification procedure](../../docs/PORTABLE.md#adaptar-una-carpeta-con-materiales) for a mixed layout, using a verified Python interpreter or the file-based fallback. Pass a requested persistent material preference via `--output-language en|es` when using `init-project`. Use the [English course profile](../../templates/en/course-profile.md) when appropriate.
 
-On Windows, an executable on PATH or in a copied virtual environment is not proof that Python works. If no working interpreter has been verified, start with file tools instead of invoking `python.exe` to check availability. If Windows reports a missing Python DLL or an interpreter cannot start, stop using that executable. Keep setup going with file tools and explain which later operations need a working local runtime. A system repair or Python installation is a separate task.
+On Windows, an executable on PATH or in a copied virtual environment is not proof that Python works. If no working interpreter has been verified, start with file tools instead of invoking `python.exe` to check availability. If Windows reports a missing Python DLL or an interpreter cannot start, stop using that executable. Keep setup going with file tools and explain which later operations need a working local runtime. Offer to install missing tools where possible, or guide the teacher through setup for their OS. Wait for consent before installing.
 
 Guiar al profesor ante «Inicia mi proyecto docente» o «Adapta mi curso existente»
 hasta un proyecto preparado para trabajar. No exigir comandos ni una ficha completa. Esta skill prepara la
@@ -28,6 +28,15 @@ sobre siguientes pasos y posibilidades, invocar
 [Proyecto docente: ayuda](../proyecto-docente-ayuda/SKILL.md) antes de responder.
 Transferirle el objetivo, las decisiones conocidas y los resultados de esta tarea;
 tras resolver la duda, retomar el encargo ya autorizado.
+
+## Comprobar las herramientas al empezar
+
+Antes de crear o modificar el curso, revisar las instrucciones y aplicar el [diagnóstico de herramientas](../../docs/INSTALACION.md#comprobación-de-herramientas-al-iniciar). Hacerlo en cada inicio, incluso sin Python. Reutilizar resultados válidos de la misma sesión.
+
+1. Distinguir el equipo del profesor del entorno donde trabaja el agente. Comprobar acceso al curso, lectura de instrucciones, posibilidad de escribir, ejecutar comandos, descargar e instalar. Revisar los formatos presentes y las herramientas nativas del anfitrión sin abrir entregas ni ejecutar archivos del curso.
+2. Con Python 3.10+ verificado, ejecutar `scripts/docencia.py doctor` desde la instalación de confianza. Revisar Markdown, Excel, MathJax, Playwright, Chromium y las alternativas para documentos, diapositivas, PDF y OCR. Si procede exportar PDF, usar `doctor --test-pdf`. Sin intérprete o terminal, comprobar lo posible con las herramientas del anfitrión. Distinguir ausente, detectado, comprobado, bloqueado y desconocido.
+3. Explicar en el idioma de la petición qué funciona, qué falta instalar y para qué tarea, y qué es opcional. Si hay carencias, ofrecer instalar las herramientas necesarias cuando sea posible. Indicar componentes, destino, descargas y permisos. Esperar aprobación específica antes de instalar. Si no es posible o lo prefiere el profesor, guiarle paso a paso según su sistema operativo. Si aplaza, conservar los avances posibles sin insistir.
+4. Tras la instalación, repetir las pruebas en el entorno que usará el curso. Dar el resultado y retomar la preparación. El permiso para instalar no autoriza mover originales ni crear el mapa. No bloquear la estructura por complementos ausentes.
 
 ## Reconocer el curso y acordar los espacios
 
@@ -68,7 +77,7 @@ Si se solicita la adopción de un curso anterior, explicar las correspondencias 
 
 Antes de declarar el curso preparado, comprueba el código de salida, el JSON y los cambios reales. Una salida vacía, un fallo o una propuesta pendiente requieren comprobar lo que se escribió antes de reintentar o continuar mediante archivos. Ejecuta `check-project` después de aplicar y revisa sus avisos. Si trabajaste sin Python, vuelve a leer `AGENTS.md` y la configuración, comprueba las rutas acordadas y aclara que la validación de la CLI y el catálogo siguen pendientes si no se ejecutaron. Comprueba también que el anfitrión pueda leer las instrucciones del curso.
 
-Indicar las carpetas asignadas, lo ya comprobado y las decisiones que faltan. Invocar la ayuda inline para orientar el cierre. Si falta el mapa y el docente aún no ha decidido, preguntar «¿Quieres que cree un mapa docente para localizar y reutilizar los materiales en las próximas tareas? Incluiré todo el material docente admisible de las carpetas acordadas. Puedes indicar qué excluir. Las exclusiones reducen la cobertura del índice y pueden hacer más lenta la búsqueda». En inglés, “Would you like me to create a course map to find and reuse materials in future tasks? I’ll include all eligible teaching materials in the agreed folders. You can specify exclusions, which may make searches slower or less complete.”
+Indicar las carpetas asignadas, las funciones verificadas, las instalaciones realizadas y las decisiones o limitaciones pendientes. Invocar la ayuda inline para orientar el cierre. Si falta el mapa y el docente aún no ha decidido, preguntar «¿Quieres que cree un mapa docente para localizar y reutilizar los materiales en las próximas tareas? Incluiré todo el material docente admisible de las carpetas acordadas. Puedes indicar qué excluir. Las exclusiones reducen la cobertura del índice y pueden hacer más lenta la búsqueda». En inglés, “Would you like me to create a course map to find and reuse materials in future tasks? I’ll include all eligible teaching materials in the agreed folders. You can specify exclusions, which may make searches slower or less complete.”
 
 Al ofrecer el mapa, explicar la [mejora continua](../../docs/MAPA-DOCENTE.md#mejora-continua). «Por defecto guardaré propuestas para revisarlas juntas. ¿Prefieres que consulte cada mejora o que incorpore automáticamente las que se puedan verificar sin dudas?» / “By default I’ll collect suggestions for batch review. Would you prefer to approve each change or automatically incorporate verified, unambiguous improvements?” No exigir otra respuesta para usar la modalidad acumulativa. Respetar la elección previa. Guardar la elección con `init-project --wiki-mode cumulative|manual|automatic` sobre el curso o el campo `wiki_mode` al preparar archivos. Nunca deducir autorización automática de un sí a crear el mapa.
 

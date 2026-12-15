@@ -52,6 +52,8 @@ qué se ha comprobado y qué queda pendiente; no concluir por un nombre o fecha.
 El contexto orienta la comprobación, no acredita por sí solo que un PDF existe,
 un banco está validado o unas notas se han importado en Moodle.
 
+Para dudas de herramientas o instalación, consultar el [diagnóstico de inicio](../../docs/INSTALACION.md#comprobación-de-herramientas-al-iniciar). Reutilizar las comprobaciones disponibles. Si pide preparar lo que falta, continuar con la [skill de preparación](../proyecto-docente-inicializacion-adaptacion/SKILL.md) solo en su apartado de herramientas, sin reinicializar el curso.
+
 ## Reconocer el estado sin leerlo todo
 
 1. Identificar la raíz y leer las instrucciones aplicables. Consultar

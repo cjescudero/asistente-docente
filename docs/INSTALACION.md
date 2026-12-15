@@ -52,13 +52,13 @@ disponibles localmente. Instalar el plugin no concede ese acceso ni configura
 la sincronización.
 
 Pide **«Inicia mi proyecto docente»**. Puedes añadir la materia y el nivel, si
-los conoces. La skill ya implementada:
+los conoces. El asistente sigue estos pasos.
 
 - Pregunta solo por el contexto, las carpetas, los tipos de material y las
   exclusiones que falten; permite dejar la selección pendiente.
 - Prepara los espacios **Material de la asignatura**, **Material generado por IA** y **Entregas**. Si ya tienes carpetas, puedes asignar las tuyas y seguir trabajando con ellas.
 - Conserva las instrucciones del profesor en `AGENTS.md`, consulta los conflictos y pide aprobación antes de trasladar originales.
-- Comprueba las entradas y capacidades disponibles. Cuando haga falta una selección persistente o un catálogo, se crea **Gestión del proyecto**.
+- [Revisa las herramientas disponibles](#comprobación-de-herramientas-al-iniciar) antes de escribir en la carpeta. Si el curso necesita un catálogo o una selección persistente, prepara **Gestión del proyecto**.
 - Recomienda crear el mapa. Puedes encargarlo cuando hayas elegido las carpetas que le servirán de fuente.
 
 Comprueba que el agente ha leído `AGENTS.md`; si su aplicación no lo carga,
@@ -66,6 +66,18 @@ pídele que lo lea al comenzar. El plugin no genera `CLAUDE.md` por sistema.
 Una petición sencilla con texto o adjuntos suficientes puede resolverse sin wiki
 ni proyecto completo. Véanse el [contrato del curso](PROYECTO-DOCENTE.md), el
 [ejemplo sintético](../examples/curso-v4/README.md).
+
+### Comprobación de herramientas al iniciar
+
+El asistente comprueba qué puede hacer con tu curso. Por ejemplo, «Puedo organizar tus carpetas y preparar cuestionarios. Para imprimirlos en PDF falta Chromium. ¿Quieres que lo instale en tu equipo? También podemos seguir con HTML y dejar la impresión para después».
+
+Si el asistente puede instalar la herramienta, te explica qué descargará y dónde la guardará. Con tu permiso, realiza la instalación y comprueba el resultado. Si no puede, te indica un paso cada vez y espera a que le digas qué aparece en pantalla. No necesitas conocer comandos para empezar.
+
+**¿Dónde falta la herramienta?** Si trabajas en un entorno remoto, instalar programas en tu ordenador puede no cambiar lo que el asistente puede hacer. Antes de instalar, el asistente distingue ambos entornos. Si no puede comprobar el tuyo, te pregunta qué sistema utilizas solo cuando necesita guiarte. En un equipo gestionado puede preparar una petición para el personal técnico.
+
+**¿Qué puedo aplazar?** Con acceso de escritura puedes preparar las carpetas y las instrucciones sin Python. Para el catálogo y las herramientas de cuestionarios se necesita Python. Las demás necesidades dependen de lo que quieras hacer. Por ejemplo, leer un PDF existente y generar uno nuevo requieren capacidades distintas. Puedes pedir «Vuelve a comprobar mis herramientas» sin cambiar el proyecto.
+
+[Pasos de instalación según el sistema operativo](#preparar-las-herramientas-según-el-sistema-operativo).
 
 ## Instalación para administradores
 
@@ -248,8 +260,10 @@ de archivos del agente, sin Python. Las utilidades que lo usan necesitan
 
 | Capacidad | Requisito adicional |
 | --- | --- |
-| Bancos GIFT, feedback CSV, validación del mapa y grafo | Biblioteca estándar de Python |
-| Lector de la wiki y conversión de Markdown | `requirements.txt` |
+| Catálogo, GIFT, feedback CSV, validación estructural y grafo | Biblioteca estándar de Python |
+| Lector, comprobación de secciones y navegación del mapa y conversión Markdown | `markdown-it-py` de `requirements.txt` |
+| Lectura de XLSX en el libro de calificaciones | `openpyxl` de `requirements.txt` |
+| Fórmulas en documentos generados | MathJax incluido en el plugin. Si falta, recuperar el paquete completo |
 | PDF | `requirements-pdf.txt` y un navegador compatible |
 | Imágenes y lectura de originales PDF o diapositivas | Herramientas disponibles en el anfitrión |
 
@@ -271,6 +285,28 @@ Con ese intérprete, `scripts/docencia.py doctor` comprueba capacidades y
 `pdf_ready` son estados distintos; `doctor --pdf` exige las capacidades PDF.
 `ASISTENTE_DOCENTE_CHROMIUM` permite indicar un navegador existente. Si falta
 PDF, se conservan los archivos editables y HTML y se comunica el resultado pendiente.
+
+### Preparar las herramientas según el sistema operativo
+
+**Diagnóstico sin cambios.** Identificar primero el entorno de ejecución, los permisos de archivos y las funciones nativas para leer documentos, interpretar imágenes y producir entregables. Revisar los formatos por nombre y extensión, sin enviar originales a servicios externos. La presencia de una extensión no implica que se pueda extraer el contenido. Si no hay terminal, usar las capacidades declaradas por el anfitrión. Si no se puede verificar una función, comunicarlo sin afirmar que está ausente.
+
+Sin Python, en una terminal local permitida se pueden localizar programas sin ejecutarlos. En Windows usar `Get-Command py,python,soffice,pdftotext,pdftoppm,tesseract,pandoc -CommandType Application -ErrorAction SilentlyContinue` en PowerShell. En macOS o Linux usar `command -v python3 soffice libreoffice pdftotext pdftoppm tesseract pandoc` y comprobar individualmente los resultados. No lanzar un Python de Windows desconocido para probarlo ni ejecutar herramientas de las carpetas del curso. En Windows, seguir la [guía de recuperación](#si-python-falla-al-iniciar-en-windows) si no hay un intérprete verificado.
+
+Con un intérprete de confianza, reutilizar un entorno funcional, incluido el creado antes en la caché del usuario. Ejecutar `scripts/docencia.py doctor` desde la raíz del plugin con ese intérprete. Contrastar el sistema detectado con el equipo de destino. El informe separa Markdown, Excel, MathJax, Playwright y Chromium. Un código 2 indica capacidades incompletas. Leer el JSON, los errores y los indicadores individuales. Si la salida está vacía o no es válida, el diagnóstico queda pendiente.
+
+- Los campos `optional_commands_found` y `optional_modules_found` indican alternativas detectadas. Para PDF con texto pueden servir Poppler o pypdf. Para escaneos, comprobar visión u OCR y el idioma necesario. Para Word y diapositivas, comprobar lectura nativa, LibreOffice o bibliotecas específicas. No exigir todas las alternativas ni confundir una biblioteca de lectura con la revisión de imágenes y gráficos. La generación de imágenes depende del anfitrión.
+- `setup_modules_found` orienta sobre `venv`, `ensurepip` y `pip`. Un entorno ya preparado puede funcionar sin herramientas de instalación. Cuando se requiera PDF, ejecutar `doctor --test-pdf` si la política del entorno permite arrancar el motor local. Genera un documento temporal con una fórmula, sin abrir el curso ni acceder a Moodle. Solo `pdf_test: passed` acredita esa prueba. Si Chromium está instalado pero falla, revisar permisos, entorno y dependencias antes de reinstalar.
+- Comunicar los resultados por tarea. Si la aplicación no permite instalar, no hay red o existe una restricción institucional, explicar el límite y guiar al profesor en el equipo adecuado. Instalar paquetes locales no otorga al anfitrión permisos ni capacidades remotas.
+
+**Instalación asistida.** Proponer el cambio mínimo según el diagnóstico. Pedir autorización para los componentes, el destino y el alcance concretos. Si el agente puede hacerlo, ejecutar los pasos autorizados. En caso contrario, explicar solo el siguiente paso aplicable, esperar el resultado y adaptar la guía. No pedir contraseñas ni modificar el Python del sistema. Con privilegios restringidos, indicar al administrador el componente y la operación bloqueada.
+
+1. Si falta Python, elegir la vía local correspondiente.
+   - **Windows.** Usar el [gestor oficial de Python](https://docs.python.org/3/using/windows.html) de Microsoft Store o python.org. Tras instalar el gestor, seleccionar una versión de Python compatible, por ejemplo con `py install 3.12` en PowerShell. Este comando requiere el gestor actual. Abrir una terminal nueva y comprobar la versión y ruta del intérprete recién instalado.
+   - **macOS.** Usar el [instalador oficial de Python para macOS](https://docs.python.org/3/using/mac.html). Abrir el paquete `.pkg`, seguir el asistente y completar la instalación de certificados de esa distribución. Abrir Terminal y comprobar `python3 --version`.
+   - **Linux.** Identificar la distribución en `/etc/os-release`. Usar su gestor de paquetes. En [Ubuntu](https://documentation.ubuntu.com/ubuntu-for-developers/howto/python-setup/) el paquete `python3-full` incluye el soporte de entornos virtuales. Si hace falta, el administrador puede instalarlo con `sudo apt install python3-full`. Comprobar `python3 --version` y que sea al menos 3.10. En otras distribuciones consultar su guía oficial antes de indicar paquetes.
+2. Si faltan el lector o Excel, usar el instalador del plugin descrito arriba. Para PDF añadir `--pdf`. Mostrar primero el plan con `--dry-run` y las mismas opciones. Tras la aprobación, ejecutar sin `--dry-run` usando el intérprete verificado y rutas absolutas entre comillas si hay espacios. No instalar `--dev` para un curso. Si solo falta el navegador de Playwright, usar el intérprete del entorno con `-m playwright install chromium`. En Linux, si faltan bibliotecas del sistema, consultar los [requisitos de Playwright](https://playwright.dev/python/docs/browsers#install-system-dependencies) y acordar el cambio por separado.
+3. Para otros formatos sin lector disponible, identificar una única herramienta compatible y comprobar su procedencia y las instrucciones oficiales de ese sistema antes de proponerla. El instalador del plugin no instala Poppler, OCR ni suites ofimáticas. Si no es posible instalarlos, ofrecer una alternativa concreta, como exportar las diapositivas a PDF si el anfitrión puede leerlo.
+4. Repetir el diagnóstico con el intérprete de destino indicado por el instalador. Para lectores externos, comprobar una muestra sintética del formato correspondiente. Reabrir el anfitrión si no detecta los cambios y verificar de nuevo. Si falla, comunicar el error y continuar únicamente con las funciones disponibles.
 
 ### Si Python falla al iniciar en Windows
 
