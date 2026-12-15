@@ -68,6 +68,10 @@ respuestas, usar [evaluación de actividades](../actividades-evaluacion/SKILL.md
 
 ## Producción y revisión
 
+[Definición, planificación y evaluación / Activity lifecycle](../../docs/ACTIVIDADES.md#definición-planificación-y-evaluación). Separa la definición reutilizable del reparto, los turnos y las fichas personalizadas del curso. Usa códigos estables de tema independientes del orden.
+
+Separate the reusable brief from allocations, schedules and personalised forms. Keep topic codes independent of presentation order.
+
 1. Redactar un enunciado autónomo con situación, propósito, materiales, tareas, entregables, condiciones y criterios generales de evaluación. Señalar cualquier dato imprescindible que falte.
 2. Preparar las plantillas que necesita esa actividad: informe, ficha de análisis, registro experimental, hoja de trabajo, código o notebook cuando proceda. No crear plantillas sin función ni imponer una herramienta informática a una actividad que no la requiere.
 3. Elaborar siempre una rúbrica docente con criterios, niveles distinguibles, ponderaciones y evidencias esperadas, alineada con las tareas y entregables. Si el docente pide un estilo para redactar la hoja de trabajo, aplicarlo a esa hoja. Puntuar ese estilo en la redacción del alumnado solo cuando sea un objetivo de evaluación indicado por el docente. La rúbrica completa es reservada; el alumnado recibe los criterios generales en el enunciado.

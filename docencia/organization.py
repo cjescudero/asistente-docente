@@ -6,6 +6,7 @@ import errno
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import stat
 import sys
@@ -53,7 +54,35 @@ def _whole_unit(root, relative):
             raise ValueError(f"Planifica el traslado de la unidad completa {parent.relative_to(root)}.")
 
 
-def _witness(path, *, known=None):
+_REVIEW = {
+    "possible_identity": re.compile(
+        r"[\w.+-]+@[\w.-]+\.\w+|(?:^|[#|:])\s*[A-ZÁÉÍÓÚÑÜ][a-záéíóúñü]+"
+        r"(?:[ \t]+[A-ZÁÉÍÓÚÑÜ][a-záéíóúñü]+){1,4}\s*(?:[—–|:]| - |$)", re.M),
+    "allocation": re.compile(
+        r"\b(?:asignaci[oó]n|reparto|turnos?|orden de (?:intervenci[oó]n|exposici[oó]n)|"
+        r"assigned to|topic allocation|presentation order|student name|alumn[oa]|estudiante)\b", re.I),
+    "dated": re.compile(
+        r"\b(?:\d{1,4}[./-]\d{1,2}[./-]\d{1,4}|20\d\d[–/-]\d{2,4}|"
+        r"\d{1,2} de \w+ de 20\d\d|[A-Za-z]+ \d{1,2}, 20\d\d)\b"),
+}
+
+
+def _review_course_file(item):
+    """Return only advisory codes. Never store text, names or matched values."""
+    try:
+        if item.suffix.lower() not in {".md", ".txt", ".csv", ".json", ".tsv"}:
+            return {"manual_review"}
+        with item.open("rb") as stream:
+            raw = stream.read(1_048_577)
+        if len(raw) > 1_048_576 or b"\0" in raw:
+            return {"manual_review"}
+        text = unicodedata.normalize("NFC", raw.decode("utf-8-sig"))
+    except (OSError, UnicodeError):
+        return {"manual_review"}
+    return {code for code, pattern in _REVIEW.items() if pattern.search(text)}
+
+
+def _witness(path, *, known=None, review=None):
     """Identificar físicamente el elemento y comprobar su contenido y el de sus hijos."""
     digest = hashlib.sha256()
     counts = {"files": 0, "folders": 0}
@@ -89,6 +118,8 @@ def _witness(path, *, known=None):
             sha = _digest(item)
             if recorded and sha != row["sha256"]:
                 raise ValueError(f"El contenido de {item.name} cambió. Reconciliar antes de preparar el plan.")
+            if review is not None:
+                review.update(_review_course_file(item))
             digest.update(bytes.fromhex(sha))
         else:
             for child in sorted(item.iterdir()):
@@ -195,9 +226,11 @@ def plan_organization(root, moves=(), *, mode="moves", directory=None):
                          if row.get("path") and _within(row["path"], source)}
                 if mode == "promote" and any(row["origin"] != "ai" for row in known.values()):
                     raise ValueError("La unidad mezcla procedencias. Revisa qué materiales deseas consolidar.")
-                witness = _witness(src, known=known)
+                review = set() if mode == "promote" else None
+                witness = _witness(src, known=known, review=review)
                 ops.append({"source": source, "destination": target, "material_id": mid, "kind": mode,
                             "content_version": record["content_version"], "witness": witness,
+                            **({"course_review": sorted(review)} if review is not None else {}),
                             "issue": "Destino ocupado" if dst.exists() else None})
         _validate_overlaps(ops)
         for i, op in enumerate(ops, 1):

@@ -5,6 +5,24 @@ evidencias que el alumnado puede aportar. Puede ser un análisis de fuentes,
 experimento, caso, taller, práctica profesional o trabajo con código. La elección
 depende del encargo y de la disciplina.
 
+## Definición, planificación y evaluación
+
+Usa un identificador común de actividad y conserva sus versiones. En proyectos personalizados respeta las rutas acordadas. En el esquema numerado organiza así cada actividad.
+
+| Función | Destino | Contenido |
+| --- | --- | --- |
+| Definición reutilizable | `01-material-docente/<tipo>/<actividad>/` | Enunciado, temas con códigos estables y plantillas sin datos personales. Separa las preguntas, soluciones y rúbricas docentes. |
+| Planificación reservada | `02-organizacion-curso-academico/<tipo>/<actividad>/` | Reparto, grupos, calendario, turnos y fichas individuales en blanco. |
+| Evaluación reservada | `04-evaluaciones/<tipo>/<actividad>/` | Entregas, grabaciones y fichas cumplimentadas. Usa [las rutas de corrección y del libro](ASSESSMENTS.md) para los resultados. |
+
+Prepara los borradores reutilizables de IA en el espacio generado hasta su consolidación expresa. No incorpores planificación ni evaluación al catálogo o al mapa. Comprueba los permisos. En actividades ya realizadas conserva las asignaciones, los títulos y la secuencia documentada. El número de tema no determina el turno. Verifica cada correspondencia con los originales. Si hay discrepancias, mantenlas visibles para el docente y pide aclaración. No inventes fechas ni recalifiques.
+
+Antes de consolidar revisa cada versión, incluidos anexos y metadatos. En `organize-plan --mode promote`, `course_review` avisa de posibles identidades (`possible_identity`), repartos (`allocation`), fechas (`dated`) y archivos sin revisar (`manual_review`). El detector solo examina texto UTF-8 de hasta 1 MiB en MD, TXT, CSV, TSV y JSON. Puede omitir casos o señalar ejemplos inocuos. Revisa manualmente también DOCX, PDF e imágenes. Informa sin repetir datos personales. Separa el contenido de la edición antes de proponer la consolidación. Una lista vacía no garantiza anonimato ni autoriza movimientos.
+
+### Activity lifecycle
+
+Use one activity ID across reusable definitions in `01-teaching-materials`, private allocations and schedules in `02-course-management`, and evidence and results in `04-assessments`. Respect custom roots and keep AI drafts in the generated space until explicitly promoted. Keep planning and assessment outside the catalogue and map. Preserve original allocations and recorded order independently of topic codes. Resolve inconsistencies with the teacher. Before promotion inspect all versions, attachments and metadata. Review `course_review` codes for possible identities, allocations, dates and unchecked files. Only UTF-8 MD, TXT, CSV, TSV and JSON up to 1 MiB are scanned. Check other formats manually. Warnings are heuristic. Report without disclosing personal data. A clean scan never guarantees anonymity or authorises a move.
+
 ## Preparar la actividad mediante diálogo
 
 El profesor puede empezar con «Quiero una actividad sobre estos materiales;

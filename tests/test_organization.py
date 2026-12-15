@@ -121,6 +121,23 @@ class OrganizationTests(unittest.TestCase):
         self.assertEqual("unchanged", organization.plan_organization(
             self.root, mode="categories", directory=self.sources)["status"])
 
+    def test_promotion_review_is_advisory_and_does_not_repeat_personal_data(self):
+        old = self.generated + "/Seminar"
+        target = self.sources + "/Seminar"
+        original = self.file(old + "/outline.md", "### Ana Ejemplo — Tema\nReparto 2026–27")
+        self.file(old + "/notes.docx", "opaque")
+        plan = self.proposal((self.ids()[old], target), mode="promote")
+        self.assertEqual(["allocation", "dated", "manual_review", "possible_identity"],
+                         plan["operations"][0]["course_review"])
+        self.assertNotIn("Ejemplo", json.dumps(plan))
+        self.assertTrue(original.exists())
+        self.assertFalse((self.root / target).exists())
+        self.assertEqual({"allocation", "dated", "possible_identity"},
+                         organization._review_course_file(self.file(
+                             "sample.txt", "Assigned to student@example.org on December 4, 2026")))
+        self.assertEqual(set(), organization._review_course_file(
+            self.file("brief.md", "Compare two approaches.")))
+
     def test_interrupted_directory_promotion_recovers_without_regrading_or_deduping(self):
         old = self.generated + "/Ecosistemas"
         new = self.sources + "/Campo/Ecosistemas"

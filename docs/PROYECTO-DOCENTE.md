@@ -86,6 +86,8 @@ Un material puede recibir una clasificación directa, heredarla de su agrupació
 
 La opción inicial es mantener el árbol existente. También puedes pedir que se preparen las siete carpetas de categorías vacías o una reorganización completa. El agente explica las unidades que se conservan, carpetas y archivos afectados, destinos, excepciones, colisiones y dudas. Los detalles quedan en el plan de gestión. Puedes pedir «Acepto los movimientos de Laboratorio, salvo los del tema 3», cambiar un destino o rechazar la propuesta. Solo se ejecutan las operaciones identificadas en la aceptación. Si la identidad o el contenido han cambiado, se revisa la operación afectada.
 
+Aplica la [separación por actividad](ACTIVIDADES.md#definición-planificación-y-evaluación) y revisa los avisos de edición y datos personales antes de consolidar.
+
 Para **consolidar** un documento generado, pide por ejemplo «Incorpora esta guía revisada a mi carpeta de teoría». El agente muestra el destino y conserva el identificador, la procedencia IA y las relaciones. Seleccionar una fuente para la wiki, consolidar su contenido y conceder acceso al alumnado son decisiones independientes.
 
 ## Trabajar con una wiki actualizada

@@ -47,6 +47,10 @@ Ante una nueva corrección, evaluar de cero con los trabajos originales y el mat
 
 ## Preparar la evaluación
 
+[Definición, planificación y evaluación / Activity lifecycle](../../docs/ACTIVIDADES.md#definición-planificación-y-evaluación). Contrasta las asignaciones y el orden con la planificación reservada. Conserva las evidencias y fichas cumplimentadas en evaluación. No recalifiques por reorganizar.
+
+Check allocations and order against private planning records. Keep completed forms and evidence in assessment. Reorganisation does not authorise regrading.
+
 Usar el enunciado definitivo y las modificaciones comunicadas por el profesor. Respetar el formato libre cuando se haya acordado. Un plan preliminar, una herramienta opcional o el formato de la solución no añaden requisitos. Leer el enunciado utilizado, la rúbrica, las restricciones y la resolución o guía
 disponibles. Si existe `actividad.json`, comprobar su versión y los archivos
 asociados conforme al [registro de actividad](../../docs/ACTIVIDADES.md).

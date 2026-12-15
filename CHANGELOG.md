@@ -1,5 +1,11 @@
 # Historial
 
+## 0.20.0
+
+- Se separan la definición reutilizable de cada actividad, la planificación reservada del curso y las evidencias de evaluación. Se conservan las asignaciones y el orden documentado, independientemente de los códigos de tema.
+- Antes de consolidar materiales, el plugin avisa de posibles datos personales, repartos y fechas. La detección es orientativa. Los documentos de Word, PDF e imágenes requieren revisión manual.
+- Reusable activity briefs, private course planning and assessment evidence are kept separate. An advisory review flags possible personal data, allocations and dates before promotion. Check Word documents, PDFs and images manually.
+
 ## 0.19.0
 
 - Estructura numerada portable en español e inglés, migración explícita y libro acumulativo por curso.
