@@ -28,11 +28,13 @@ Transferirle el objetivo, las decisiones conocidas y los resultados de esta tare
 tras resolver la duda, retomar el encargo ya autorizado.
 
 
-En `curso-v4`, organizar el lote en `Entregas/<actividad>/<convocatoria>/`,
+En proyectos con `04-evaluaciones/` o `04-assessments/`, seguir [Evaluaciones](../../docs/ASSESSMENTS.md). Mantener la plantilla y el acumulado en esa raíz y los resultados individuales en `<tipo>/correcciones/<actividad>/` o `<type>/grading/<activity>/`. Conservar los originales en la modalidad acordada. In numbered courses use the shared root gradebook for all categories. Keep all results outside the map.
+
+En los demás proyectos `curso-v4`, organizar el lote en `Entregas/<actividad>/<convocatoria>/`,
 con el mismo identificador y nombre de carpeta que la actividad. Guardar los
 trabajos en `recibidos/entregas/`, la hoja Moodle original en `recibidos/` y las
 correspondencias explícitas, cuando sean necesarias, en `recibidos/identificacion/`.
-Para el libro, guardar el acumulado en `Correcciones/` del espacio de entregas y cada informe, auditoría y CSV individual en `Correcciones/<actividad>/`. La hoja sin conexión usa `correccion/` del lote. Mantener todo resultado fuera de la wiki.
+En el esquema anterior, guardar el acumulado en `Correcciones/` del espacio de entregas y cada informe, auditoría y CSV individual en `Correcciones/<actividad>/`. La hoja sin conexión usa `correccion/` del lote. Mantener todo resultado fuera de la wiki.
 Reutilizar el lote preparado y su LEEME; si falta, prepararlo dentro del encargo
 de evaluación según [Recepción y corrección](../../docs/ACTIVIDADES.md#recepción-y-corrección).
 La convocatoria distingue entrega ordinaria, recuperación u otros lotes acordados.
@@ -105,3 +107,6 @@ el [cierre contextual de los flujos](../../docs/FLUJOS-DOCENTES.md), una sola ve
 por respuesta y reutilizando el contexto y las comprobaciones disponibles:
 proponer de uno a tres pasos pertinentes basados en resultados comprobados,
 sin iniciar otra tarea por el mero hecho de sugerirla. Priorizar revisar incidencias y preparar la importación manual del CSV ya generado. Si resulta útil, ofrecer una actividad o material de refuerzo basado en dificultades agregadas, sin incorporar datos personales a la wiki.
+
+En cursos portables, si la actividad tiene número y título, usa `docencia.portable.activity_name(tipo, numero, titulo_breve)` para la carpeta nueva. Ejemplo: `practica-04-antenas`. Conserva las rutas existentes salvo migración aprobada.
+For numbered activities with titles, use `activity_name(kind, number, short_title)` for new folders, e.g. `lab-04-antennas`. Preserve existing paths unless a migration is approved.

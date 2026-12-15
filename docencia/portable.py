@@ -1,0 +1,92 @@
+"""Portable names and explicit setup for empty course folders."""
+import argparse
+import json
+import re
+import unicodedata
+
+from . import project as p, spaces
+
+
+def portable_name(label, extension="", *, existing=()):
+    """Normalise one descriptive label. Never rename existing files."""
+    parts = re.findall("[a-z0-9]+", "".join(
+        c for c in unicodedata.normalize("NFKD", label.casefold()) if not unicodedata.combining(c)))
+    stem = "-".join(part.zfill(2) if part.isdigit() else part for part in parts)
+    if not stem or re.fullmatch("con|prn|aux|nul|com[0-9]|lpt[0-9]", stem):
+        raise ValueError(label)
+    suffix = extension.removeprefix(".").lower()
+    if extension and not re.fullmatch("[a-z0-9]+", suffix):
+        raise ValueError(extension)
+    result = stem + ("." + suffix if suffix else "")
+    if len(result) > 255 or any(result == name.casefold() for name in existing):
+        raise ValueError(result)
+    return result
+
+
+def activity_name(kind, number, title, *, existing=()):
+    """Build the directory name from a numbered activity and its short title."""
+    if not str(number).isascii() or not str(number).isdecimal():
+        raise ValueError(number)
+    return portable_name(f"{portable_name(kind)}-{int(number):02d}-{portable_name(title)}",
+                         existing=existing)
+
+
+def layout(language):
+    if language == "es":
+        roots = "material-docente organizacion-curso-academico material-generado-ia evaluaciones anotaciones referencias archivo"
+        sources = "teoria practicas ejercicios trabajos"
+        admin = "alumnado salidas-de-campo"
+        categories = "practicas trabajos examenes"
+        results, management = "correcciones", "gestion-del-proyecto"
+    elif language == "en":
+        roots = "teaching-materials course-management ai-generated-materials assessments course-notes references archive"
+        sources = "theory labs exercises assignments"
+        admin = "student-records field-trips"
+        categories = "labs assignments exams"
+        results, management = "grading", "project-management"
+    else:
+        raise ValueError(language)
+    paths = [f"{i:02}-{name}" for i, name in enumerate(roots.split(), 1)]
+    for index, names in [(0, sources), (1, admin), (3, categories)]:
+        for name in names.split():
+            paths.append(f"{paths[index]}/{name}")
+            if index == 3:
+                paths.append(f"{paths[index]}/{name}/{results}")
+    return paths + [management]
+
+
+def setup(root, language, *, apply=False):
+    root = p._root(root)
+    paths = layout(language)
+    if p.project_config_path(root) or p._implicit_v4(root):
+        previous = p.load_project(root)
+        if previous.get("naming", {}).get("language") == language:
+            return {"status": "unchanged", "config": previous, "created": []}
+        raise ValueError("Existing course / Curso existente")
+    if root.exists() and any(item.name not in {"AGENTS.md", *p.IGNORED_FILENAMES} for item in root.iterdir()):
+        raise ValueError("Expected an empty folder / Se requiere una carpeta vacía")
+    roles = dict(zip(("sources", "generated", "submissions", "notes"), ([paths[i]] for i in (0, 2, 3, 4))))
+    report = spaces.initialize(root, spaces=roles, notes=None, include=None, exclude=None,
+                               dry_run=not apply, adopt_v3=False, language=language, portable=True)
+    key = "created" if apply else "would_create"
+    for path in paths:
+        if path + "/" not in report[key]:
+            if apply:
+                p._safe_path(root, path).mkdir(parents=True, exist_ok=True)
+            report[key].append(path + "/")
+    return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument("root", nargs="?")
+    target.add_argument("--name")
+    parser.add_argument("--language", choices=["en", "es"], default="es")
+    parser.add_argument("--extension", default="")
+    parser.add_argument("--apply", action="store_true")
+    args = parser.parse_args()
+    if args.name is not None:
+        print(portable_name(args.name, args.extension))
+    else:
+        print(json.dumps(setup(args.root, args.language, apply=args.apply), ensure_ascii=False, indent=2))

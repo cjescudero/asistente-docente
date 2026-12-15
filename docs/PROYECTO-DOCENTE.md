@@ -6,36 +6,67 @@ Abre la carpeta del curso y pide **«Inicia mi proyecto docente»** o **«Adapta
 | --- | --- |
 | Material de la asignatura | Material aportado por el docente y documentos incorporados expresamente como referencia del curso. |
 | Material generado por IA | Apuntes, actividades, bancos, cuestionarios, propuestas y wiki producidos durante el trabajo. |
-| Entregas | Originales del alumnado y hojas Moodle en `<actividad>/<convocatoria>/recibidos/`, hoja sin conexión en `correccion/` o [libro acumulativo](CALIFICACIONES.md#libro-acumulativo) en `Correcciones/` con una carpeta por actividad. |
+| Evaluaciones | [Esquema portable](ASSESSMENTS.md). En el esquema anterior, originales del alumnado y hojas Moodle en `<actividad>/<convocatoria>/recibidos/`, hoja sin conexión en `correccion/` o [libro acumulativo](CALIFICACIONES.md#libro-acumulativo) en `Correcciones/` con una carpeta por actividad. |
 | Notas del curso (opcional) | Ideas de clase o de examen, notas de planificación y borradores que el profesor quiere guardar y editar. |
 | Archivos de gestión del proyecto | Configuración, catálogo, historial y estado de actualización. Al iniciar un curso nuevo se crea oculta en macOS y Windows. La configuración y el catálogo se guardan cuando hacen falta. |
 
-En un curso vacío se crean los tres primeros espacios, la carpeta de gestión y `AGENTS.md`. En un curso existente, se pueden asignar por ejemplo «Temas» y «Laboratorio» al primero y «Producción» al segundo. Las raíces deben ser carpetas independientes dentro del curso. Los archivos sueltos en la raíz conservan su ubicación. Si deben quedar dentro de un espacio, el agente propone una carpeta raíz que los abarque o un traslado que el docente pueda aprobar. Los espacios definen el destino y el tratamiento de los archivos. Los permisos siguen correspondiendo al sistema de almacenamiento. El agente conserva las instrucciones del profesor y consulta los conflictos antes de modificarlas. `.agents/` solo se necesita si el curso utiliza recursos específicos.
+En la inicialización mínima clásica se crean los tres primeros espacios, la carpeta de gestión y `AGENTS.md`. En un curso existente, se pueden asignar por ejemplo «Temas» y «Laboratorio» al primero y «Producción» al segundo. Las raíces deben ser carpetas independientes dentro del curso. Los archivos sueltos en la raíz conservan su ubicación. Si deben quedar dentro de un espacio, el agente propone una carpeta raíz que los abarque o un traslado que el docente pueda aprobar. Los espacios definen el destino y el tratamiento de los archivos. Los permisos siguen correspondiendo al sistema de almacenamiento. El agente conserva las instrucciones del profesor y consulta los conflictos antes de modificarlas. `.agents/` solo se necesita si el curso utiliza recursos específicos.
 
 ## Propuesta de estructura numerada en español
 
 Presenta este árbol completo al proponer una estructura nueva en español o cuando el docente pida organizar un curso con el esquema numerado. En un curso existente, compara primero el árbol actual y conserva las rutas que el docente quiera mantener. Pide aprobación de cada traslado de originales.
 
 ```text
-01 Material docente/
-  Teoria/
-  Practicas/
-  Ejercicios/
-  Trabajos/
-02 Organización del curso/
-  Alumnado/
-  Salidas de campo/
-03 Material generado por IA/
-04 Entregas/
-05 Anotaciones durante el curso/
-06 Referencias/
-07 Archivo docente/
-Archivos de gestión del proyecto/
+01-material-docente/
+  ejercicios/
+  practicas/
+  teoria/
+  trabajos/
+02-organizacion-curso-academico/
+  alumnado/
+  salidas-de-campo/
+03-material-generado-ia/
+04-evaluaciones/
+  examenes/
+    correcciones/
+  practicas/
+    correcciones/
+  trabajos/
+    correcciones/
+05-anotaciones/
+06-referencias/
+07-archivo/
+gestion-del-proyecto/
 ```
 
-Asigna «01 Material docente» a fuentes, «03 Material generado por IA» a producción, «04 Entregas» a entregas y «05 Anotaciones durante el curso» a notas. Para el Mapa docente, propone únicamente `Teoria/`, `Practicas/` y `Ejercicios/` dentro de «01 Material docente». Requiere la selección expresa del docente y conserva las exclusiones vigentes. «Trabajos» queda fuera de esta propuesta de fuentes.
+Asigna 01 a fuentes, 03 a producción, 04 a evaluaciones y 05 a notas. Propón para el mapa solo `teoria/`, `practicas/` y `ejercicios/` con selección expresa. Excluye trabajos, organización, evaluaciones, notas, referencias y archivo. Reserva alumnado (listados e informes ADI) y salidas de campo al profesorado. Los permisos dependen del almacenamiento.
 
-«Alumnado» y «Salidas de campo» son de uso docente reservado. En «Alumnado» se guardan los listados, los informes de la oficina de apoyo a la diversidad (ADI) y documentación similar. Ambas carpetas son hijas directas de «02 Organización del curso» y se excluyen del catálogo y del Mapa docente. Los permisos de acceso se gestionan en el almacenamiento.
+## Portable English layout
+
+```text
+01-teaching-materials/
+  assignments/
+  exercises/
+  labs/
+  theory/
+02-course-management/
+  field-trips/
+  student-records/
+03-ai-generated-materials/
+04-assessments/
+  assignments/
+    grading/
+  exams/
+    grading/
+  labs/
+    grading/
+05-course-notes/
+06-references/
+07-archive/
+project-management/
+```
+
+Use [portable setup and migration](PORTABLE.md) and [assessment categories](ASSESSMENTS.md). Keep student records and field trips private. Select sources explicitly. Preserve existing course settings.
 
 ## Guardar ideas y borradores del profesor
 
@@ -63,7 +94,7 @@ Elige las carpetas y exclusiones para la wiki, incluso si has catalogado un espa
 
 ## Configuración y utilidades
 
-Los siguientes comandos son para el agente. El profesor puede pedir las operaciones en lenguaje natural. Ejecutarlos con el Python del plugin y rutas explícitas. Una inicialización mínima con selección aplazada se reconoce por el bloque del curso en `AGENTS.md`. Las asignaciones personalizadas y la selección se guardan en `Archivos de gestión del proyecto/proyecto-docente.json`. En cursos existentes se reutiliza también `Gestión del proyecto/` y se conserva la visibilidad elegida. Se admite una sola carpeta de gestión por curso, incluso oculta en Finder. Los espacios pueden llamarse `01 Material docente`, `03 Material generado por IA`, `04 Entregas` y `05 Anotaciones durante el curso`. La selección explícita determina qué ramas alimentan el mapa. Organización, datos reservados, referencias y archivo se mantienen fuera de esa selección. Las rutas de configuración se interpretan desde la raíz del curso.
+Los siguientes comandos son para el agente. El profesor puede pedir las operaciones en lenguaje natural. Ejecutarlos con el Python del plugin y rutas explícitas. Una inicialización mínima con selección aplazada se reconoce por el bloque del curso en `AGENTS.md`. Las asignaciones personalizadas y la selección se guardan en `Archivos de gestión del proyecto/proyecto-docente.json`. En cursos existentes se reutiliza también `Gestión del proyecto/` y se conserva la visibilidad elegida. Se admite una sola carpeta de gestión por curso, incluso oculta en Finder. En cursos anteriores los espacios pueden llamarse `01 Material docente`, `03 Material generado por IA`, `04 Entregas` y `05 Anotaciones durante el curso`. La selección explícita determina qué ramas alimentan el mapa. Organización, datos reservados, referencias y archivo se mantienen fuera de esa selección. Las rutas de configuración se interpretan desde la raíz del curso.
 
 ```sh
 python scripts/docencia.py init-project "/ruta/curso" --dry-run

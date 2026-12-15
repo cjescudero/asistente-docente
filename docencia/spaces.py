@@ -36,7 +36,7 @@ def defaults(language="es"):
             "sources": {"selected": False, "include": [], "exclude": []}, "map": None}
 
 
-def validate_config(root, data):
+def validate_config(root, data, *, preview_index=None):
     result = copy.deepcopy(data)
     preferences = result.get("languages", {})
     if not isinstance(preferences, dict) or preferences.keys() - {"conversation", "materials"}:
@@ -100,7 +100,7 @@ def validate_config(root, data):
             raise ValueError(diagnostic("La wiki no puede solaparse con las fuentes, las entregas ni las notas del curso."))
         if not legacy_map and not any(p._within_relative(m, r) and m != r for r in spaces["generated"]):
             raise ValueError(diagnostic("La wiki debe ubicarse dentro del espacio generado."))
-        if not p._safe_path(root, m + "/index.md").is_file():
+        if not p._safe_path(root, preview_index or (m + "/index.md")).is_file():
             raise ValueError(diagnostic("map requiere un índice real."))
         result["map"] = m
     return result
@@ -347,7 +347,12 @@ Usar las carpetas de Entregas únicamente para los procesos de evaluación corre
 Invocar la skill de estilo solo a petición expresa para ese texto o para el curso. Para «en inglés técnico claro» usar `ingles-tecnico-claro-redaccion`; para «en español conciso» o «en español simplificado» usar `espanol-conciso-redaccion`. Cargarla junto con la skill del encargo si se piden ambas. Elegir un idioma no activa ningún estilo. Invocar `proyecto-docente-ayuda` ante dudas de uso y siguientes pasos. Recomendar la creación del mapa cuando proceda. Consultar un mapa real desde su índice y citar las fuentes autorizadas.
 
 Usar subagentes cuando el anfitrión lo permita y haya trabajo independiente. Compartir solo los datos necesarios. El agente principal revisa e integra, y solo él consolida la hoja Moodle. Consultar al docente antes de cambiar a un modelo más sencillo y respetar su elección para el lote. Reservar soluciones y rúbricas completas al docente. Para cuestionarios, conservar los modelos, manifiesto y bancos congelados. Consultar conflictos antes de modificar instrucciones anteriores.""", p.END_MARKER])
-    return "\n".join(lines)
+    text = "\n".join(lines)
+    if config.get("naming"):
+        text = text.replace("- Entregas: ", "- Evaluaciones: ").replace("carpetas de Entregas", "carpetas de evaluaciones").replace(
+            "un acumulado en `Correcciones/`", "un CSV acumulativo en la raíz de evaluaciones")
+        text = text.replace(p.END_MARKER, "Usar nombres nuevos en ASCII con minúsculas y guiones. Conservar los nombres originales. Para actividades numeradas con título, incluir tipo, número de dos dígitos y título breve en la carpeta.\n" + p.END_MARKER)
+    return text
 
 
 def _english_instructions(config):
@@ -373,7 +378,12 @@ Use student submissions only for the authorised assessment. Keep original downlo
 Invoke a writing skill only when the teacher expressly requests the style for that text or the course. For “in plain technical English”, load `ingles-tecnico-claro-redaccion`. For “in plain Spanish”, load `espanol-conciso-redaccion`. For a combined request, load the writing skill alongside the main task skill. Choosing a language alone does not select a style. Invoke `proyecto-docente-ayuda` for questions about using the plugin and choosing the next step. Recommend creating the course map when appropriate. Read an existing map from its index and cite the authorised sources.
 
 Use subagents when the host supports them and work can be split independently. Share only necessary data. The lead agent reviews and integrates results and is the only agent to consolidate the Moodle sheet. Ask before switching to a simpler model and respect the teacher's choice for the batch. Keep solutions and full rubrics for the teacher. Preserve quiz models, the manifest and frozen question banks. Consult the teacher about conflicts before changing existing instructions.""", p.END_MARKER])
-    return "\n".join(lines)
+    text = "\n".join(lines)
+    if config.get("naming"):
+        text = text.replace("- Student submissions: ", "- Assessments: ").replace(
+            "one cumulative CSV", "one cumulative CSV at the assessments root")
+        text = text.replace(p.END_MARKER, "Use lowercase ASCII names with hyphens for new files and folders. Keep original names. For numbered activities with titles, include the type, two-digit number and short title in the folder name.\n" + p.END_MARKER)
+    return text
 
 
 def _adoption(old):
@@ -406,12 +416,16 @@ def _pending(root, reason, **detail):
             "wiki_created": False, "warnings": []}
 
 
-def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, language=None, output_language=None):
+def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, language=None, output_language=None, portable=False):
     root = p._root(root)
     control = p.project_config_path(root)
     previous = p.load_project(root) if control or p._implicit_v4(root) else None
     v3 = previous is not None and previous["structure"] == "curso-v3"
     config = copy.deepcopy(previous) if previous else defaults(language)
+    if portable:
+        if previous is not None:
+            raise ValueError("Existing project")
+        config["naming"] = {"language": language, "charset": "ascii", "style": "kebab-case", "numbered_roots": True}
     if v3:
         config = _adoption(previous)
     for purpose, value in (("conversation", language), ("materials", output_language)):
@@ -463,6 +477,8 @@ def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, lang
     block = instructions(config)
     proposal = p._proposal(agents.read_text(encoding="utf-8"), block, language=language) if agents.exists() else None
     management = p.management_dir(root, preferred=p.ENGLISH_MANAGEMENT_DIR if english and previous is None else p.MANAGEMENT_DIR)
+    if portable:
+        management = "project-management" if english else "gestion-del-proyecto"
     config_path = f"{management}/{p.CONFIG_NAME}"
     managed = p._safe_path(root, config_path)
     # Si el AGENTS pertenece al docente, persistir la configuración para poder descubrirla.

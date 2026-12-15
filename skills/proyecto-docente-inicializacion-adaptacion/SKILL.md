@@ -13,7 +13,7 @@ Setup keeps original files and folders at their current paths. Before moving or 
 
 Elige el idioma a partir de la petición antes de enviar el primer mensaje visible. Úsalo también en los avisos de progreso, las preguntas y el cierre. El idioma de las fuentes y de los nombres de carpeta puede ser distinto. «Inicia mi proyecto docente» empieza en español. Para mover o renombrar cualquier original, muestra los orígenes y destinos exactos, pregunta si los aprueba y termina el turno. Ejecuta solo los traslados que cubra la respuesta posterior.
 
-With Python available, use `init-project --dry-run --language en|es` to preview the actual course folders and instructions in the working language. Use the preview's folder names when presenting the proposal. For the numbered Spanish layout, preview the custom spaces as described below. Apply the agreed setup with `init-project` in the same language. Pass a requested persistent material preference via `--output-language en|es`. Use the [English course profile](../../templates/en/course-profile.md) when appropriate.
+For a new course, first offer the [portable layout](../../docs/PORTABLE.md) in either language. For custom or legacy layouts, use `init-project --dry-run --language en|es` to preview the actual course folders and instructions in the working language. Use the preview's folder names when presenting the proposal.  Apply the agreed setup with `init-project` in the same language. Pass a requested persistent material preference via `--output-language en|es`. Use the [English course profile](../../templates/en/course-profile.md) when appropriate.
 
 Guiar al profesor ante «Inicia mi proyecto docente» o «Adapta mi curso existente»
 hasta un proyecto preparado para trabajar. No exigir comandos ni una ficha completa. Esta skill prepara la
@@ -36,9 +36,9 @@ tras resolver la duda, retomar el encargo ya autorizado.
 
 Para una propuesta nueva en español, muestra el árbol completo de la [estructura numerada](../../docs/PROYECTO-DOCENTE.md#propuesta-de-estructura-numerada-en-español), incluidas las subcarpetas y su uso. Aplica la misma referencia si el docente pide ese esquema para un curso existente. «Alumnado» y «Salidas de campo» van directamente en «02 Organización del curso». Si hay que trasladar originales, enseña y somete a aprobación cada par de origen y destino.
 
-Si el docente acepta el esquema numerado, prepara la previsualización de las raíces funcionales con `init-project --dry-run --language es --spaces` y el JSON de asignaciones descrito en la guía. Completa la previsualización con las demás carpetas del árbol acordado. Tras la aprobación, crea solo las carpetas acordadas que falten y registra las raíces funcionales con esas mismas asignaciones. Conserva la carpeta de gestión existente y su visibilidad. Registra la selección del mapa solo cuando el docente la haya aprobado.
+Para el esquema numerado, previsualiza con `python -m docencia.portable RUTA --language es` y añade `--apply` tras la aprobación. Registra la selección del mapa solo con autorización. Para cursos existentes usa la migración explícita de la guía portable.
 
-When proposing the reserved folders for a new English course, use “Course organisation”, “Student records” and “Field trips”. Keep the privacy exclusions and any existing paths. Present suggested folders for approval.
+For new English courses, use `02-course-management/student-records` and `02-course-management/field-trips`. Keep existing paths and privacy exclusions.
 
 ## Añadir un cuaderno docente a petición
 
@@ -62,4 +62,7 @@ Comprobar que el anfitrión puede leer las instrucciones de la carpeta. En Codex
 
 Indicar las carpetas asignadas, lo ya comprobado y las decisiones que faltan. Invocar la ayuda inline para orientar el cierre. Recomendar crear el mapa si procede y esperar el encargo antes de crearlo.
 
-En cursos con carpetas numeradas, consultar los espacios y la selección del JSON. Localizar la carpeta de gestión existente como `Archivos de gestión del proyecto/` o `Gestión del proyecto/`, también cuando esté oculta en Finder.
+En cursos con carpetas numeradas, consultar los espacios y la selección del JSON. Localizar la carpeta de gestión existente como `gestion-del-proyecto/`, `project-management/`, `Archivos de gestión del proyecto/` o `Gestión del proyecto/`, también cuando esté oculta en Finder.
+
+En cursos portables aplica la [convención de nombres](../../docs/PORTABLE.md) a las nuevas rutas descriptivas y consulta los espacios configurados. Conserva los originales y los nombres técnicos obligatorios. Para calificaciones sigue la [organización por modalidad](../../docs/ASSESSMENTS.md).
+In portable courses use [portable names](../../docs/PORTABLE.md) for new descriptive paths, preserve originals and required technical names, and follow the [assessment layout](../../docs/ASSESSMENTS.md) for grades.

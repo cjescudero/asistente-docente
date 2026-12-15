@@ -1,5 +1,10 @@
 # Historial
 
+## 0.19.0
+
+- Estructura numerada portable en español e inglés, migración explícita y libro acumulativo por curso.
+- Portable Spanish and English layouts, explicit migration and one shared gradebook per course.
+
 ## 0.18.5
 
 - La revisión de defensas conserva los acuerdos por apartado y sincroniza enunciado, respuesta modelo, criterios y evidencias. Permite responder en el examen o en hojas aparte.

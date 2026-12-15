@@ -1,5 +1,7 @@
 # Asistente docente / Teaching Assistant
 
+[Estructura portable y migración](docs/PORTABLE.md)
+
 [English — Installation and first course](README.en.md) · Español
 
 Trece skills para organizar fuentes, crear materiales, evaluar y devolver feedback en

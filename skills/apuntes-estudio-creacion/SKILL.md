@@ -62,3 +62,6 @@ el [cierre contextual de los flujos](../../docs/FLUJOS-DOCENTES.md), una sola ve
 por respuesta y reutilizando el contexto y las comprobaciones disponibles:
 proponer de uno a tres pasos pertinentes basados en resultados comprobados,
 sin iniciar otra tarea por el mero hecho de sugerirla. Ofrecer una actividad, un banco o diapositivas visuales individuales apoyados en los apuntes, comprobando si ya existen resultados relacionados antes de proponer crearlos.
+
+En cursos portables aplica la [convención de nombres](../../docs/PORTABLE.md) a las nuevas rutas descriptivas y consulta los espacios configurados. Conserva los originales y los nombres técnicos obligatorios. Para calificaciones sigue la [organización por modalidad](../../docs/ASSESSMENTS.md).
+In portable courses use [portable names](../../docs/PORTABLE.md) for new descriptive paths, preserve originals and required technical names, and follow the [assessment layout](../../docs/ASSESSMENTS.md) for grades.

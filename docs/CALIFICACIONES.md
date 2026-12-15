@@ -17,7 +17,7 @@ de IA.
    y prepara la hoja de Moodle con notas y feedback».
    El agente identifica los criterios disponibles; si faltan, presenta una
    propuesta antes de calcular notas definitivas.
-4. Revisa las evidencias, las notas, los comentarios y las incidencias en la carpeta de la actividad. Para el libro, consulta el acumulado de `Correcciones/`.
+4. Revisa las evidencias, las notas, los comentarios y las incidencias en la carpeta de la actividad. Para el libro, consulta el acumulado en la [raíz de evaluaciones](ASSESSMENTS.md) o en `Correcciones/` para el esquema anterior.
 5. Importa manualmente el CSV de la actividad. Comprueba en la vista previa los identificadores y las dos columnas de destino.
 
 El agente prepara el perfil de columnas y la evaluación estructurada; el profesor
@@ -45,6 +45,8 @@ La utilidad separa tres fuentes.
 - **Plantilla del libro.** Localizar el Excel vigente en el espacio de entregas en cada ejecución. Si varias versiones difieren y no se conoce la vigente, resolver la duda antes de exportar. Leer solo las cabeceras y en su orden. Ignorar las filas, incluidos nombres, notas, totales y fechas. Si se autoriza expresamente usar datos del Excel, acordar los campos y preparar una entrada independiente verificada sin modificar el original.
 - **Listado oficial.** Usar XLSX o CSV independiente. Incluir en `identity_columns` los encabezados de identificación compartidos, en particular el identificador de cruce. Las columnas vacías de institución y departamento se conservan. Si hace falta, preparar un listado independiente con correspondencias verificadas. En ausencia de listado, un acumulado ya verificado puede aportar las identidades para una plantilla XLSX. Nunca deducir altas desde la plantilla.
 - **Resultados vigentes.** Combinar en el acumulado únicamente las columnas de otras actividades con la valoración ya calculada. Conservar campos ajenos por nombre de columna e identificador exacto. Los campos nuevos sin fuente quedan vacíos. Antes de migrar una colección antigua de CSV, verificar sus cabeceras e identificadores, resolver discrepancias y consolidar las columnas ajenas a la nueva evaluación. No copiar filas del Excel.
+
+En el [esquema numerado portable](ASSESSMENTS.md), utiliza la raíz común y una carpeta por modalidad. Las rutas del ejemplo siguiente corresponden al esquema anterior.
 
 Si el curso ya tiene un acumulado en `Corrección/`, conservarlo junto con las carpetas de las actividades al renombrar la carpeta a `Correcciones/`. Si ambas rutas contienen resultados, consultar al docente antes de combinar o sustituir archivos. Evitar crear un segundo acumulado.
 

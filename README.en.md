@@ -1,5 +1,7 @@
 # Asistente docente / Teaching Assistant
 
+[Portable setup and migration](docs/PORTABLE.md)
+
 English · [Español](README.md)
 
 Turn course materials into a linked course wiki, assignments, study notes, printable quizzes and individual Moodle feedback. Bring your existing course folder. You choose the sources, the language of the materials and which files students receive.

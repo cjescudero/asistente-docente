@@ -12,6 +12,7 @@ import tempfile
 import unicodedata
 from pathlib import Path
 
+from .assessment import assessment_paths
 from .course_outputs import course_output
 from .feedback import _PACKAGE_ROOT, _read_csv
 from .language_context import current_language
@@ -204,6 +205,10 @@ def export_book(evaluation, template, config_path, output_dir, roster):
                              "Grades and feedback for all assignments.csv")
         single = output / _msg(f"Calificaciones y comentarios de la {label}.csv",
                                f"Grades and feedback for {label}.csv")
+        portable = assessment_paths(output, template, single)
+        if portable:
+            full, single = portable
+            course_output(full, "submissions", inputs=inputs)
         audit = output / "grading-report.json"
         _check(not any(p in inputs for p in (full, single, audit)),
                "Una salida coincide con una entrada.", "Output would replace an input.")
@@ -219,7 +224,7 @@ def export_book(evaluation, template, config_path, output_dir, roster):
                    f"A gradebook already exists in {alternative}. Check the path before exporting to {folder}.")
         _check(not other.exists(), "Utiliza el idioma del acumulado existente.",
                "Use the language of the existing cumulative gradebook.")
-        if parent.is_dir():
+        if not portable and parent.is_dir():
             for sibling in parent.iterdir():
                 if sibling.is_dir() and not sibling.is_symlink() and sibling.resolve() != output:
                     _check(not (sibling / single.name).exists(),

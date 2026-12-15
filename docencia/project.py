@@ -23,7 +23,8 @@ INTERNAL_MATERIAL_DIR = "_datos_internos"
 CONFIG_V3 = f"{INTERNAL_PROJECT_DIR}/{CONFIG_NAME}"
 MANAGEMENT_DIR = "Archivos de gestión del proyecto"
 ENGLISH_MANAGEMENT_DIR = "Project management files"
-MANAGEMENT_NAMES = (MANAGEMENT_DIR, "Gestión del proyecto", ENGLISH_MANAGEMENT_DIR)
+MANAGEMENT_NAMES = (MANAGEMENT_DIR, "Gestión del proyecto", ENGLISH_MANAGEMENT_DIR,
+                    "gestion-del-proyecto", "project-management")
 CONFIG_V4 = f"{MANAGEMENT_DIR}/{CONFIG_NAME}"
 COURSE_MARKER = "<!-- asistente-docente:curso-v4 -->"
 DEFAULT_SPACES = {"sources": ["Material de la asignatura"], "generated": ["Material generado por IA"],
