@@ -37,7 +37,7 @@ class PortableTests(unittest.TestCase):
                 self.assertFalse(config["sources"]["selected"])
                 self.assertEqual(config["naming"]["language"], language)
                 self.assertEqual(setup(root, language, apply=True)["created"], [])
-                self.assertNotIn("Correcciones/", (root / "AGENTS.md").read_text())
+                self.assertNotIn("Correcciones/", (root / "AGENTS.md").read_text(encoding="utf-8"))
 
     def test_preserve(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -48,4 +48,4 @@ class PortableTests(unittest.TestCase):
             (root / "original").unlink()
             (root / "AGENTS.md").write_text("teacher")
             self.assertTrue(setup(root, "en", apply=True)["proposals"])
-            self.assertEqual((root / "AGENTS.md").read_text(), "teacher")
+            self.assertEqual((root / "AGENTS.md").read_text(encoding="utf-8"), "teacher")

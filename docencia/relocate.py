@@ -201,7 +201,7 @@ def apply(root, plan, approval):
             tx.data = rewrite(tx.data, Paths(plan["moves"]))
             tx.event("portable-migration", plan_sha=approval)
             tx.flush()
-        elif not any(approval in line for line in (directory / catalog.HISTORY).read_text().splitlines()[-1:]):
+        elif not any(approval in line for line in (directory / catalog.HISTORY).read_text(encoding="utf-8").splitlines()[-1:]):
             raise ValueError("Catalog changed")
         journal.unlink()
 
@@ -228,7 +228,7 @@ def main():
             history = checked(root, f"{project.management_dir(root)}/{catalog.HISTORY}")
             if args.apply and history.is_file() and any(
                 op.get("kind") == "portable-migration" and op.get("plan_sha") == args.apply
-                for line in history.read_text().splitlines() for op in json.loads(line)["operations"]
+                for line in history.read_text(encoding="utf-8").splitlines() for op in json.loads(line)["operations"]
             ):
                 print("Already applied")
                 return

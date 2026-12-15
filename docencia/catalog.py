@@ -72,27 +72,37 @@ def _versioned(path):
 
 @contextmanager
 def _writer(root):
+    # Windows refuses to rename a directory containing an open file.
+    # Hold the exclusive file outside the management folder, including
+    # during discovery. O_TEMPORARY removes it even after a crash.
+    if os.name == "nt":
+        lock = _safe_path(root, ".catalogo-writer.lock")
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_RDWR | os.O_TEMPORARY)
+        except OSError as exc:
+            raise ValueError("El catálogo está ocupado; reintenta la operación.") from exc
+        try:
+            yield _checked_directory(root)
+        finally:
+            os.close(fd)
+        return
+    directory = _checked_directory(root)
+    with (directory / "catalogo.lock").open("a+b") as f:
+        import fcntl
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise ValueError("El catálogo está ocupado; reintenta la operación.") from exc
+        yield directory
+
+
+def _checked_directory(root):
     directory = ensure_management_dir(root)
     for filename in (CATALOG, HISTORY, PENDING_TX, "catalogo.lock"):
         path = _safe_path(root, f"{management_dir(root)}/{filename}")
         if path.exists() and not path.is_file():
             raise ValueError(f"Control de catálogo inválido: {filename}")
-    # El sistema operativo libera el bloqueo si el proceso termina.
-    with (directory / "catalogo.lock").open("a+b") as f:
-        if os.name == "nt":
-            import msvcrt
-            f.seek(0)
-            try:
-                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
-            except OSError as exc:
-                raise ValueError("El catálogo está ocupado; reintenta la operación.") from exc
-        else:
-            import fcntl
-            try:
-                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError as exc:
-                raise ValueError("El catálogo está ocupado; reintenta la operación.") from exc
-        yield directory
+    return directory
 
 
 def _recover(directory):
