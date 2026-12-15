@@ -31,6 +31,7 @@ def main(argv=None):
     exclusions.add_argument("--exclude", action="append", help="Archivo o subcarpeta relativa; sin patrones")
     project.add_argument("--dry-run", action="store_true")
     project.add_argument("--spaces", type=Path, help="JSON con raíces de sources, generated, submissions y notes opcional")
+    project.add_argument("--portable", action="store_true", help="Preparar un curso portable con las raíces acordadas en --spaces")
     project.add_argument("--notes", nargs="?", const=True, metavar="CARPETA",
                          help="Asignar una carpeta de notas del profesor (por defecto «Notas del curso»)")
     project.add_argument("--adopt-v3", action="store_true", help="Aplicar una adopción previamente aceptada")
@@ -96,6 +97,8 @@ def main(argv=None):
     project.add_argument("--output-language", choices=("en", "es"),
                          help="Save a default language for course materials")
     args = parser.parse_args(argv)
+    if args.command == "init-project" and args.portable and not args.spaces:
+        parser.error("--portable requiere --spaces con las raíces acordadas.")
     if args.command == "build-cuestionarios":
         if bool(args.bank) == bool(args.catalog):
             parser.error("build-cuestionarios requiere un banco GIFT o --catalog, de forma excluyente.")
@@ -113,7 +116,8 @@ def main(argv=None):
             result = initialize_course(args.root, language=args.language, output_language=args.output_language,
                                        spaces=read_json(args.spaces) if args.spaces else None, notes=args.notes,
                                        adopt_v3=args.adopt_v3, include=[] if args.no_sources else args.include,
-                                        exclude=[] if args.no_exclusions else args.exclude, dry_run=args.dry_run)
+                                       exclude=[] if args.no_exclusions else args.exclude, dry_run=args.dry_run,
+                                       portable=args.portable)
             status = 2 if result["status"] == "pending_approval" else 0
         elif args.command.startswith(("catalog-", "organize-")):
             result = dispatch(args)

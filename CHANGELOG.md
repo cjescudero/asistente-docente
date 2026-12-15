@@ -1,5 +1,10 @@
 # Historial
 
+## 0.20.2
+
+- Al iniciar un curso que ya tiene materiales, el asistente conserva las rutas existentes y usa nombres portables para las carpetas nuevas. Prepara la estructura de evaluaciones por modalidad y comprueba la configuración y el catálogo antes de cerrar.
+- Course setup preserves existing material paths and uses portable names for new folders. It prepares the assessment folders by category and checks the configuration and catalogue before reporting completion.
+
 ## 0.20.1
 
 - En Windows 11 el agente puede iniciar el proyecto con las herramientas de archivos cuando Python falta o falla al arrancar. La guía incluye el caso de `python313.dll` y cómo recuperar las utilidades que requieren Python.

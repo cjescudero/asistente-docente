@@ -55,6 +55,68 @@ class ProjectCliTests(unittest.TestCase):
         self.assertIn("francés", proposal["proposed_content"])
         self.assertIn("conflictos", proposal["reason"])
 
+    def test_portable_adaptation_preserves_material_and_prepares_assessments(self):
+        examples = (
+            ("es", "03-material-generado-ia", "04-evaluaciones", "practicas/correcciones", "gestion-del-proyecto"),
+            ("en", "03-ai-generated-materials", "04-assessments", "labs/grading", "Project management files"),
+        )
+        for language, generated, assessments, grading, management in examples:
+            with self.subTest(language=language):
+                course = self.base / language
+                original = course / "Material de clase" / "Tema.md"
+                original.parent.mkdir(parents=True)
+                original.write_text("Contenido original", encoding="utf-8")
+                if language == "en":
+                    (course / management).mkdir()
+                assignments = self.base / f"spaces-{language}.json"
+                assignments.write_text(json.dumps({
+                    "sources": [original.parent.name], "generated": [generated], "submissions": [assessments],
+                }), encoding="utf-8")
+                args = ("init-project", course, "--language", language, "--portable", "--spaces", assignments)
+                preview = self.run_cli(*args, "--dry-run")
+                self.assertEqual(preview.returncode, 0, preview.stderr)
+                planned = json.loads(preview.stdout)["would_create"]
+                self.assertIn(f"{assessments}/{grading}/", planned)
+                self.assertFalse((course / generated).exists())
+                created = self.run_cli(*args)
+                self.assertEqual(created.returncode, 0, created.stderr)
+                self.assertEqual(json.loads(created.stdout)["created"], planned)
+                self.assertTrue((course / assessments / grading).is_dir())
+                config = json.loads((course / management / "proyecto-docente.json").read_text(encoding="utf-8"))
+                self.assertEqual(config["naming"]["language"], language)
+                self.assertEqual(config["spaces"]["sources"], [original.parent.name])
+                self.assertEqual(original.read_text(encoding="utf-8"), "Contenido original")
+                self.assertFalse((course / "Entregas").exists())
+                check = self.run_cli("check-project", course)
+                self.assertEqual(check.returncode, 2, check.stderr)
+                report = json.loads(check.stdout)
+                self.assertEqual(report["errors"], [])
+                self.assertEqual(report["missing_directories"], [])
+                self.assertEqual(report["selection_status"], "pending")
+                sync = self.run_cli("catalog-sync", course, "--scope", original.parent.name)
+                self.assertEqual(sync.returncode, 0, sync.stderr)
+                catalog = json.loads(self.run_cli("catalog-show", course).stdout)
+                self.assertIn("Material de clase/Tema.md", {item["path"] for item in catalog["materials"].values()})
+                repeated = self.run_cli(*args)
+                self.assertEqual(repeated.returncode, 0, repeated.stderr)
+                self.assertEqual(json.loads(repeated.stdout)["created"], [])
+
+    def test_portable_adaptation_checks_new_names_and_assessment_collisions_before_writing(self):
+        self.course.mkdir()
+        (self.course / "04-evaluaciones").mkdir()
+        (self.course / "04-evaluaciones/practicas").write_text("Original", encoding="utf-8")
+        assignments = self.base / "spaces.json"
+        for generated, error in (("Material generado por IA", "nombre portable"),
+                                 ("03-material-generado-ia", "04-evaluaciones/practicas")):
+            with self.subTest(generated=generated):
+                assignments.write_text(json.dumps({
+                    "sources": ["01-material-docente"], "generated": [generated], "submissions": ["04-evaluaciones"],
+                }), encoding="utf-8")
+                result = self.run_cli("init-project", self.course, "--portable", "--spaces", assignments)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn(error, json.loads(result.stderr)["message"])
+                self.assertEqual({path.name for path in self.course.iterdir()}, {"04-evaluaciones"})
+
     def test_optional_notes_flag_creates_default_or_reuses_chosen_folder(self):
         for flag, name in (([], "Notas del curso"), (["Cuaderno personal"], "Cuaderno personal")):
             with self.subTest(name=name):

@@ -427,9 +427,11 @@ def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, lang
     v3 = previous is not None and previous["structure"] == "curso-v3"
     config = copy.deepcopy(previous) if previous else defaults(language)
     if portable:
-        if previous is not None:
-            raise ValueError("Existing project")
-        config["naming"] = {"language": language, "charset": "ascii", "style": "kebab-case", "numbered_roots": True}
+        if previous is not None and not previous.get("naming"):
+            raise ValueError("Use the existing course settings or agree a migration / Conserva la configuración existente o acuerda una migración.")
+        if previous is None:
+            config["naming"] = {"language": language or "es", "charset": "ascii",
+                                "style": "kebab-case", "numbered_roots": True}
     if v3:
         config = _adoption(previous)
     for purpose, value in (("conversation", language), ("materials", output_language)):
@@ -452,6 +454,9 @@ def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, lang
     if notes is not None:
         if notes is True:
             notes = next(iter(config["spaces"].get("notes", [])), "Course notes" if english else p.DEFAULT_NOTES_DIR)
+            if config.get("naming") and "notes" not in config["spaces"]:
+                from .portable import layout
+                notes = layout(config["naming"]["language"])[4]
         relative = p._relative(notes, label="notes")
         assigned_notes = p._paths(config["spaces"].get("notes", []), "notes")
         if relative not in assigned_notes:
@@ -472,6 +477,14 @@ def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, lang
     if exclude is not None:
         config["sources"]["exclude"] = exclude
     config = validate_config(root, config)
+    if portable and spaces is not None:
+        from .portable import portable_name
+        for relative in p.project_directories(config):
+            current = root
+            for part in PurePosixPath(relative).parts:
+                current /= part
+                if not current.exists() and portable_name(part) != part:
+                    raise ValueError(f"Use a portable name for the new folder / Usa un nombre portable para la carpeta nueva: {relative}")
     for field, changed in (("include", include is not None), ("exclude", exclude is not None)):
         if changed or v3:
             config.setdefault("source_bindings", {})[field] = _capture(root, config, field)
@@ -480,17 +493,29 @@ def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, lang
         raise ValueError(diagnostic("AGENTS.md debe ser un archivo regular."))
     block = instructions(config)
     proposal = p._proposal(agents.read_text(encoding="utf-8"), block, language=language) if agents.exists() else None
-    management = p.management_dir(root, preferred=p.ENGLISH_MANAGEMENT_DIR if english and previous is None else p.MANAGEMENT_DIR)
-    if portable:
-        management = "project-management" if english else "gestion-del-proyecto"
+    preferred_management = p.ENGLISH_MANAGEMENT_DIR if english and previous is None else p.MANAGEMENT_DIR
+    dirs = list(p.project_directories(config))
+    if config.get("naming"):
+        from .portable import layout
+        portable_paths = layout(config["naming"]["language"])
+        preferred_management = portable_paths[-1]
+        assessments = portable_paths[3]
+        if portable and spaces is not None and assessments in config["spaces"]["submissions"]:
+            dirs.extend(path for path in portable_paths if path.startswith(assessments + "/"))
+    management = p.management_dir(root, preferred=preferred_management)
     config_path = f"{management}/{p.CONFIG_NAME}"
     managed = p._safe_path(root, config_path)
     # Si el AGENTS pertenece al docente, persistir la configuración para poder descubrirla.
     persist = managed.exists() or config != defaults() or proposal is not None
-    dirs = list(p.project_directories(config))
     if persist or previous is None:
         dirs.append(management)
-    new = [d + "/" for d in dirs if not (root / d).exists()]
+    new = []
+    for relative in dirs:
+        directory = p._safe_path(root, relative)
+        if not directory.exists():
+            new.append(relative + "/")
+        elif not directory.is_dir():
+            raise ValueError(diagnostic("Colisión con un archivo: {relative}", relative=relative))
     if not agents.exists():
         new.append("AGENTS.md")
     if persist and not managed.exists():

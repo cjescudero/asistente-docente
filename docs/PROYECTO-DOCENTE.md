@@ -14,7 +14,7 @@ En la inicialización mínima clásica se crean los tres primeros espacios, la c
 
 ## Propuesta de estructura numerada en español
 
-Presenta este árbol completo al proponer una estructura nueva en español o cuando el docente pida organizar un curso con el esquema numerado. En un curso existente, compara primero el árbol actual y conserva las rutas que el docente quiera mantener. Pide aprobación de cada traslado de originales.
+Presenta este árbol completo al proponer una estructura nueva en español o cuando el docente pida organizar un curso con el esquema numerado. Al adaptar un curso, conserva las rutas acordadas para los materiales existentes y aplica los nombres portables a las carpetas nuevas. Pide aprobación de cada traslado de originales. Consulta la [previsualización y verificación de una adaptación](PORTABLE.md#adaptar-una-carpeta-con-materiales).
 
 ```text
 01-material-docente/
