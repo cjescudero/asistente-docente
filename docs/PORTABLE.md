@@ -11,7 +11,7 @@ Usa `docencia.portable.portable_name` para nuevas rutas descriptivas. Emplea min
 
 ## Adaptar una carpeta con materiales
 
-Reutiliza las rutas que el docente ya utiliza. Presenta qué rutas se reutilizan y cuáles se crearán. Para las nuevas sigue el árbol portable en el idioma acordado y elige las modalidades de evaluación que correspondan. Por ejemplo, si ya existe `Material de clase/` en un curso en español, asígnala a `sources`. Crea `03-material-generado-ia/` y `04-evaluaciones/` si faltan. Para una práctica 1 titulada Antenas, la corrección se guardaría en `04-evaluaciones/practicas/correcciones/practica-01-antenas/`. Crea la carpeta de cada corrección cuando corresponda a esa actividad.
+Antes de aplicar la estructura, acuerda si se conservarán los materiales donde están o si se preparará una [propuesta de reorganización](PROYECTO-DOCENTE.md#elegir-cómo-organizar-las-carpetas). Para las rutas nuevas sigue el árbol portable en el idioma acordado y elige las modalidades de evaluación que correspondan. Por ejemplo, si el docente conserva `Material de clase/`, asígnala a `sources` y crea `03-material-generado-ia/` y `04-evaluaciones/` si están acordadas y faltan. Para una práctica 1 titulada Antenas, la corrección se guardaría en `04-evaluaciones/practicas/correcciones/practica-01-antenas/`. Crea la carpeta de cada corrección cuando corresponda a esa actividad.
 
 Si todavía no hay una configuración y funciona Python, guarda las asignaciones acordadas en un JSON fuera del curso. Este ejemplo conserva la carpeta de fuentes y deja la selección del mapa pendiente.
 

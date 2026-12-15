@@ -1,5 +1,10 @@
 # Historial
 
+## 0.20.3
+
+- Al iniciar o adaptar un curso con materiales existentes, el asistente pregunta si el docente prefiere conservar sus rutas o revisar una propuesta de reorganización. Cada traslado requiere aprobación de su origen y destino.
+- When setting up a course with existing materials, the assistant asks whether to keep them in place or review a proposal using the plugin’s folder layout. Each move requires approval of its source and destination.
+
 ## 0.20.2
 
 - Al iniciar un curso que ya tiene materiales, el asistente conserva las rutas existentes y usa nombres portables para las carpetas nuevas. Prepara la estructura de evaluaciones por modalidad y comprueba la configuración y el catálogo antes de cerrar.

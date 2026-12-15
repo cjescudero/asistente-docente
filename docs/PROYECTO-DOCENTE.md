@@ -84,7 +84,9 @@ Un material puede recibir una clasificación directa, heredarla de su agrupació
 
 ## Elegir cómo organizar las carpetas
 
-La opción inicial es mantener el árbol existente. También puedes pedir que se preparen las siete carpetas de categorías vacías o una reorganización completa. El agente explica las unidades que se conservan, carpetas y archivos afectados, destinos, excepciones, colisiones y dudas. Los detalles quedan en el plan de gestión. Puedes pedir «Acepto los movimientos de Laboratorio, salvo los del tema 3», cambiar un destino o rechazar la propuesta. Solo se ejecutan las operaciones identificadas en la aceptación. Si la identidad o el contenido han cambiado, se revisa la operación afectada.
+Si el agente encuentra materiales al iniciar o adaptar el curso, te pregunta si prefieres dejarlos en su sitio o ver una propuesta basada en la estructura de carpetas del plugin. Puedes indicar tu preferencia en la petición inicial. Si eliges conservar, el agente reutiliza las rutas y añade solo las carpetas de trabajo acordadas que falten. También puedes pedir carpetas de categorías vacías para ordenar los materiales por tu cuenta.
+
+Si eliges reorganizar, el agente te muestra qué conservaría y cada origen y destino, junto con las colisiones y dependencias que encuentre. Entonces puedes aprobar todos los traslados, aceptar solo una parte o cambiar algún destino. Por ejemplo, «Acepto los movimientos de Laboratorio, salvo los del tema 3». El agente aplica los pares concretos que hayas aprobado y revisa de nuevo cualquier operación afectada por cambios de identidad o contenido.
 
 Aplica la [separación por actividad](ACTIVIDADES.md#definición-planificación-y-evaluación) y revisa los avisos de edición y datos personales antes de consolidar.
 
