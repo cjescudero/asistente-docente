@@ -1,5 +1,10 @@
 # Historial
 
+## 0.20.1
+
+- En Windows 11 el agente puede iniciar el proyecto con las herramientas de archivos cuando Python falta o falla al arrancar. La guía incluye el caso de `python313.dll` y cómo recuperar las utilidades que requieren Python.
+- On Windows 11, the agent can set up the course using file tools when Python is missing or fails to start. The installation guide covers the `python313.dll` error and how to restore tools that require Python.
+
 ## 0.20.0
 
 - Se separan la definición reutilizable de cada actividad, la planificación reservada del curso y las evidencias de evaluación. Se conservan las asignaciones y el orden documentado, independientemente de los códigos de tema.

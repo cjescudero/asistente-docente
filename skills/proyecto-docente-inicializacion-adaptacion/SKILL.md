@@ -13,7 +13,9 @@ Setup keeps original files and folders at their current paths. Before moving or 
 
 Elige el idioma a partir de la petición antes de enviar el primer mensaje visible. Úsalo también en los avisos de progreso, las preguntas y el cierre. El idioma de las fuentes y de los nombres de carpeta puede ser distinto. «Inicia mi proyecto docente» empieza en español. Para mover o renombrar cualquier original, muestra los orígenes y destinos exactos, pregunta si los aprueba y termina el turno. Ejecuta solo los traslados que cubra la respuesta posterior.
 
-For a new course, first offer the [portable layout](../../docs/PORTABLE.md) in either language. For custom or legacy layouts, use `init-project --dry-run --language en|es` to preview the actual course folders and instructions in the working language. Use the preview's folder names when presenting the proposal.  Apply the agreed setup with `init-project` in the same language. Pass a requested persistent material preference via `--output-language en|es`. Use the [English course profile](../../templates/en/course-profile.md) when appropriate.
+For a new course, inspect the folder using file tools and offer the [portable layout](../../docs/PORTABLE.md) in the working language. If a working Python interpreter is already verified for this session, use the portable utility or `init-project --dry-run --language en|es` for custom layouts. Otherwise use the [file-based setup](../../docs/PORTABLE.md#iniciar-con-herramientas-de-archivos) to preview and prepare the agreed course. Pass a requested persistent material preference via `--output-language en|es` when using `init-project`. Use the [English course profile](../../templates/en/course-profile.md) when appropriate.
+
+On Windows, an executable on PATH or in a copied virtual environment is not proof that Python works. If no working interpreter has been verified, start with file tools instead of invoking `python.exe` to check availability. If Windows reports a missing Python DLL or an interpreter cannot start, stop using that executable. Keep setup going with file tools and explain which later operations need a working local runtime. A system repair or Python installation is a separate task.
 
 Guiar al profesor ante «Inicia mi proyecto docente» o «Adapta mi curso existente»
 hasta un proyecto preparado para trabajar. No exigir comandos ni una ficha completa. Esta skill prepara la
@@ -40,7 +42,7 @@ Identify all three locations per activity. Review `course_review` before promoti
 
 Para una propuesta nueva en español, muestra el árbol completo de la [estructura numerada](../../docs/PROYECTO-DOCENTE.md#propuesta-de-estructura-numerada-en-español), incluidas las subcarpetas y su uso. Aplica la misma referencia si el docente pide ese esquema para un curso existente. En la estructura nueva, `alumnado/` y `salidas-de-campo/` van directamente en `02-organizacion-curso-academico/`. Si hay que trasladar originales, enseña y somete a aprobación cada par de origen y destino.
 
-Para el esquema numerado, previsualiza con `python -m docencia.portable RUTA --language es` y añade `--apply` tras la aprobación. Registra la selección del mapa solo con autorización. Para cursos existentes usa la migración explícita de la guía portable.
+Para el esquema numerado, si ya tienes un intérprete comprobado en la sesión, previsualiza con `python -m docencia.portable RUTA --language es` y añade `--apply` tras la aprobación. Si falta Python o falla al arrancar (por ejemplo, por `python313.dll`), sigue la [preparación mediante archivos](../../docs/PORTABLE.md#iniciar-con-herramientas-de-archivos). Registra la selección del mapa solo con autorización. Para cursos existentes usa la migración explícita de la guía portable cuando funcionen las utilidades.
 
 For new English courses, use `02-course-management/student-records` and `02-course-management/field-trips`. Keep existing paths and privacy exclusions.
 
@@ -62,7 +64,7 @@ Solo promover material generado por decisión expresa del docente. Mantener el o
 
 Si se solicita la adopción de un curso anterior, explicar las correspondencias y preservar los originales, instrucciones y cuestionarios congelados. Tras aceptar la propuesta usar `--adopt-v3` y reconciliar el catálogo. Repetir la inicialización sin esa decisión conserva el curso.
 
-Comprobar que el anfitrión puede leer las instrucciones de la carpeta. En Codex y Claude Code puede pedirse su lectura explícita. En ChatGPT Work y Claude Cowork verificar acceso a la carpeta. Cuando no esté disponible Python, se pueden acordar los espacios, preparar instrucciones y hacer una propuesta mediante las herramientas de archivos. Dejar pendientes las operaciones que requieran garantías transaccionales hasta disponer de las utilidades.
+Comprobar que el anfitrión puede leer las instrucciones de la carpeta. En Codex y Claude Code puede pedirse su lectura explícita. En ChatGPT Work y Claude Cowork verificar acceso a la carpeta. Si se preparó el curso mediante archivos, comprobar las rutas y volver a leer la configuración escrita. Indicar qué operaciones que requieren las utilidades quedan pendientes.
 
 Indicar las carpetas asignadas, lo ya comprobado y las decisiones que faltan. Invocar la ayuda inline para orientar el cierre. Recomendar crear el mapa si procede y esperar el encargo antes de crearlo.
 

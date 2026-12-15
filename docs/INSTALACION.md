@@ -272,6 +272,19 @@ Con ese intérprete, `scripts/docencia.py doctor` comprueba capacidades y
 `ASISTENTE_DOCENTE_CHROMIUM` permite indicar un navegador existente. Si falta
 PDF, se conservan los archivos editables y HTML y se comunica el resultado pendiente.
 
+### Si Python falla al iniciar en Windows
+
+Si Windows muestra «No se encontró `python313.dll`», el ejecutable que intentó arrancar necesita una instalación de Python 3.13 que no puede cargar. Puede tratarse de una instalación incompleta o de un entorno virtual copiado desde otro equipo. El aviso por sí solo no indica qué ruta se usó.
+
+- **Para iniciar el curso ahora**, pide «Inicia mi proyecto docente usando solo las herramientas de archivos». Con acceso de escritura a la carpeta, el asistente puede acordar y crear la estructura e instrucciones y guardar la configuración. [Preparación mediante archivos](PORTABLE.md#iniciar-con-herramientas-de-archivos).
+- **Para usar las utilidades**, instala Python 3.10 o posterior desde la distribución oficial o repara tu instalación existente. Después abre una nueva ventana de PowerShell y comprueba el intérprete con el comando de abajo. Debe mostrar una versión y una ruta. Si funciona en PowerShell, vuelve a abrir el anfitrión del plugin y usa ese intérprete. Si PowerShell funciona pero el anfitrión sigue mostrando el aviso, compara la ruta del ejecutable en ambos entornos. [Python en Windows](https://docs.python.org/3/using/windows.html).
+
+```powershell
+py -3 -c "import sys; print(sys.version); print(sys.executable)"
+```
+
+Si el entorno virtual del plugin se copió o quedó vinculado a una instalación anterior, crea uno nuevo a partir del Python que acabas de verificar. Usa `py -3 scripts/setup_environment.py --venv RUTA_NUEVA` desde la carpeta del plugin y elige una ruta fuera del curso. Instalar la distribución completa recupera el ejecutable y sus bibliotecas correspondientes. [Entornos virtuales de Python](https://docs.python.org/3/library/venv.html).
+
 ## Comprobación y mantenimiento
 
 Verifica la versión instalada y prueba primero con el
