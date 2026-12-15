@@ -2,8 +2,7 @@
 """Read-only validation of a Markdown teaching library and its source registry.
 
 Validate inline/image Markdown links and reference definitions, excluding code.
-URL destinations are not fetched. Heading names and fragment anchors are not
-validated. This tool never creates a library, changes a source, or writes hashes.
+URL destinations are not fetched. Use --lint to check internal wiki sections and navigation. This tool never creates a library, changes a source, or writes hashes.
 """
 from __future__ import annotations
 
@@ -135,9 +134,11 @@ def _validate_pages(data, guide, errors, warnings):
             errors.append("Página de contenido sin registrar en pages: " + name)
 
 
-def validate_library(guide_dir, sources_root=None, source_roots=None, project_root=None, *, verified_files=None):
+def validate_library(guide_dir, sources_root=None, source_roots=None, project_root=None, *, verified_files=None, lint=False):
     """Return {status, errors, warnings, sources}; perform no filesystem writes."""
-    errors, warnings = [], ["No se comprueban encabezados ni anclas de los enlaces Markdown."]
+    errors, warnings = [], []
+    if not lint:
+        warnings.append("No se comprueban encabezados ni anclas de los enlaces Markdown.")
     result = {"status": "invalid", "errors": errors, "warnings": warnings, "sources": 0}
     try:
         guide = Path(guide_dir).expanduser().resolve()
@@ -326,13 +327,66 @@ def validate_library(guide_dir, sources_root=None, source_roots=None, project_ro
                 errors.append(f"{markdown.relative_to(guide)}: {exc}")
     except (OSError, ValueError, RuntimeError) as exc:
         errors.append("No se pudieron revisar los enlaces: " + str(exc))
+    if lint and not errors:
+        try:
+            _lint(guide, data, errors, warnings)
+        except (OSError, ValueError, RuntimeError) as exc:
+            errors.append("Lint: " + str(exc))
     result["status"] = "invalid" if errors else "ok"
     return result
+
+
+def _lint(guide, data, errors, warnings):
+    """Check links as parsed by the reader, without traversing original files."""
+    try:
+        from markdown_it import MarkdownIt
+    except ImportError:
+        warnings.append("Lint incompleto: falta markdown-it-py. Revisar secciones y navegación manualmente.")
+        return
+    from scripts.build_wiki import _headings
+    parser = MarkdownIt("commonmark", {"html": False}).enable("table").enable("strikethrough")
+    edges, sections, fragments = {}, {}, []
+    for path in sorted(guide.rglob("*.md")):
+        name = path.relative_to(guide).as_posix()
+        tokens = parser.parse(path.read_text(encoding="utf-8-sig"))
+        sections[name] = {h["slug"] for h in _headings(tokens)}
+        edges[name] = set()
+        for token in tokens:
+            for child in token.children or ():
+                if child.type != "link_open":
+                    continue
+                link = urlsplit(child.attrGet("href"))
+                if link.scheme or link.netloc:
+                    continue
+                target = (path.parent / unquote(link.path)).resolve() if link.path else path
+                if not _inside(target, guide) or target.suffix.lower() != ".md":
+                    continue
+                dest = target.relative_to(guide).as_posix()
+                edges[name].add(dest)
+                if link.fragment:
+                    fragments.append((name, dest, unquote(link.fragment)))
+    for name, dest, anchor in fragments:
+        if anchor not in sections.get(dest, set()):
+            errors.append(f"{name}: sección inexistente / missing section: {dest}#{anchor}")
+    reached, pending = set(), ["index.md"]
+    while pending:
+        name = pending.pop()
+        if name not in reached:
+            reached.add(name)
+            pending.extend(edges.get(name, ()))
+    for name in sorted(edges.keys() - reached - ADMIN_PAGES):
+        warnings.append(f"{name}: sin ruta desde index.md / unreachable from index.md")
+    if data.get("schema_version") == 2:
+        cited = {key for page in data["pages"] if page["path"] in reached for key in page["source_ids"]}
+        for source in data["sources"]:
+            if source["id"] not in cited:
+                warnings.append(f"{source['id']}: sin página accesible desde el índice / no reachable citation")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("guide_dir", metavar="GUIDE_DIR")
+    parser.add_argument("--lint", action="store_true", help="Revisar secciones y navegación desde index.md")
     parser.add_argument("--sources-root", metavar="DIR")
     parser.add_argument("--project", metavar="ROOT", help="Raíz del curso; se detecta en antecesores por defecto")
     parser.add_argument("--source-root", metavar="ID=DIR", action="append", default=[],
@@ -344,7 +398,7 @@ def main(argv=None):
         if not separator or not name or not path or name in overrides:
             parser.error("--source-root requiere ID=DIR, con ID no repetido.")
         overrides[name] = path
-    result = validate_library(args.guide_dir, args.sources_root, overrides, project_root=args.project)
+    result = validate_library(args.guide_dir, args.sources_root, overrides, project_root=args.project, lint=args.lint)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["status"] == "ok" else 1
 

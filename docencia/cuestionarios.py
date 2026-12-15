@@ -63,6 +63,10 @@ def numeric_body(values: list[dict]) -> str:
     return "#\n" + "\n".join(lines)
 
 
+def reference(identifier: str, position: int) -> str:
+    return f"{identifier}-P{position:03d}"
+
+
 def obfuscated_gift(model: dict) -> str:
     t = QuizText(model.get("language", "es"))
     chunks = [f"$CATEGORY: {model.get('moodle_category', 'cuestionario/' + model['id'])}"]
@@ -79,7 +83,7 @@ def obfuscated_gift(model: dict) -> str:
                     prefix = "~" if weight == 0 else f"~%{number(weight)}%"
                 lines.append(f"{prefix}{t('Respuesta')} {option['label']}")
             body = "\n" + "\n".join(lines)
-        chunks.append(f"::{model['id']}-P{q['number']:03d}::[plain]{t('Pregunta')} {q['number']:02d} {{{body}\n}}")
+        chunks.append(f"::{reference(model['id'], q['number'])}::[plain]{t('Pregunta')} {q['number']:02d} {{{body}\n}}")
     return "\n\n".join(chunks) + "\n"
 
 
@@ -89,6 +93,8 @@ def verify_obfuscated(model: dict, text: str):
     if len(parsed) != len(model["questions"]):
         raise ValueError(diagnostic("Error interno: recuento GIFT inconsistente."))
     for source, exported in zip(model["questions"], parsed):
+        if exported["id"] != reference(model["id"], source["number"]):
+            raise ValueError("Referencia GIFT incorrecta / Incorrect GIFT reference")
         if "moodle_category" in model and exported["category"] != model["moodle_category"]:
             raise ValueError(diagnostic("La categoría Moodle no coincide con el manifiesto."))
         if exported["prompt"] != f"{t('Pregunta')} {source['number']:02d}":
@@ -354,6 +360,9 @@ def build_cuestionarios(bank_path: str | Path | None, output_dir: str | Path, *,
             items = [f"[{label}]({files[key].removeprefix('../')})" for key, label in labels if key in files]
             links.append(f"- **{model['name']} (ID {name}):** " + " · ".join(items)
                          + f". {t('Categoría Moodle')}: `{model['moodle_category']}`")
+            refs = " → ".join(f"`{reference(name, q['number'])}`" for q in model["questions"])
+            links.append("  - " + ("Question order" if language == "en" else "Orden de preguntas")
+                         + f" ({len(model['questions'])}): " + refs)
         controls = [f"[{t('Manifiesto')}](_datos_internos/manifest.json)"]
         if catalog is not None:
             controls = [f"[{t('Selección')}](_datos_internos/seleccion.json)", *controls,
@@ -365,6 +374,10 @@ def build_cuestionarios(bank_path: str | Path | None, output_dir: str | Path, *,
             "`instructor/`. The manifest and frozen sources are in `_datos_internos/`. "
             "Check each model and its answer mappings before use. Update the status here and "
             "in the material record.\n\n"
+            "Ask for step-by-step guidance as you set up Moodle. "
+            "Import the masked GIFT by category. Create one hidden quiz per form. Disable both "
+            "question and answer shuffling. Compare every reference and option with the printed "
+            "form in preview before making it available.\n\n"
             "After marking, use the manifest, question-level results and Moodle gradebook to prepare "
             "feedback. The overall grade alone cannot identify topics to review.\n\n"
             if language == "en" else
@@ -373,6 +386,10 @@ def build_cuestionarios(bank_path: str | Path | None, output_dir: str | Path, *,
             "La selección, el manifiesto y los bancos congelados están en `_datos_internos/`. "
             "Revisar modelos y correspondencias antes de utilizarlos. Actualizar el estado en este "
             "documento y en el registro técnico, sin mover los archivos.\n\n"
+            "Pide al asistente que te guíe mientras preparas Moodle paso a paso. "
+            "Importa el GIFT ofuscado por categoría. Crea un cuestionario oculto por modelo. "
+            "Desactiva la mezcla de preguntas y respuestas. Antes de habilitarlo, compara todas las "
+            "referencias y opciones de la vista previa con el papel.\n\n"
             "Después de la evaluación, se podrá preparar feedback con el manifiesto, el detalle por "
             "pregunta y la hoja de calificaciones de Moodle. Una nota global no basta para identificar "
             "dificultades conceptuales. Si ya hay resultados o feedback, comprobar su modelo y "

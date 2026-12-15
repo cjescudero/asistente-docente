@@ -159,7 +159,7 @@ def _register_map(root, map_dir, *, dry_run=False):
         from .spaces import validate_config
         validate_config(root, config)
     from scripts.validate_library import validate_library
-    report = validate_library(path, project_root=root)
+    report = validate_library(path, project_root=root, lint=True)
     if report["status"] != "ok":
         raise ValueError(diagnostic("Mapa no válido: ") + "; ".join(report["errors"]))
     if not dry_run:
@@ -177,7 +177,7 @@ def _register_map(root, map_dir, *, dry_run=False):
             destination = project_config_path(root)
         _replace_config(destination, json.dumps(config, ensure_ascii=False, indent=2) + "\n")
     result = {"status": "dry_run" if dry_run else "ok", "map": relative,
-              "config": config, "agents_updated": False}
+              "config": config, "agents_updated": False, "warnings": report["warnings"]}
     if config["structure"] == "curso-v4" and not dry_run:
         from .knowledge import refresh_knowledge
         result["knowledge"] = refresh_knowledge(root)

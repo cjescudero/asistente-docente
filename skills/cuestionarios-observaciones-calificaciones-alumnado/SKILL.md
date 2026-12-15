@@ -1,6 +1,6 @@
 ---
 name: cuestionarios-observaciones-calificaciones-alumnado
-description: "Generar feedback conceptual individual y CSV para reimportar en Moodle desde resultados y calificaciones de cuestionarios, el manifiesto del cuestionario y sus metadatos. No usar para corregir ensayos o notebooks, cambiar calificaciones sin autorización, crear bancos ni reconstruir modelos sin manifiesto. Give students conceptual feedback using question-level Moodle results and a frozen quiz manifest. E.g. “Give my students feedback on their quiz.”"
+description: "Generar feedback conceptual individual y CSV para reimportar en Moodle desde resultados y calificaciones de cuestionarios, el manifiesto del cuestionario y sus metadatos. Guiar al profesor paso a paso para que descargue los resultados e importe los comentarios. No usar para corregir ensayos o notebooks, cambiar calificaciones sin autorización, crear bancos ni reconstruir modelos sin manifiesto. Give students conceptual feedback using question-level Moodle results and a frozen quiz manifest. E.g. “Give my students feedback on their quiz” or “Help me import quiz feedback into Moodle.”"
 ---
 
 # Cuestionarios: observaciones sobre calificaciones para el alumnado
@@ -31,6 +31,12 @@ En `curso-v4`, conservar exportaciones e identificación en
 `Entregas/<evaluacion>/<convocatoria>/recibidos/`; guardar comentarios, copias
 actualizadas, auditoría e incidencias en `correccion/` del mismo lote. Todo ese contenido queda fuera de la wiki. Esa exclusión no impide el feedback expresamente solicitado.
 
+## Acompañamiento del profesor
+
+Al guiar al profesor en Moodle, aplicar el [protocolo de acompañamiento](../../docs/MOODLE.md#acompañamiento-en-moodle). El profesor realiza cada operación. Indicarle un paso y esperar a que confirme el resultado antes de continuar. No ofrecer realizar las operaciones en su nombre. No pedir credenciales ni trasladar datos del alumnado a la wiki.
+
+Si necesita las exportaciones, seguir [Resultados y calificaciones](../../docs/MOODLE.md#exportar-los-resultados) por modelo. Si ya hay un CSV revisado para importar, comprobar procedencia, versión, nota vigente e incidencias y continuar desde la revisión docente sin sobrescribir el trabajo.
+
 ## Entradas y comprobaciones
 
 Leer el manifiesto oficial, sus snapshots y los metadatos conceptuales. Se necesita
@@ -60,7 +66,7 @@ Conservar notas, identificadores y columnas ajenas al feedback. Dejar vacío el 
 
 Moodle muestra el comentario en un único párrafo. Si se seleccionan varios conceptos, numerarlos en línea con `1)`, `2)`, `3)` y agrupar en cada uno la dificultad observada, la evidencia de las preguntas, la orientación y el material de repaso autorizado. Si solo hay un concepto, prescindir de la numeración. Releer el texto seguido para comprobar que se entiende a qué dificultad corresponde cada explicación. Mantener el detalle de respuestas reservado al modo solicitado.
 
-La importación final es manual: revisar el identificador, la columna de comentarios y la conservación de las notas conforme a la guía Moodle; algunos flujos de importación requieren mapear también la nota original. Generar un CSV no prueba que Moodle lo haya aceptado. Para valorar trabajos abiertos con rúbrica, usar [evaluar entregas](../actividades-evaluacion/SKILL.md).
+Antes de que el profesor suba el archivo, presentar el feedback al profesor, ajustar y repetir la revisión hasta su conformidad. Seguir [Reimportar comentarios](../../docs/MOODLE.md#reimportar-comentarios). Preparar solo las filas aprobadas, con el identificador, la nota original vigente y el comentario del mismo elemento. No cargar el CSV de resultados por pregunta. Explicar el efecto de sobrescritura y guiar al docente para que compruebe la vista previa antes de confirmar la importación en Moodle. Usar [check-moodle-feedback](../../docs/MOODLE.md#verificación-local-de-comentarios) antes de adjuntar y con la exportación posterior para contrastar notas y comentarios. Detenerse ante cualquier diferencia inesperada. Generar un CSV no prueba que Moodle lo haya aceptado. Para valorar trabajos abiertos con rúbrica, usar [evaluar entregas](../actividades-evaluacion/SKILL.md).
 
 ## Sugerir el siguiente paso
 
@@ -68,7 +74,10 @@ Invocar [Proyecto docente: ayuda](../proyecto-docente-ayuda/SKILL.md) para prepa
 el [cierre contextual de los flujos](../../docs/FLUJOS-DOCENTES.md), una sola vez
 por respuesta y reutilizando el contexto y las comprobaciones disponibles:
 proponer de uno a tres pasos pertinentes basados en resultados comprobados,
-sin iniciar otra tarea por el mero hecho de sugerirla. Proponer revisar incidencias y comentarios antes de la importación manual; cuando haya evidencia suficiente, ofrecer apuntes, diapositivas visuales individuales o actividades de refuerzo sin exponer resultados individuales.
+sin iniciar otra tarea por el mero hecho de sugerirla. Proponer revisar incidencias y comentarios antes de guiar al profesor en la importación; cuando haya evidencia suficiente, ofrecer apuntes, diapositivas visuales individuales o actividades de refuerzo sin exponer resultados individuales.
 
 En cursos portables aplica la [convención de nombres](../../docs/PORTABLE.md) a las nuevas rutas descriptivas y consulta los espacios configurados. Conserva los originales y los nombres técnicos obligatorios. Para calificaciones sigue la [organización por modalidad](../../docs/ASSESSMENTS.md).
 In portable courses use [portable names](../../docs/PORTABLE.md) for new descriptive paths, preserve originals and required technical names, and follow the [assessment layout](../../docs/ASSESSMENTS.md) for grades.
+
+
+Si se consultó contenido del mapa, el agente principal aplica al cierre la [mejora continua](../../docs/MAPA-DOCENTE.md#mejora-continua) según la modalidad del curso. No repetirla al orientar, mantener el mapa o mostrar vistas.

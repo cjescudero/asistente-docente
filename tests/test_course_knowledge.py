@@ -47,6 +47,46 @@ class CourseKnowledgeTests(unittest.TestCase):
         register_map(self.course, self.guide)
         self.mid = read_catalog(self.course)["wiki"]["sources"]["guia"]["material_id"]
 
+    def test_improvement_queue(self):
+        from docencia.wiki_improvements import review
+        args = dict(text="Aclarar evidencia, sección Guía", sources=["guia"])
+        before = self.file.read_bytes()
+        self.assertEqual(review(self.course), {"mode": "cumulative", "pending": []})
+        proposal = review(self.course, "add", **args)
+        self.assertEqual(review(self.course, "add", **args), proposal)
+        self.assertEqual(review(self.course)["pending"], [proposal])
+        self.assertEqual(self.file.read_bytes(), before)
+        item = proposal["id"]
+        self.assertEqual(review(self.course, "check", item=item), proposal)
+        with self.assertRaises(ValueError):
+            review(self.course, "applied", item=item)
+        self.source.write_text("Cambio", encoding="utf-8")
+        for action in ("check", "applied"):
+            with self.assertRaises(ValueError):
+                review(self.course, action, item=item, approved=True)
+        review(self.course, "rejected", item=item, approved=True)
+        self.assertEqual(review(self.course)["pending"], [])
+
+    def test_modes_and_source_limits(self):
+        from docencia.wiki_improvements import review
+        args = dict(text="Evidencia, Guía", sources=["guia"])
+        initialize_course(self.course, wiki_mode="manual")
+        initialize_course(self.course)
+        self.assertEqual(review(self.course)["mode"], "manual")
+        with self.assertRaises(ValueError):
+            review(self.course, "add", **args)
+        proposal = review(self.course, "add", approved=True, **args)
+        self.assertEqual(review(self.course, "applied", item=proposal["id"], approved=True)["status"], "applied")
+        initialize_course(self.course, wiki_mode="automatic")
+        self.assertEqual(review(self.course)["mode"], "automatic")
+        with self.assertRaises(ValueError):
+            initialize_course(self.course, wiki_mode="auto")
+        with self.assertRaises(ValueError):
+            review(self.course, "add", text="Test", sources=["unknown"])
+        initialize_course(self.course, exclude=["Programa"])
+        with self.assertRaises(ValueError):
+            review(self.course, "add", **args)
+
     def test_manual_move_repairs_links_and_html_then_changed_content_marks_dependents(self):
         graph = self.guide / "grafo-docente.html"
         reader = self.guide / "index.html"

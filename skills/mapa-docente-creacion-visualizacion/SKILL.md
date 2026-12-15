@@ -1,6 +1,6 @@
 ---
 name: mapa-docente-creacion-visualizacion
-description: "Crear o actualizar un Mapa docente con wiki Markdown, lector HTML y grafo; regenerar solo sus vistas o abrir las existentes cuando se pida mostrarlo. Usar para organizar materiales de las fuentes elegidas o visualizar el mapa. La creación integra su índice en AGENTS.md; abrir o regenerar vistas no modifica la wiki. Para preguntas sobre contenidos, usar mapa-docente-consulta. No mover originales ni generar apuntes. Build or update an explanatory course wiki from selected sources, regenerate the reader and concept graph, or open an existing view. E.g. “Build my course map.”"
+description: "Crear o actualizar un Mapa docente con wiki Markdown, lector HTML y grafo; regenerar solo sus vistas o abrir las existentes cuando se pida mostrarlo. Usar para organizar materiales de las fuentes elegidas o visualizar el mapa. La creación integra su índice en AGENTS.md; abrir o regenerar vistas no modifica la wiki. Para preguntas sobre contenidos, usar mapa-docente-consulta. No mover originales ni generar apuntes. Build or update an explanatory course wiki from selected sources, regenerate the reader and concept graph, or open an existing view. Revisar mejoras pendientes. E.g. “Build my course map” or “Review pending wiki improvements”."
 ---
 
 # Mapa docente: creación y visualización
@@ -35,6 +35,7 @@ Distinguir la petición antes de escribir o ejecutar generadores:
 
 | Encargo | Recorrido y límites |
 | --- | --- |
+| «Revisa las mejoras pendientes» | Usar `list` según el [registro de propuestas](../../docs/MAPA-DOCENTE.md#registro-y-revisión). Presentar el lote sin editar. Tras aprobación, comprobar las fuentes y aplicar solo los cambios aceptados mediante el flujo incremental. |
 | «Crea el mapa» o «Actualízalo con estos materiales» | Crear o actualizar con el flujo incremental siguiente. Mantener páginas, registro e índice, integrar el índice real en `AGENTS.md` y generar lector y grafo. |
 | «Regenera el lector», «Reconstruye el grafo» o ambos | Aplicar [regenerar vistas](references/visualizacion.md). Validar primero y cambiar únicamente los HTML solicitados; conservar Markdown, metadatos, configuración y `AGENTS.md`. No releer todo el corpus ni sintetizar páginas. |
 | «Muéstrame el mapa», «Ábrelo» o «Visualízalo» | Aplicar [mostrar una vista existente](references/visualizacion.md#mostrar-una-vista-existente). Abrir el lector o grafo disponible, sin regenerarlo. Si falta, ofrecer generarlo y esperar un encargo; si hay indicios de desactualización, explicar el límite. |
@@ -48,11 +49,11 @@ primer recorrido. Todos respetan selección, exclusiones y acceso reservado.
 
 ## Carpetas y estructura
 
-Leer las instrucciones aplicables, la configuración del curso (`{carpeta de gestión}/proyecto-docente.json` en `curso-v4`) cuando exista y el [contrato del Mapa docente](../../docs/MAPA-DOCENTE.md). Reutilizar la selección explícita guardada y sus exclusiones. Si está pendiente, solicitar las carpetas concretas; si no hay configuración, usar las elegidas expresamente en el encargo o mapa anterior, sin ampliar el corpus. La configuración vigente prevalece sobre un inventario antiguo: una fuente retirada no vuelve a admitirse por aparecer en el registro `fuentes.json` (`_datos_internos/fuentes.json` en `curso-v4`) o en un enlace.
+Leer las instrucciones aplicables, la configuración del curso (`{carpeta de gestión}/proyecto-docente.json` en `curso-v4`) cuando exista y el [contrato del Mapa docente](../../docs/MAPA-DOCENTE.md). Reutilizar la selección explícita guardada y sus exclusiones. Si está pendiente, proponer todas las raíces de material docente con sus subcarpetas y archivos sueltos, incluidos los trabajos propuestos por el profesor. Mostrar las rutas y acordar el alcance. Explicar que puede pedir exclusiones explícitas sin borrar originales y que perderá cobertura de indexación y eficiencia de búsqueda. Guardar las raíces aceptadas en `sources.include`, las excepciones en `sources.exclude` y marcar `sources.selected` tras la aceptación. No ampliar selecciones anteriores sin permiso. Si quedan dudas, solicitar las carpetas concretas; si no hay configuración, usar las elegidas expresamente en el encargo o mapa anterior, sin ampliar el corpus. La configuración vigente prevalece sobre un inventario antiguo: una fuente retirada no vuelve a admitirse por aparecer en el registro `fuentes.json` (`_datos_internos/fuentes.json` en `curso-v4`) o en un enlace.
 
 Guardar una wiki nueva en la raíz de producción acordada (por ejemplo `Material generado por IA/mapa-docente/`). Resolver la ruta del mapa existente desde la configuración. Conservar las raíces originales del docente. Utilizar el catálogo de identidades para distinguir procedencia, acceso y consolidación. Solo entra en la wiki material de referencia seleccionado. Excluir entregas, gestión y salidas IA pendientes de consolidar.
 
-Antes de autorizar una actualización, comprobar qué fuentes se han añadido, trasladado o modificado. Al mantener el mapa, usar `catalog-sync`: revisar `knowledge.new_sources`, `changed_sources` y `affected_pages`. En las incorporaciones leer los contenidos pertinentes y sus localizadores, integrar la evidencia en las páginas afectadas y completar referencias. En cambios de contenido revisar las síntesis dependientes y sus accesos. Conservar el resto de las páginas. En traslados comprobados, la herramienta repara los enlaces. Regenerar lector y grafo tras una revisión de contenido y ejecutar `register-map` para vincular las fuentes y versiones revisadas. Para consultas, mostrar u orientar, usar los registros de solo lectura.
+Para detectar lagunas, aplicar la revisión de cobertura de la plantilla de consulta en modo de solo lectura. Pedir permiso antes de actualizar salvo que el encargo ya lo autorice. Al mantener el mapa, usar `catalog-sync`: revisar `knowledge.new_sources`, `changed_sources` y `affected_pages`. En las incorporaciones leer los contenidos pertinentes y sus localizadores, integrar la evidencia en las páginas afectadas y completar referencias. En cambios de contenido revisar las síntesis dependientes y sus accesos. Conservar el resto de las páginas. En traslados comprobados, la herramienta repara los enlaces. Regenerar lector y grafo tras una revisión de contenido y ejecutar `register-map` para vincular las fuentes y versiones revisadas. Para consultas, mostrar u orientar, usar los registros de solo lectura.
 
 El mapa contiene `LEEME.md`, `index.md`, el registro `fuentes.json` (`_datos_internos/fuentes.json` en `curso-v4`), `incidencias.md` y `log.md`. Sus páginas pueden organizarse bajo `contenidos/`, en subcarpetas `conceptos/`, `presentaciones/`, `apuntes/`, `practicas/` y `talleres/`; y bajo `reservado/`, en `evaluaciones/`, `soluciones/` o `conceptos/` cuando corresponda. Seguir la estructura detallada del contrato y conservar la organización existente si resulta coherente.
 
@@ -141,7 +142,7 @@ pendiente mientras se completa el trabajo independiente del mapa.
 Crear o actualizar el `AGENTS.md` de esa raíz usando
 [la plantilla de consulta](assets/agents-mapa.md). Esta integración forma parte
 de crear o actualizar el mapa: no pedir otra confirmación cuando el destino y
-el alcance estén claros. Sustituir sus campos con datos comprobados:
+el alcance estén claros. Adaptar la plantilla al idioma del proyecto conservando la consulta progresiva y la revisión periódica con permiso previo. Sustituir sus campos con datos comprobados:
 
 - `{{PROYECTO}}`: nombre conocido o «este proyecto docente».
 - `{{ESTADO_MAPA}}`: estado real y límites del mapa creado o actualizado, sin
@@ -184,7 +185,9 @@ de origen y una única sección de consulta, con las instrucciones anteriores
 preservadas. Informar del archivo creado o actualizado, o de la integración
 pendiente si aún no se conoce su destino.
 
-Ejecutar el [validador](../../scripts/validate_library.py) con `python "$ASISTENTE_DOCENTE/scripts/validate_library.py" mapa-docente`, resolviendo la instalación y el destino reales. Comprobar IDs, raíces autorizadas, rutas, enlaces, referencias entre páginas y fuentes, estados y huellas. La validación estructural no certifica lectura semántica. Sin Python, hacer las comprobaciones manuales y declarar la limitación; el grafo queda pendiente si no puede generarse y verificarse. Una huella ausente no equivale a una integridad comprobada.
+Ejecutar el [validador](../../scripts/validate_library.py) con `python "$ASISTENTE_DOCENTE/scripts/validate_library.py" mapa-docente --lint`, resolviendo la instalación y el destino reales. Comprobar IDs, raíces autorizadas, rutas, enlaces, referencias entre páginas y fuentes, estados y huellas. La validación estructural no certifica lectura semántica. Sin Python, hacer las comprobaciones manuales y declarar la limitación; el grafo queda pendiente si no puede generarse y verificarse. Una huella ausente no equivale a una integridad comprobada.
+
+Cerrar cada creación y actualización, incluidas las mejoras automáticas y por lotes, con el [lint final](../../docs/MAPA-DOCENTE.md#lint-final). Aplicarlo al estado final antes de marcar mejoras como incorporadas. Revisar también el significado de las páginas afectadas. Corregir lo inequívoco dentro del alcance autorizado, regenerar lo afectado y repetir el lint. Comunicar errores, correcciones y avisos pendientes.
 
 Entregar `index.md`, el lector `index.html` y el grafo, un resumen de fuentes nuevas o actualizadas y las incidencias pendientes. Distinguir cobertura inventariada y revisada. Mantener el uso docente como destino predeterminado. El lector incluye el contenido reservado: sus secciones organizan la navegación, no aplican permisos de acceso. Clasificar o esconder una evaluación no protege una copia distribuida. No publicar el mapa por haberlo creado.
 
@@ -202,3 +205,6 @@ En cursos con carpetas numeradas, consultar los espacios y la selección del JSO
 
 En cursos portables aplica la [convención de nombres](../../docs/PORTABLE.md) a las nuevas rutas descriptivas y consulta los espacios configurados. Conserva los originales y los nombres técnicos obligatorios. Para calificaciones sigue la [organización por modalidad](../../docs/ASSESSMENTS.md).
 In portable courses use [portable names](../../docs/PORTABLE.md) for new descriptive paths, preserve originals and required technical names, and follow the [assessment layout](../../docs/ASSESSMENTS.md) for grades.
+
+
+Si se consultó contenido del mapa, el agente principal aplica al cierre la [mejora continua](../../docs/MAPA-DOCENTE.md#mejora-continua) según la modalidad del curso. No repetirla al orientar, mantener el mapa o mostrar vistas.

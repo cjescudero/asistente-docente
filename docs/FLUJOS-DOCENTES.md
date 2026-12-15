@@ -1,7 +1,7 @@
 # Continuidad entre tareas docentes
 
 Consulta la [guía visual de los procesos](ESQUEMAS-PROCESOS.md) para ver entradas,
-revisiones, resultados y pasos manuales de Moodle en cada recorrido.
+revisiones, resultados y controles de Moodle en cada recorrido.
 
 El profesor puede conversar sin conocer los nombres de las skills. El agente
 respeta el idioma del encargo. Si el docente pide inglés técnico claro o español
@@ -12,7 +12,7 @@ tarea. Conserva rigor, términos, citas y restricciones. [Idiomas y estilos](LAN
 
 Cuando el encargo dependa de los archivos actuales, el agente reconcilia las raíces o la unidad pertinente con `catalog-sync`. Reutiliza su resultado mientras esté vigente. Para orientación o consultas de solo lectura, comprueba el catálogo existente, la selección y las incidencias que afecten a la respuesta. Una conversación con adjuntos suficientes puede continuar sin inicializar el curso.
 
-Tras crear un material en el espacio de producción, registra el conjunto y sus dependencias en el catálogo. Si el profesor pide incorporarlo a la asignatura, verifica el destino, aplica el plan de consolidación y atiende las incorporaciones y dependencias señaladas en el mismo encargo. Actualiza las páginas pertinentes de una wiki existente, sus referencias y vistas. Si el corpus acordado excluye el destino, informa antes de ampliarlo. Una wiki nueva requiere un encargo de creación. Los datos del espacio de entregas solo se usan en el lote correspondiente.
+Tras crear un material en el espacio de producción, registra el conjunto y sus dependencias en el catálogo. Si el profesor pide incorporarlo a la asignatura, verifica el destino, aplica el plan de consolidación y atiende las incorporaciones y dependencias señaladas en el mismo encargo. Pide permiso para actualizar las páginas pertinentes de una wiki existente, sus referencias y vistas si el encargo no lo incluye. Si el corpus acordado excluye el destino, informa antes de ampliarlo. Una wiki nueva requiere un encargo de creación. Los datos del espacio de entregas solo se usan en el lote correspondiente.
 
 ## Ayuda inline en cualquier punto
 
@@ -44,7 +44,7 @@ los flujos de contenido; esta ayuda trata el uso y la continuidad del proyecto.
 Iniciar el curso → Crear el mapa → Consultar o visualizar → Elegir un recorrido
 
 Actividad → Preparar recepción → Recibir entregas y CSV → Evaluar → Revisar notas y comentarios para Moodle
-Banco de preguntas → Modelos impresos y GIFT → Feedback de la evaluación
+Banco de preguntas → Modelos impresos y GIFT → Preparar Moodle por modelo → Revisar feedback → Devolver comentarios y comprobar notas
 
 Apuntes y diapositivas visuales individuales: opciones complementarias
 ```
@@ -92,8 +92,7 @@ entrada necesaria y una petición breve que el profesor pueda usar. Mantener las
 sugerencias fuera de los documentos que se van a entregar al alumnado. En una
 corrección breve, basta una frase final; no añadir un menú completo.
 
-- **Tras iniciar:** si faltan fuentes, completar su selección. Con fuentes,
-  recomendar crear el mapa. Con mapa válido, ofrecer consultarlo o visualizarlo.
+- **Tras iniciar:** preguntar si desea crear el mapa con todo el material docente admisible y explicar cómo excluir fuentes. Respetar decisiones previas. Con mapa válido, ofrecer consultarlo o visualizarlo.
 - **Tras crear, consultar o visualizar el mapa:** ofrecer la actividad o el banco
   pertinente; apuntes y diapositivas visuales individuales son otras opciones.
 - **Tras una actividad:** ofrecer preparar `Entregas/<actividad>/<convocatoria>/`
@@ -104,11 +103,11 @@ corrección breve, basta una frase final; no añadir un menú completo.
   Para notas importables hacen falta también el CSV Moodle y sus columnas.
 - **Tras un banco:** ofrecer modelos impresos, indicando los datos que falten:
   título, cobertura, número de preguntas y modelos, tipos y dificultad.
-- **Tras los modelos:** ofrecer revisar la impresión y configuración Moodle.
+- **Tras los modelos:** ofrecer una [guía paso a paso](MOODLE.md#preparar-moodle-por-modelo) para que el profesor configure cada modelo en Moodle.
   Después de la evaluación, proponer feedback a partir del detalle por pregunta,
   el manifiesto y la hoja de calificaciones. Una nota global no basta.
 - **Tras corregir o generar feedback:** priorizar incidencias y revisión del CSV
-  para importación manual. Si ayuda, ofrecer materiales o actividades de refuerzo
+  para importar. En cuestionarios ofrecer el mismo [acompañamiento](MOODLE.md#acompañamiento-en-moodle) para la exportación y la devolución de comentarios. Si ayuda, ofrecer materiales o actividades de refuerzo
   a partir de dificultades agregadas, sin trasladar datos personales a la wiki.
 - **Tras apuntes o imágenes:** proponer una actividad, un banco o el complemento
   pertinente. Si solo se produjo un prompt, indicar antes la imagen pendiente.

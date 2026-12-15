@@ -26,3 +26,6 @@ En “Write the worksheet in plain Spanish and explain your choices in English�
 Al revisar, compara la versión final con la fuente. Comprueba que el lector pueda identificar quién actúa, bajo qué condiciones y con qué consecuencias, cuando esos datos figuren en el original. Los [ejemplos de edición](references/ejemplos.md) y las [orientaciones para formatos visuales](references/formatos.md) sirven de apoyo cuando el encargo lo requiere.
 
 Una corrección en conversación se entrega en la propia respuesta. Para archivos, conserva el alcance y el destino del material según el [contrato del proyecto](../../docs/PROYECTO-DOCENTE.md). Las dudas de uso y siguientes pasos siguen la [ayuda contextual](../proyecto-docente-ayuda/SKILL.md). La [procedencia](../../docs/PROCEDENCIA.md) documenta la inspiración editorial.
+
+
+Si se consultó contenido del mapa, el agente principal aplica al cierre la [mejora continua](../../docs/MAPA-DOCENTE.md#mejora-continua) según la modalidad del curso. No repetirla al orientar, mantener el mapa o mostrar vistas.

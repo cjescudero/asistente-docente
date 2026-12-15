@@ -35,8 +35,10 @@ Try the [bilingual sample course](examples/bilingual-course/README.md). An Engli
 | “Grade these submissions using the rubric.” | Evidence-based feedback and a copy of your Moodle grading CSV with the approved grades and comments. For a cumulative gradebook supply the submissions, the current XLSX template (headers only) and a separate official roster. Each assignment has one current folder. Regrading starts from scratch. Offline worksheets still use CSV. |
 | “Create a question bank from this unit.” | Questions linked to the source, with variants, suggested coverage and an editable GIFT bank. |
 | “Prepare four printable quiz forms.” | Student forms, separate answer keys, masked Moodle GIFT files and a frozen manifest. Review and print the PDFs. Import the GIFT categories into Moodle, select the corresponding form and disable question and answer shuffling. |
-| “Give my students feedback on this quiz.” | Supply the frozen manifest, Moodle's question-level results and the target gradebook/profile. Review the feedback CSV and import it manually. The existing quiz grades are preserved. |
+| “Give my students feedback on this quiz.” | Supply the frozen manifest, Moodle's question-level results and the target gradebook/profile. Review the feedback CSV and check the original grades before and after import. |
 | “Prepare study notes” or “Create a visual slide.” | Source-based notes or a single educational visual. If image generation is unavailable, the agent provides the design and prompt. |
+
+For quiz setup and feedback, ask **“Guide me through Moodle one step at a time.”** You perform each step in Moodle. The assistant explains what to select and waits for you to confirm what you see. Use one hidden quiz per form. Sort by question name, check every position and answer against the printout, and make the quiz available only when everything matches. When importing comments, map the original grade as well as the feedback to the same quiz.
 
 You can say **“Speak to me in English and write the student handout in Spanish.”** Set a course-wide preference or change it for one task. The original source language, filenames and Moodle column headings are preserved.
 

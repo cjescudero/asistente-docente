@@ -2,7 +2,7 @@
 
 Estos esquemas muestran qué aportar, qué hace el agente y qué revisa el profesor.
 Las flechas indican el recorrido posible: no autorizan a ejecutar el siguiente
-paso sin encargo. Moodle se utiliza mediante archivos e importación manual.
+paso sin encargo. El profesor realiza las operaciones en Moodle con la [guía paso a paso](MOODLE.md#acompañamiento-en-moodle) del asistente.
 
 La organización sigue los procesos explicados en la charla **XIGAID — «E agora
 que a IA pode facelo, que facemos nós?»**, especialmente las fichas sobre mapa,
@@ -192,12 +192,12 @@ circuito impreso. El GIFT contiene claves y permanece reservado al docente.
 flowchart TD
     A[GIFT ofuscados y manifiesto] --> B[Importar preguntas por categorías de modelo]
     B --> C[Crear un cuestionario Moodle para cada modelo]
-    C --> D[Añadir preguntas y fijar el orden del papel]
+    C --> D[Ordenar por referencia y verificar cada posición del papel]
     D --> E[Desactivar mezclas de preguntas y respuestas]
     E --> F[Comprobar puntuación y opciones de revisión]
     F --> G{¿Vista de estudiante coherente con el papel?}
     G -->|No| D
-    G -->|Sí| H[Profesor habilita el cuestionario]
+    G -->|Sí| H[El profesor habilita el cuestionario]
 ```
 
 Categoría de ejemplo:
@@ -235,8 +235,12 @@ flowchart TD
     E --> C
     D -->|Sí| F[Priorizar hasta tres dificultades y recomendar repaso]
     F --> G[Profesor revisa comentarios y referencias]
-    G --> H[CSV por modelo con notas e identificadores conservados]
-    H --> I[Profesor importa comentarios y comprueba las calificaciones]
+    G --> J{¿Aprueba el profesor?}
+    J -->|Ajustar| F
+    J -->|Sí| H[CSV por modelo con notas e identificadores conservados]
+    H --> K[El profesor verifica la vista previa]
+    K -->|Correcta| I[El profesor importa los comentarios y contrasta las notas originales]
+    K -->|Hay diferencias| E
 ```
 
 Una nota global no permite inferir dificultades conceptuales. No se reconstruye

@@ -7,9 +7,16 @@ El plugin prepara archivos para dos recorridos docentes:
 - **Cuestionarios:** bancos GIFT → modelos impresos y manifiesto → cuestionarios
   ofuscados → puntuación de Moodle → comentarios de mejora.
 
-La importación y su comprobación son manuales. El plugin no conecta con Moodle
-ni cambia la configuración del curso. Los ejemplos sintéticos y las validaciones
-locales no equivalen a una importación real.
+El profesor realiza todas las operaciones en Moodle. El asistente prepara y comprueba archivos locales y guía al profesor paso a paso. Las comprobaciones locales no acreditan una importación real.
+
+## Acompañamiento en Moodle
+
+Aplicar esta guía al preparar los modelos, recuperar resultados y devolver comentarios. Ofrecer únicamente orientación. No iniciar acciones en Moodle ni proponer hacerlas en lugar del profesor.
+
+1. Identificar con el profesor el curso, el modelo y el último paso completado. Reutilizar la información disponible.
+2. Dar una sola instrucción concreta. Indicar el resultado esperado y esperar a que el docente confirme qué ve antes de continuar. Por ejemplo, «En el banco de preguntas del curso, abre Importar. ¿Ves el formato GIFT?» / “Open Import in the course question bank. Do you see the GIFT format?”
+3. Si la interfaz difiere, pedir las opciones visibles o una captura sin datos personales. Si hay dudas sobre el resultado, comprobar con el profesor qué ocurrió antes de sugerir repetir una operación que podría haberse completado.
+4. No pedir contraseñas, códigos ni cookies. Usar solo los datos necesarios y mantenerlos fuera de la wiki. Al cerrar, distinguir por modelo las comprobaciones locales, lo que confirmó el profesor en Moodle y lo pendiente.
 
 ## Entregas de actividades
 
@@ -81,18 +88,39 @@ de trabajo, no sustituir el snapshot del cuestionario aplicado.
 
 Revisar todos los modelos antes de imprimir. La pregunta 1 y la opción A del papel deben corresponder a la pregunta 1 y opción A de Moodle, aunque la correcta sea C. Verdadero/falso se representa como dos opciones de selección única, respetando su posición. Las numéricas conservan campo numérico y tolerancia. Emparejamiento no se usa en el flujo ofuscado de esta versión.
 
-## Importación y configuración manual
+## Preparar Moodle por modelo
 
-1. Importar el GIFT de cada modelo en la categoría correspondiente. Revisar nombres, cantidad, tipo y pesos con el manifiesto. No importar el banco con enunciados completos en el cuestionario destinado a recoger respuestas del papel.
-2. Crear el cuestionario y añadir las preguntas concretas en el orden del manifiesto. No usar selección aleatoria de categorías ni confiar en que el orden del archivo importado determine el del cuestionario.
-3. Desactivar la mezcla de preguntas y la mezcla de respuestas, tanto en el cuestionario como donde corresponda a las preguntas. Comprobar el comportamiento efectivo; un nombre numerado no impide que Moodle baraje opciones.
-4. Configurar la disponibilidad y los intentos según la decisión del profesor. Durante la evaluación y el periodo en que deba mantenerse reservada, desactivar las opciones de revisión que revelen respuestas, corrección, solución, feedback específico, general o global. No habilitar vistas previas de soluciones para estudiantes.
-5. Probar con vista o cuenta de estudiante cada modelo: numeración, etiquetas, orden, selección única o múltiple, entrada numérica y comportamiento al enviar. La vista docente puede mostrar información que el alumnado no ve.
-6. Entregar el PDF de estudiante de su modelo y utilizar Moodle para que registre las respuestas según el procedimiento del curso. No entregar el solucionario, el manifiesto ni el GIFT como material de cuestionario al alumnado.
+Aplicar el [acompañamiento](#acompañamiento-en-moodle) una acción por turno. Desglosar cada apartado en los pasos que necesite el profesor. Los rótulos varían entre versiones. Si ya hay modelos, reutilizar la edición que se imprimió.
+
+1. **Identificar el lote.** Mostrar título, modelo impreso, ID, GIFT ofuscado, categoría exacta, número de preguntas y referencias del manifiesto. Por ejemplo, para Modelo 01 con ID A, `modelo-A.gift` y `A-P001`, `A-P002`… No deducir la correspondencia por orden de carpetas. Comparar con el PDF realmente impreso. Usar la [comprobación local](#comprobación-local-del-orden).
+2. **Elegir el banco del curso.** Abrir el curso correcto y localizar **Más → Banco de preguntas** o **Bancos de preguntas**. Elegir el banco de destino y comprobar si ya existe la categoría del modelo. Si contiene preguntas, comprobar si es el mismo lote antes de continuar. No duplicar, reemplazar ni borrar a ciegas.
+3. **Importar.** Desde el banco elegir **Importar → Formato GIFT**. Activar **Obtener categoría del archivo** si está disponible. Comprobar el contexto del curso. Si no se admite la categoría del archivo, acordar la categoría equivalente y seleccionarla explícitamente. Elegir UTF-8 y error ante calificaciones incompatibles si se ofrece. Adjuntar únicamente el GIFT ofuscado del modelo. Confirmar destino y archivo antes de pulsar **Importar**. Revisar errores, recuento y referencias en la categoría resultante. No aceptar redondeos de pesos sin revisar.
+4. **Crear una actividad oculta por modelo.** Activar edición, seleccionar **Añadir una actividad o recurso → Cuestionario** y titular con cuestionario y modelo. Mantenerla oculta. Acordar acceso por modelo o grupo, disponibilidad, duración, intentos y nota máxima. En **Comportamiento de las preguntas** desactivar barajar dentro de las preguntas. Comprobar también las opciones de cada pregunta. En **Opciones de revisión** impedir que se revelen soluciones, corrección o comentarios durante el periodo reservado. Guardar y comprobar.
+5. **Añadir preguntas fijas.** Abrir **Preguntas → Agregar → Del banco de preguntas**. Filtrar solo la categoría de ese modelo, sin subcategorías. Ordenar por **nombre** ascendente (referencia interna), nunca por enunciado, fecha ni ID de base de datos. Seleccionar las referencias exactas, comprobando todas las páginas. No añadir preguntas aleatorias. Si no se puede ordenar, añadir una a una siguiendo el manifiesto.
+6. **Comprobar el orden resultante.** En la actividad desmarcar **Barajar** en cada sección. Verificar todas las posiciones de principio a fin, incluidos los cambios de página. El orden al marcar las casillas del banco no garantiza el orden de inserción. Recolocar las referencias discordantes con los controles de movimiento y volver a comprobar. Ante intentos reales existentes, detenerse y consultar al docente sin borrar intentos ni alterar la prueba.
+7. **Comparar con el papel.** En vista previa y, cuando sea posible, vista de estudiante de prueba, contrastar cada número, tipo y etiqueta en orden. `A-P002` debe ocupar el puesto 2 y mostrar «Pregunta 02». Las letras A, B… deben mantener el orden impreso incluso cuando la correcta sea B. Verificar selección única, múltiple, verdadero/falso como dos opciones y numéricas sin letras. Revisar pesos, tolerancias, puntos por pregunta, escala y [penalizaciones efectivas](PUNTUACION-CUESTIONARIOS.md) con casos de prueba sin intentos reales. Comprobar que no aparecen textos reservados. Si falla, indicar al profesor cómo corregirlo con el cuestionario oculto y repetir la comparación completa.
+8. **Habilitar por separado.** Repetir el circuito para cada modelo. Resumir qué se comprobó y qué falta. Indicar al profesor cómo hacerlo visible solo tras verificar su correspondencia, sus destinatarios y su ventana de acceso. Nunca entregar el GIFT, las claves ni el manifiesto al alumnado.
+
+### Comprobación local del orden
+
+El agente puede ejecutar desde el plugin, con las rutas del curso y los ID reales:
+
+```sh
+python scripts/docencia.py check-moodle RUTA/manifest.json --model A
+python scripts/docencia.py check-moodle RUTA/manifest.json --model A --order A-P001 A-P002 A-P003
+```
+
+El primer comando coteja el banco congelado, el manifiesto y el GIFT generado y muestra las posiciones esperadas. Para el segundo, transcribir las referencias **tal como aparecen en la actividad**, sin ordenarlas ni copiarlas de la salida esperada. El ejemplo corresponde a tres preguntas. Comparar cada diferencia por posición. Sin secuencia observada, `order_checked` queda en falso. Ninguno accede a Moodle, comprueba el PDF ni verifica las opciones de mezcla. Sin Python, cotejar manualmente la lista completa con el manifiesto y dejar constancia de los límites.
 
 La ofuscación no garantiza por sí sola ausencia de consultas externas. Su función aquí es mantener la correspondencia papel–respuesta y limitar el contenido mostrado en la pantalla.
 
 ## Exportar los resultados
+
+Volver a ofrecer el [acompañamiento](#acompañamiento-en-moodle). Si existen exportaciones vigentes, empezar por verificarlas. Para cada actividad del modelo:
+
+1. Abrir **Cuestionario → Resultados → Calificaciones** y mostrar puntos por pregunta. Acordar filtro de participantes, intentos y estado. Descargar CSV. Si hay varios intentos, comprobar cuál usó Moodle para calcular la nota. No tratar una media de intentos como si fuese un intento individual.
+2. Si se solicitan opciones elegidas, descargar también **Resultados → Respuestas**. Vincular por estudiante, modelo e intento verificado. Evitar exportar soluciones y detalles innecesarios.
+3. En **Calificaciones → Exportar**, elegir el libro del curso y los elementos exactos, con nota real y retroalimentación. Conservar la copia original privada. Comprobar escala y precisión. Si faltan columnas o la nota está redondeada de forma que la reimportación pueda cambiarla, resolverlo antes de importar.
 
 Obtener un CSV que permita identificar de forma inequívoca a cada estudiante, el modelo aplicado, el estado del intento y las puntuaciones por pregunta. Conservar también las respuestas elegidas si se solicita feedback detallado. El CSV del libro de calificaciones puede no contener el detalle por pregunta necesario: comprobarlo antes de procesar.
 
@@ -153,6 +181,21 @@ Los no presentados mantienen feedback vacío. Las notas originales no cambian. S
 
 ## Reimportar comentarios
 
+1. **Revisión docente.** Presentar recuentos, incidencias y ejemplos sin identificar estudiantes. Ofrecer ajustes, regenerar el CSV y repetir la revisión hasta que el profesor apruebe los comentarios. El profesor decide cuándo subir el archivo revisado.
+2. **Preparar la copia de importación.** Para el libro, usar `build-feedback` con `--gradebook` y la configuración del elemento del modelo. Conservar los CSV completos en privado. Preparar una copia mínima con identificador estable, nota original vigente y comentario aprobado del mismo elemento. Excluir no presentados, casos sin detalle, filas sin cambios y comentarios vacíos. Detectar comentarios previos y consultar antes de sustituirlos. Si no queda ninguna fila, no cargar nada.
+3. **Vista previa.** Seguir [la importación CSV](#importar-notas-y-comentarios-en-el-libro) con el protocolo de un paso por turno. Identificar a cada persona por el campo acordado. Asignar la nota original y la retroalimentación al mismo cuestionario del modelo, ignorar todo lo demás. Pedir al profesor que revise el modelo, el elemento, las correspondencias, el número de filas y el efecto de la sobrescritura antes de que confirme la importación en Moodle. Si no se garantiza conservar las notas, parar.
+4. **Comprobación posterior.** Verificar el mensaje de Moodle y contrastar una exportación posterior con la copia previa por identificador para todo el elemento. Las notas deben coincidir, solo deben cambiar los comentarios aprobados. Comprobar la visibilidad prevista del feedback. Ante diferencias, detener los demás modelos, registrar la incidencia y proponer reparación sin restaurar automáticamente. Si no se pudo contrastar, declarar pendiente.
+
+### Verificación local de comentarios
+
+Para cada modelo, el agente contrasta el CSV mínimo revisado con el informe de `build-feedback --gradebook` y la exportación original. Usar los encabezados y el separador del perfil del libro. Ejemplo para A:
+
+```sh
+python scripts/docencia.py check-moodle-feedback --config perfil.json --report feedback-report.json --model A --before libro.csv --upload aprobados-A.csv
+```
+
+Antes de adjuntar, comprobar que el archivo es el aprobado (huella `upload_sha256`), revisar el número de comentarios previos que se sustituirían y confirmar el texto exacto con el profesor. Si el texto difiere del informe, comprobar cada cambio y su destinatario con el profesor para descartar cruces de comentarios. Solo para ajustes editoriales aprobados, añadir `--reviewed-edits`. La utilidad no acredita la aprobación ni verifica el destino en pantalla. Si el libro cambió, volver a generar los comentarios con la copia vigente. Tras importar, repetir el comando añadiendo `--after libro-posterior.csv` con las mismas columnas y filtros. Se compara por identificador el par nota y comentario de todas las filas del modelo, incluidas las ajenas a la carga. Cualquier diferencia, incluso de formato, requiere revisión. Sin las utilidades, comprobar manualmente los mismos datos.
+
 Antes de importar, conservar una exportación reciente del libro de calificaciones y contrastar que las notas del CSV siguen vigentes. La documentación oficial advierte que importar feedback puede sobreescribir las notas vinculadas y recomienda incluir y mapear también la nota de la actividad. Por tanto, no asumir que mapear solo comentarios es inocuo: mantener la nota original sin recalcularla y comprobar el comportamiento de la instancia. Véase [importación de calificaciones](https://docs.moodle.org/en/Grade_import).
 
 La importación al libro equivale a una edición manual de la calificación
@@ -161,12 +204,10 @@ deja de poder editarse desde la página de entregas. Revisar esta consecuencia
 antes de elegir la vía; no presentarla como equivalente a cargar la hoja de una
 tarea.
 
-Elegir el identificador estable y el elemento de calificación correcto. Mapear el comentario y, cuando lo requiera el importador, la nota original conservada de ese mismo elemento. No mapear columnas ajenas ni crear elementos nuevos por defecto. Si las notas han cambiado desde la exportación, obtener datos vigentes y recomponer la salida; no forzar una importación antigua. Revisar la vista previa y comprobar después tanto comentarios como notas de una muestra.
-
-Si la configuración del Moodle concreto no admite ese destino de feedback o exige otra exportación, detener esa parte y registrar la limitación. No asegurar compatibilidad solo porque el CSV sea válido. El plugin prepara los archivos; la importación real y su comprobación son manuales.
+Si la configuración del Moodle concreto no admite ese destino de feedback o exige otra exportación, detener esa parte y registrar la limitación. No asegurar compatibilidad solo porque el CSV sea válido. Un archivo generado no demuestra que se haya importado.
 
 Referencias oficiales: [uso de tareas](https://docs.moodle.org/en/Using_Assignment),
-[formato GIFT](https://docs.moodle.org/en/GIFT_format),
+[importar preguntas](https://docs.moodle.org/en/Import_questions), [añadir y ordenar preguntas](https://docs.moodle.org/en/Building_Quiz), [informe de calificaciones](https://docs.moodle.org/en/Quiz_grades_report), [informe de respuestas](https://docs.moodle.org/en/Quiz_responses_report), [formato GIFT](https://docs.moodle.org/en/GIFT_format),
 [ajustes del cuestionario](https://docs.moodle.org/en/Quiz_settings) e
 [importación de calificaciones](https://docs.moodle.org/en/Grade_import).
 

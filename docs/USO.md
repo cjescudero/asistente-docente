@@ -125,7 +125,7 @@ de cambios. Véase [Calificaciones de actividades](CALIFICACIONES.md).
 El feedback de cuestionarios parte de puntuaciones por pregunta y del manifiesto.
 Prioriza hasta tres dificultades y recomendaciones de mejora, conservando las
 notas de Moodle. La nota global por sí sola no permite saber qué conceptos
-fallaron. Ambos recorridos terminan en archivos revisables para importación manual.
+fallaron. Revisar los archivos antes de importar. En cuestionarios se puede pedir [guía paso a paso](MOODLE.md#acompañamiento-en-moodle) tanto para preparar Moodle como para devolver comentarios.
 
 ## Crear y consultar el Mapa docente
 

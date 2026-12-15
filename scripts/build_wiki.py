@@ -122,11 +122,7 @@ def _markdown_renderer(markdown, page_path, output, known, roots, protected, lan
     return parser
 
 
-def _page_record(page, guide, output, known, roots, protected, language):
-    markdown = (guide / page["path"]).resolve()
-    text = markdown.read_text(encoding="utf-8-sig")
-    parser = _markdown_renderer(markdown, page["path"], output, known, roots, protected, language)
-    tokens = parser.parse(text)
+def _headings(tokens):
     used, headings = set(), []
     for idx, token in enumerate(tokens):
         if token.type != "heading_open":
@@ -143,6 +139,15 @@ def _page_record(page, guide, output, known, roots, protected, language):
         # Prefix HTML ids to isolate authored headings from the reader's UI IDs.
         token.attrSet("id", "section-" + slug)
         headings.append({"level": int(token.tag[1:]), "title": label, "slug": slug})
+    return headings
+
+
+def _page_record(page, guide, output, known, roots, protected, language):
+    markdown = (guide / page["path"]).resolve()
+    text = markdown.read_text(encoding="utf-8-sig")
+    parser = _markdown_renderer(markdown, page["path"], output, known, roots, protected, language)
+    tokens = parser.parse(text)
+    headings = _headings(tokens)
     return {"path": page["path"], "title": page["title"], "kind": page["kind"],
             "access": page["access"], "sourceHref": _href(markdown, output),
             "html": parser.renderer.render(tokens, parser.options, {}),

@@ -562,6 +562,35 @@ class FeedbackTests(unittest.TestCase):
         self.assertEqual(book.read_bytes(), before)
         self.assertEqual(result["audit"][0]["grade_preserved"], "7,25")
 
+    def test_moodle_review_checks_subset_and_full_post_import_book(self):
+        from docencia.moodle import check_feedback
+        book = self.gradebook()
+        self.config["gradebook"]["delimiter"] = ";"
+        result = self.run_feedback(gradebook_path=book)
+        header, unchanged, changed = self.output_rows(result)
+        upload = self.input("upload.csv", header=header[:3], rows=[changed[:3]])
+        args = (self.config_path, self.out / "feedback-report.json", "A", book, upload)
+        self.assertEqual(check_feedback(*args)["replaced_comments"], 1)
+        after = self.input("after.csv", header=header, rows=[changed, unchanged])
+        self.assertTrue(check_feedback(*args, after)["after_checked"])
+        for row in (unchanged[:3], [changed[0], "9", "Texto"], [changed[0], changed[1], ""]):
+            self.input("upload.csv", header=header[:3], rows=[row])
+            with self.assertRaises(ValueError):
+                check_feedback(*args)
+        self.input("upload.csv", header=header[:3], rows=[changed[:3]])
+        self.input("upload.csv", header=header[:3], rows=[[*changed[:2], "Corrección revisada"]])
+        with self.assertRaises(ValueError):
+            check_feedback(*args)
+        self.assertEqual(check_feedback(*args, reviewed_edits=True)["edited_comments"], 1)
+        self.input("upload.csv", header=header[:3], rows=[changed[:3]])
+        unchanged[1] = "1"
+        self.input("after.csv", header=header, rows=[changed, unchanged])
+        with self.assertRaises(ValueError):
+            check_feedback(*args, after)
+        book.write_bytes(after.read_bytes())
+        with self.assertRaises(ValueError):
+            check_feedback(*args)
+
     def test_separate_gradebook_clears_absent_feedback_but_preserves_grade(self):
         self.rows[0][2:4] = ["No presentado", ""]
         result = self.run_feedback(gradebook_path=self.gradebook())

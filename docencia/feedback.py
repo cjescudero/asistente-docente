@@ -613,6 +613,7 @@ def build_feedback(manifest_path, input_paths, config_path, output_dir, *,
         try:
             gradebook_file = Path(gradebook_path).expanduser().resolve()
             header, rows, formatting = _read_csv(gradebook_file, gradebook.get("delimiter"))
+            report["gradebook_profile"] = gradebook
             report["gradebook_sha256"] = hashlib.sha256(gradebook_file.read_bytes()).hexdigest()
             if not rows:
                 raise ValueError(diagnostic("El libro de calificaciones no contiene filas."))

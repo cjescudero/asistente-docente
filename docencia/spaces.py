@@ -38,6 +38,8 @@ def defaults(language="es"):
 
 def validate_config(root, data, *, preview_index=None):
     result = copy.deepcopy(data)
+    if result.get("wiki_mode", "cumulative") not in ("manual", "cumulative", "automatic"):
+        raise ValueError("Modalidad de mejora inválida / Invalid wiki_mode")
     preferences = result.get("languages", {})
     if not isinstance(preferences, dict) or preferences.keys() - {"conversation", "materials"}:
         raise ValueError("languages accepts conversation and materials (en/es).")
@@ -346,7 +348,7 @@ Conservar el mismo identificador de actividad en la definición reutilizable, la
 
 Usar las carpetas de Entregas únicamente para los procesos de evaluación correspondientes. Separar originales y resultados. Para el libro, leer solo cabeceras del Excel de Moodle y usar el listado oficial. Conservar un acumulado en `Correcciones/` y una sola carpeta por actividad. Una nueva evaluación parte de cero y sustituye la anterior tras validarla, salvo indicación expresa. Excluir entregas, calificaciones y comentarios individuales del catálogo docente, búsqueda y wiki, incluso al seguir enlaces.
 
-Invocar la skill de estilo solo a petición expresa para ese texto o para el curso. Para «en inglés técnico claro» usar `ingles-tecnico-claro-redaccion`; para «en español conciso» o «en español simplificado» usar `espanol-conciso-redaccion`. Cargarla junto con la skill del encargo si se piden ambas. Elegir un idioma no activa ningún estilo. Invocar `proyecto-docente-ayuda` ante dudas de uso y siguientes pasos. Recomendar la creación del mapa cuando proceda. Consultar un mapa real desde su índice y citar las fuentes autorizadas.
+Invocar la skill de estilo solo a petición expresa para ese texto o para el curso. Para «en inglés técnico claro» usar `ingles-tecnico-claro-redaccion`; para «en español conciso» o «en español simplificado» usar `espanol-conciso-redaccion`. Cargarla junto con la skill del encargo si se piden ambas. Elegir un idioma no activa ningún estilo. Invocar `proyecto-docente-ayuda` ante dudas de uso y siguientes pasos. Si aún no se ha decidido, preguntar si se desea crear el mapa con todo el material docente admisible. Respetar exclusiones. Consultar el mapa desde index.md, seguir las páginas relevantes y acudir a los originales cuando haga falta. Citar las fuentes autorizadas. Tras consultar el mapa desde cualquier skill, aplicar wiki_mode de proyecto-docente.json (cumulative por defecto). Registrar solo propuestas docentes verificables en gestión para revisión conjunta. En manual preguntar por cada una y en automatic incorporar solo mejoras comprobadas sin conflictos.
 
 Usar subagentes cuando el anfitrión lo permita y haya trabajo independiente. Compartir solo los datos necesarios. El agente principal revisa e integra, y solo él consolida la hoja Moodle. Consultar al docente antes de cambiar a un modelo más sencillo y respetar su elección para el lote. Reservar soluciones y rúbricas completas al docente. Para cuestionarios, conservar los modelos, manifiesto y bancos congelados. Consultar conflictos antes de modificar instrucciones anteriores.""", p.END_MARKER])
     text = "\n".join(lines)
@@ -379,7 +381,7 @@ Use the same activity ID for the reusable brief, private course planning (alloca
 
 Use student submissions only for the authorised assessment. Keep original downloads separate. Use only the Moodle workbook headers and a separate official roster. Keep one cumulative CSV and a single current folder per assignment. Regrade from scratch, replacing earlier results after validation unless explicitly instructed otherwise. Exclude submissions, grades and individual feedback from the teaching catalogue, searches and wiki, including when following links.
 
-Invoke a writing skill only when the teacher expressly requests the style for that text or the course. For “in plain technical English”, load `ingles-tecnico-claro-redaccion`. For “in plain Spanish”, load `espanol-conciso-redaccion`. For a combined request, load the writing skill alongside the main task skill. Choosing a language alone does not select a style. Invoke `proyecto-docente-ayuda` for questions about using the plugin and choosing the next step. Recommend creating the course map when appropriate. Read an existing map from its index and cite the authorised sources.
+Invoke a writing skill only when the teacher expressly requests the style for that text or the course. For “in plain technical English”, load `ingles-tecnico-claro-redaccion`. For “in plain Spanish”, load `espanol-conciso-redaccion`. For a combined request, load the writing skill alongside the main task skill. Choosing a language alone does not select a style. Invoke `proyecto-docente-ayuda` for questions about using the plugin and choosing the next step. If undecided, ask whether to create a course map covering all eligible teaching materials. Respect exclusions. Start at index.md, follow relevant pages and consult originals when needed. Cite authorised sources. After any skill uses the map, follow wiki_mode in proyecto-docente.json (default cumulative). Queue only verifiable teaching improvements in management for batch review. In manual mode ask about each change. In automatic mode incorporate only verified, unambiguous improvements.
 
 Use subagents when the host supports them and work can be split independently. Share only necessary data. The lead agent reviews and integrates results and is the only agent to consolidate the Moodle sheet. Ask before switching to a simpler model and respect the teacher's choice for the batch. Keep solutions and full rubrics for the teacher. Preserve quiz models, the manifest and frozen question banks. Consult the teacher about conflicts before changing existing instructions.""", p.END_MARKER])
     text = "\n".join(lines)
@@ -420,7 +422,7 @@ def _pending(root, reason, **detail):
             "wiki_created": False, "warnings": []}
 
 
-def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, language=None, output_language=None, portable=False):
+def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, language=None, output_language=None, portable=False, wiki_mode=None):
     root = p._root(root)
     control = p.project_config_path(root)
     previous = p.load_project(root) if control or p._implicit_v4(root) else None
@@ -476,6 +478,8 @@ def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, lang
         config["sources"]["include"] = include
     if exclude is not None:
         config["sources"]["exclude"] = exclude
+    if wiki_mode is not None:
+        config["wiki_mode"] = wiki_mode
     config = validate_config(root, config)
     if portable and spaces is not None:
         from .portable import portable_name

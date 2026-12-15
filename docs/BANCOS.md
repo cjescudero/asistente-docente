@@ -350,7 +350,7 @@ por sí sola el orden de preguntas y respuestas del cuestionario: consulta
 ## Continuidad
 
 Después de validar un banco, ofrecer preparar modelos con la cobertura elegida.
-Después de los modelos, orientar a la revisión e importación manual del GIFT;
+Después de los modelos, ofrecer la [preparación de Moodle por modelo](MOODLE.md#preparar-moodle-por-modelo);
 tras la evaluación, el feedback requiere detalle por pregunta, manifiesto y hoja
 Moodle. Si esas salidas ya existen para la misma versión, ofrecer utilizarlas,
 revisarlas o actualizarlas según [los flujos docentes](FLUJOS-DOCENTES.md).

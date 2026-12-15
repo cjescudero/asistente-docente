@@ -54,6 +54,23 @@ class MultipleRootLibraryTests(unittest.TestCase):
         self.save()
         return validate_library(self.guide, **kwargs)
 
+    def test_lint_navigation_and_sections(self):
+        index = self.guide / "index.md"
+        page, other = (p["path"] for p in self.pages)
+        index.write_text(f"[Tema]({page}#medici%C3%B3n-1)\n", encoding="utf-8")
+        (self.guide / page).write_text(
+            "# Medición\n# Medición\n[Inicio](../../index.md)\n`[Código](#roto)`", encoding="utf-8")
+        report = self.check(lint=True)
+        self.assertEqual(report["status"], "ok", report)
+        self.assertTrue(any(other in w for w in report["warnings"]))
+        self.assertTrue(any("archivo:" in w for w in report["warnings"]))
+        index.write_text(f"[Tema]({page}#ausente) [Otra]({other})", encoding="utf-8")
+        self.assertEqual(self.check()["status"], "ok")
+        report = self.check(lint=True)
+        self.assertEqual(report["status"], "invalid")
+        self.assertIn("#ausente", report["errors"][0])
+        self.assertFalse(report["warnings"])
+
     def test_multiple_roots_same_filename_and_relative_links(self):
         (self.guide / "index.md").write_text(
             "[Actual](<../materiales del curso/mismo-nombre.md>)\n"

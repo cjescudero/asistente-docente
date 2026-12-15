@@ -39,7 +39,7 @@ Presenta este árbol completo al proponer una estructura nueva en español o cua
 gestion-del-proyecto/
 ```
 
-Asigna 01 a fuentes, 03 a producción, 04 a evaluaciones y 05 a notas. Propón para el mapa solo `teoria/`, `practicas/` y `ejercicios/` con selección expresa. Excluye trabajos, organización, evaluaciones, notas, referencias y archivo. Reserva alumnado (listados e informes ADI) y salidas de campo al profesorado. Los permisos dependen del almacenamiento.
+Asigna 01 a fuentes, 03 a producción, 04 a evaluaciones y 05 a notas. Propón para el mapa toda la carpeta 01, incluidos los enunciados de trabajos y los archivos sueltos. Excluye entregas, organización, evaluaciones, notas, referencias y archivo. Reserva alumnado (listados e informes ADI) y salidas de campo al profesorado. Los permisos dependen del almacenamiento.
 
 ## Portable English layout
 
@@ -94,7 +94,13 @@ Para **consolidar** un documento generado, pide por ejemplo «Incorpora esta gu�
 
 ## Trabajar con una wiki actualizada
 
-Elige las carpetas y exclusiones para la wiki, incluso si has catalogado un espacio mayor. El mapa y las entregas quedan fuera del corpus. Una fuente nueva seleccionada, incluida una consolidación, queda pendiente de lectura. Ante un cambio de contenido, el agente relee la versión afectada, los localizadores y las páginas que dependían de ella, revisa sus síntesis y vuelve a validar el mapa. Ante un traslado reconocido conserva la versión y repara enlaces. Para índices adicionales, cada fragmento debe apuntar al par `material_id` y `content_version`. Esta distribución gestiona la wiki, su lector y grafo. No incluye un motor vectorial.
+Puedes elegir cómo aprovechar lo aprendido al consultar el mapa. Por defecto, las mejoras se acumulan para revisarlas juntas. También puedes pedir «Consúltame cada mejora» o «Incorpora automáticamente las mejoras verificadas». Cambia la modalidad cuando quieras. Consulta el [procedimiento de mejora continua](MAPA-DOCENTE.md#mejora-continua).
+
+Al iniciar el curso, el asistente te pregunta si quieres crear el mapa para agilizar las búsquedas posteriores. Puedes aplazarlo. Si aceptas, la propuesta abarca todo el material docente admisible de las raíces acordadas. Indica expresamente qué quieres dejar fuera. Esos archivos permanecen en su sitio, pero las búsquedas pueden requerir más tiempo o quedar incompletas. Se respetan las selecciones anteriores.
+
+Al crear el mapa, el asistente incorpora a `AGENTS.md` la consulta progresiva desde `index.md` por las páginas pertinentes hasta los originales cuando sea necesario. Al primer uso semanal o ante indicios de cambios, contrasta el material con el índice y te pide permiso para actualizar las partes afectadas. No hay vigilancia en segundo plano.
+
+Durante el mantenimiento autorizado se respeta el alcance acordado. El mapa y las entregas quedan fuera del corpus. Una fuente nueva seleccionada, incluida una consolidación, queda pendiente de lectura. Ante un cambio de contenido, el agente relee la versión afectada, los localizadores y las páginas que dependían de ella, revisa sus síntesis y vuelve a validar el mapa. Ante un traslado reconocido conserva la versión y repara enlaces. Para índices adicionales, cada fragmento debe apuntar al par `material_id` y `content_version`. Esta distribución gestiona la wiki, su lector y grafo. No incluye un motor vectorial.
 
 ## Configuración y utilidades
 

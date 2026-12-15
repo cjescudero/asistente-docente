@@ -26,3 +26,6 @@ For example, “In the event of a deviation exceeding 2 mm, a second reading mus
 When a learner must decide what happens outside a condition, identify the words in the source that govern that case. If the source gives no outcome there, say that the outcome is unspecified. If a phrase such as “provided that” could be read in two ways and the distinction matters, keep the original wording and ask the teacher which interpretation the example should teach.
 
 For a supplied passage, return the requested revision in the conversation. For a larger deliverable, integrate it into the main task. If the teacher asks about the plugin or next steps, use the [course help skill](../proyecto-docente-ayuda/SKILL.md).
+
+
+Si se consultó contenido del mapa, el agente principal aplica al cierre la [mejora continua](../../docs/MAPA-DOCENTE.md#mejora-continua) según la modalidad del curso. No repetirla al orientar, mantener el mapa o mostrar vistas.

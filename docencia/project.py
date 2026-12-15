@@ -828,10 +828,10 @@ def plan_migration(root, moves) -> dict:
 
 
 def initialize_course(root, *, spaces=None, notes=None, include=None, exclude=None, dry_run=False, adopt_v3=False,
-                      language=None, output_language=None, portable=False):
+                      language=None, output_language=None, portable=False, wiki_mode=None):
     """Preparar o adoptar un curso v4. Ver initialize_project para el contrato v3."""
     from .spaces import initialize
     with use_language(course_language(root, language=language, purpose="conversation")):
         return initialize(root, spaces=spaces, notes=notes, include=include, exclude=exclude,
                           dry_run=dry_run, adopt_v3=adopt_v3, language=language, output_language=output_language,
-                          portable=portable)
+                          portable=portable, wiki_mode=wiki_mode)

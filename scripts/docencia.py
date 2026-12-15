@@ -31,6 +31,7 @@ def main(argv=None):
     exclusions.add_argument("--exclude", action="append", help="Archivo o subcarpeta relativa; sin patrones")
     project.add_argument("--dry-run", action="store_true")
     project.add_argument("--spaces", type=Path, help="JSON con raíces de sources, generated, submissions y notes opcional")
+    project.add_argument("--wiki-mode", choices=("manual", "cumulative", "automatic"), help="Mejora continua del mapa / Course map improvement mode")
     project.add_argument("--portable", action="store_true", help="Preparar un curso portable con las raíces acordadas en --spaces")
     project.add_argument("--notes", nargs="?", const=True, metavar="CARPETA",
                          help="Asignar una carpeta de notas del profesor (por defecto «Notas del curso»)")
@@ -86,6 +87,15 @@ def main(argv=None):
     markdown.add_argument("--output", type=Path, required=True)
     markdown.add_argument("--title")
     markdown.add_argument("--html-only", action="store_true")
+    moodle = commands.add_parser("check-moodle", help="Contrastar GIFT y orden observado / Check masked GIFT and observed order offline")
+    moodle.add_argument("manifest", type=Path)
+    moodle.add_argument("--model", required=True, help="ID técnico / Form ID")
+    moodle.add_argument("--order", nargs="+", help="Referencias en el orden observado / Observed references in slot order")
+    review = commands.add_parser("check-moodle-feedback", help="Verificar comentarios y notas / Check quiz feedback and grades offline")
+    for field in ("config", "report", "before", "upload", "after"):
+        review.add_argument("--" + field, type=Path, required=field != "after")
+    review.add_argument("--reviewed-edits", action="store_true", help="Cambios editoriales revisados / Reviewed editorial changes")
+    review.add_argument("--model", required=True)
     doctor = commands.add_parser("doctor", help="Comprobar capacidades locales sin instalar dependencias")
     doctor.add_argument("--pdf", action="store_true", help="Exigir también las capacidades PDF")
     doctor.add_argument("--project", type=Path, help="Añadir diagnóstico del curso")
@@ -117,7 +127,7 @@ def main(argv=None):
                                        spaces=read_json(args.spaces) if args.spaces else None, notes=args.notes,
                                        adopt_v3=args.adopt_v3, include=[] if args.no_sources else args.include,
                                        exclude=[] if args.no_exclusions else args.exclude, dry_run=args.dry_run,
-                                       portable=args.portable)
+                                       portable=args.portable, wiki_mode=args.wiki_mode)
             status = 2 if result["status"] == "pending_approval" else 0
         elif args.command.startswith(("catalog-", "organize-")):
             result = dispatch(args)
@@ -164,6 +174,14 @@ def main(argv=None):
             result = {"status": "pdf_pending" if pending else "ok", "manifest": str(manifest_dir / "manifest.json"),
                       "excluded_question_ids": manifest["excluded_question_ids"], "pdf_status": statuses}
             status = 2 if pending else 0
+        elif args.command == "check-moodle":
+            from docencia.moodle import check_moodle
+            result = check_moodle(args.manifest, args.model, args.order)
+            status = 0 if result["status"] == "ok" else 1
+        elif args.command == "check-moodle-feedback":
+            from docencia.moodle import check_feedback
+            result = check_feedback(args.config, args.report, args.model, args.before, args.upload, args.after,
+                                    reviewed_edits=args.reviewed_edits)
         elif args.command == "build-feedback":
             from docencia.feedback import build_feedback
             result = build_feedback(args.manifest, args.input, args.config, args.output,

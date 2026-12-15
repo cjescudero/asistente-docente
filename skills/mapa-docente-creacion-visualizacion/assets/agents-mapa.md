@@ -11,7 +11,7 @@ las demás reglas aplicables a este proyecto.
 - Orígenes autorizados: {{ORIGENES}}
 
 - Resolver los espacios, la selección y las exclusiones vigentes del curso. Una producción de IA entra en la wiki tras su consolidación expresa y dentro del corpus acordado. Mantener las entregas y correcciones fuera del mapa.
-- Comprobar las versiones del catálogo y las páginas pendientes antes de reutilizar una síntesis. Reparar las referencias al mover archivos y actualizar las páginas dependientes cuando cambie el contenido.
+- Comprobar las versiones del catálogo y las páginas pendientes antes de reutilizar una síntesis. Durante un mantenimiento autorizado, reparar enlaces afectados y revisar las páginas dependientes.
 
 ### Recuperar contexto antes de trabajar
 
@@ -46,6 +46,20 @@ las demás reglas aplicables a este proyecto.
 6. Transferir a la tarea o skill posterior los objetivos, conceptos, fuentes,
    localizadores y límites recuperados. Citar la evidencia cerca de las decisiones
    relevantes y distinguir afirmaciones de las fuentes, inferencias y propuestas.
+
+### Revisión de cobertura
+
+En la primera consulta docente de cada semana de uso y cuando haya indicios de cambios, comprobar la cobertura en solo lectura tras abrir `index.md`. Usar la fecha de la última revisión conocida en el contexto o en `log.md`. Si se desconoce, comprobar ahora. No programar tareas ni escribir registros durante una consulta.
+
+- Comparar las rutas y metadatos actuales del material docente con la selección, el catálogo y `_datos_internos/fuentes.json` (o el registro existente). Resolver cada ruta desde su raíz. Respetar exclusiones y privacidad incluso al seguir enlaces. Distinguir lo excluido de lo pendiente. No abrir todos los originales ni ejecutar `catalog-sync` durante la comprobación.
+- Localizar altas, cambios de versión, traslados, ausencias, fuentes sin página enlazada desde el índice y lecturas pendientes, parciales o fallidas. Si falta acceso o evidencia, indicar qué no se pudo comprobar. No presentar el inventario como cobertura completa.
+- Resumir las lagunas y preguntar «¿Quieres que actualice el mapa docente con estos cambios?». Esperar permiso antes de modificar el mapa, el catálogo o sus vistas. Respetar una negativa para los mismos cambios. Si se autoriza, actualizar solo lo afectado, validar el resultado y anotar fecha, alcance y pendientes en `log.md`. Ampliar el corpus requiere acuerdo explícito.
+
+### Mejora continua tras la consulta
+
+En cualquier skill, separar la consulta de solo lectura del mantenimiento posterior. Al cerrar la tarea, detectar explicaciones o relaciones reutilizables que falten. Aplicar una sola vez el procedimiento de mejora continua de Asistente docente. Respetar cualquier petición de solo lectura. Nunca guardar conversaciones, entregas, datos personales ni respuestas reservadas.
+
+Consultar `wiki_mode` en la configuración. En `cumulative` (predeterminado), reunir propuestas con fuentes y localizadores en `mejoras-mapa.json` dentro de gestión y ofrecer revisarlas juntas en la comprobación semanal. En `manual`, pedir permiso por mejora antes de guardar. En `automatic`, actualizar solo las mejoras nuevas verificadas y sin ambigüedad mediante el mantenimiento del mapa. Consultar conflictos y respetar las exclusiones. Cerrar cada actualización con el lint del mapa y una revisión de coherencia de las páginas afectadas. Repetir tras corregir y registrar resultados en `log.md`. Evitar duplicados y ciclos de mantenimiento.
 
 ### Evidencia, acceso y mantenimiento
 

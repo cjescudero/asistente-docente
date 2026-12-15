@@ -87,12 +87,14 @@ profesor, qué entradas faltan y una petición que pueda usar.
 | Curso sin preparar | «Inicia mi proyecto docente». Se elegirán raíz, fuentes y exclusiones, respetando archivos e instrucciones. |
 | El profesor pregunta dónde guardar sus ideas | Consultar la asignación del espacio de notas. Si existe, indicar su ruta. Si falta, sugerir «Añade Notas del curso» o «Usa mi carpeta Cuaderno docente para mis borradores». Las notas son editables por el profesor y quedan fuera del mapa y de las vistas del alumnado. |
 | El profesor quiere ordenar ideas | Proponer una agrupación por asunto o por uso, por ejemplo ideas de clase, ideas de cuestionario y planificación. Ofrecerla en la conversación. Crear carpetas, mover notas o incorporar una nota como referencia requiere el encargo correspondiente. |
-| Sin mapa comprobado | Recomendar «Crea el mapa docente con estas fuentes». Si la selección está pendiente, pedir las carpetas antes de proponer un corpus concreto. No crear el mapa al orientar. |
+| Sin mapa comprobado | Recomendar «Crea el mapa docente con estas fuentes». Si la selección está pendiente, proponer todo el material docente admisible de las raíces acordadas y explicar que excluir fuentes puede reducir la cobertura y ralentizar las búsquedas. Preguntar por las raíces si se desconocen. No crear el mapa al orientar. |
 | Con mapa | «Consulta el mapa para localizar materiales de este tema», «Muéstrame el mapa» o «Actualízalo con estas fuentes autorizadas». Un índice existente no acredita que sus fuentes estén al día. |
 | Con materiales | «Diseñemos una actividad para evaluar estos conocimientos» o «Crea bancos vinculados a estos materiales». Preguntar solo por objetivos, contexto o antecedentes que falten. |
 | Con bancos validados | «Prepara modelos de cuestionario sobre estos temas». Por defecto serán cuatro, salvo una cantidad ya indicada. Se necesitan título, cobertura, cantidades, tipos y dificultad; revisar la procedencia antes de prometer equilibrio. |
 | Con actividad y sin entregas | Ofrecer «Prepara la carpeta para recibir las entregas de esta actividad». Explicar `Entregas/<actividad>/<convocatoria>/`, trabajos en `recibidos/entregas/`, CSV Moodle en `recibidos/` y salidas en `correccion/`. Si la recepción ya existe, mostrarla y sus entradas pendientes, sin recrearla. |
 | Con lote identificado | «Evalúa este lote con los criterios de la actividad». Requiere enunciado y entregables, rúbrica o criterios suficientes, entregas e identificación explícita. Para devolver notas, también una hoja Moodle y sus columnas. |
+| Modelos impresos y GIFT disponibles | Ofrecer «Guíame para crear un cuestionario por modelo en Moodle». Derivar a [modelos](../cuestionarios-modelos-imprimir-evaluar/SKILL.md) para comprobar las referencias y la vista del alumnado. |
+| Cuestionario realizado o comentarios preparados | Ofrecer una guía para que el profesor descargue el detalle o revise y devuelva los comentarios mediante [observaciones](../cuestionarios-observaciones-calificaciones-alumnado/SKILL.md). En ambos recorridos el profesor opera Moodle. Explicar un paso y esperar su confirmación sin ofrecer ejecutar acciones por él. |
 | Con detalle de resultados comprobado | «Añade feedback a estas calificaciones». Requiere detalle por pregunta, manifiesto y hoja Moodle. Una nota global no permite deducir dificultades conceptuales. |
 
 Si ya hay una salida válida para el mismo objetivo y versión, ofrecer usarla,
@@ -123,8 +125,7 @@ encargo. Si ya lo ha hecho, pasar a la skill correspondiente sin pedir una
 confirmación redundante. Reutilizar sus respuestas en el diálogo posterior.
 
 Explicar solo los límites que afecten a la opción elegida: rúbrica completa y
-soluciones reservadas al docente; evaluación basada en evidencias; importación
-manual de archivos en Moodle; notas del cuestionario conservadas al añadir feedback.
+soluciones reservadas al docente; evaluación basada en evidencias; [acompañamiento en Moodle](../../docs/MOODLE.md#acompañamiento-en-moodle) para cuestionarios; notas del cuestionario conservadas al añadir feedback.
 Los nombres `docente/` y `alumnado/` organizan contenidos, no controlan accesos.
 
 ## Sugerir el siguiente paso
@@ -139,3 +140,6 @@ En cursos con carpetas numeradas, consultar los espacios y la selección del JSO
 
 En cursos portables aplica la [convención de nombres](../../docs/PORTABLE.md) a las nuevas rutas descriptivas y consulta los espacios configurados. Conserva los originales y los nombres técnicos obligatorios. Para calificaciones sigue la [organización por modalidad](../../docs/ASSESSMENTS.md).
 In portable courses use [portable names](../../docs/PORTABLE.md) for new descriptive paths, preserve originals and required technical names, and follow the [assessment layout](../../docs/ASSESSMENTS.md) for grades.
+
+
+Si se consultó contenido del mapa, el agente principal aplica al cierre la [mejora continua](../../docs/MAPA-DOCENTE.md#mejora-continua) según la modalidad del curso. No repetirla al orientar, mantener el mapa o mostrar vistas.

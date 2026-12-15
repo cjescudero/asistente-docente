@@ -1,5 +1,19 @@
 # Historial
 
+## 0.21.0
+
+- Al iniciar el curso, el asistente ofrece crear el mapa con todo el material docente admisible. Respeta las exclusiones y la selección anterior. La consulta comienza por `index.md` y profundiza en páginas y originales cuando hace falta.
+- Las trece skills pueden proponer mejoras tras consultar el mapa. Se acumulan por defecto para revisarlas juntas. También puedes elegir revisión manual o incorporación automática de mejoras verificadas. La comprobación de cobertura se realiza durante el uso semanal o ante indicios de cambios.
+- Cada actualización termina con una revisión de coherencia. El validador con `--lint` comprueba secciones, páginas aisladas y fuentes sin citas accesibles.
+- El profesor realiza los pasos en Moodle con orientación del asistente. Las herramientas locales `check-moodle` y `check-moodle-feedback` ayudan a comprobar el orden de cada modelo impreso y a contrastar notas y comentarios antes y después de importar.
+
+### English
+
+- Course setup offers a map of all eligible teaching materials, respecting existing selections and exclusions. Start at `index.md`, follow relevant pages and consult originals when needed.
+- All thirteen skills can suggest map improvements. Batch review is the default, with manual and automatic modes available. Coverage checks happen during weekly use or when changes are detected.
+- Map updates include a consistency review. Use `--lint` to check internal sections, unreachable pages and missing links to source evidence.
+- Teachers follow step-by-step Moodle guidance. Local tools check question order against printed forms and compare grades and feedback before and after import.
+
 ## 0.20.3
 
 - Al iniciar o adaptar un curso con materiales existentes, el asistente pregunta si el docente prefiere conservar sus rutas o revisar una propuesta de reorganización. Cada traslado requiere aprobación de su origen y destino.

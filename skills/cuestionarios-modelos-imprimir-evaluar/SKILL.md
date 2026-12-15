@@ -1,6 +1,6 @@
 ---
 name: cuestionarios-modelos-imprimir-evaluar
-description: "Combinar bancos GIFT de materiales o actividades para preparar modelos de cuestionario equilibrados, PDF de estudiante, solucionarios y GIFT ofuscados coherentes con su manifiesto Moodle. Usar también con un único banco. No inventar preguntas durante la composición ni importar automáticamente en Moodle. Build balanced printable quiz forms, teacher keys and matching masked Moodle GIFT files from question banks. E.g. “Prepare four printable quiz forms.”"
+description: "Combinar bancos GIFT de materiales o actividades para preparar modelos de cuestionario equilibrados, PDF de estudiante, solucionarios y GIFT ofuscados coherentes con su manifiesto Moodle. Usar también para preparar Moodle con modelos existentes, importar GIFT ofuscado y ordenar el cuestionario según el papel. Usar también con un único banco. No inventar preguntas durante la composición ni importar automáticamente en Moodle. Build balanced printable quiz forms, teacher keys and matching masked Moodle GIFT files from question banks. E.g. “Prepare four printable quiz forms” or “Guide me through setting up these quizzes in Moodle.”"
 ---
 
 # Cuestionarios: creación de modelos para imprimir y evaluar
@@ -24,6 +24,12 @@ Conservar los pesos acordados y comprobar el comportamiento antes del uso. En el
 real de cada pregunta, sin soluciones ni una instrucción universal de opción única.
 Las advertencias técnicas y decisiones pendientes de Moodle son solo docentes;
 no imprimirlas como instrucciones del alumnado.
+
+## Preparar Moodle con modelos impresos
+
+Si ya existen modelos, pasar directamente al [acompañamiento en Moodle](../../docs/MOODLE.md#acompañamiento-en-moodle) y [preparar cada modelo](../../docs/MOODLE.md#preparar-moodle-por-modelo) sin regenerar el cuestionario. El profesor realiza cada operación en Moodle. Indicarle un solo paso, explicar el resultado esperado y esperar su confirmación antes de continuar. No ofrecer realizar las operaciones en su nombre.
+
+Usar `check-moodle` para contrastar el GIFT ofuscado y las referencias en el orden observado. Comprobar categoría, actividad oculta por modelo, orden de posiciones, opciones sin barajar, revisión, puntuaciones y vista del alumnado frente al papel. Si hay discrepancias, guiar al profesor para que las corrija y repita la verificación antes de habilitar el cuestionario. Mantener el estado por modelo sin divulgar datos académicos.
 
 ## Contexto del proyecto
 
@@ -112,7 +118,7 @@ acordadas; resolver con el docente cualquier mínimo de puntuación pendiente.
 6. Revisar cada modelo: número y orden de preguntas, letras, unidades, fórmulas, saltos de página y legibilidad. Contrastar papel, solucionario y GIFT con el manifiesto. La respuesta correcta debe permanecer en su posición, también en verdadero/falso y selección múltiple.
    Aplicar la [revisión cruzada de los enunciados](../../docs/ACTIVIDADES.md#revisión-cruzada-de-los-enunciados) a todas las preguntas y opciones de cada modelo final, incluso entre bancos distintos. Si hay una pista, buscar otra selección reproducible que respete las cuotas y las familias. Regenerar juntos los derivados y revisar de nuevo los modelos. Si no se puede resolver, identificar el modelo y las preguntas afectadas y proponer alternativas al profesor. Conservar los bancos y las versiones congeladas.
 7. Entregar PDF de estudiante y solucionario en archivos claramente separados, GIFT ofuscado, manifiesto e informe de cobertura, dificultad y reutilización. Los HTML son derivados útiles para inspección; `--html-only` no completa una petición de PDF.
-8. Explicar la importación y configuración manual de [Moodle](../../docs/MOODLE.md): sin barajar preguntas ni respuestas, y sin revelar soluciones o feedback durante la evaluación. Verificar el cuestionario con una cuenta o vista de estudiante antes de usarlo.
+8. Ofrecer al docente la guía paso a paso para configurar Moodle con estos modelos.
 
 ## Límites que conservar
 
@@ -137,3 +143,6 @@ In portable courses use [portable names](../../docs/PORTABLE.md) for new descrip
 
 En cursos portables, si la actividad tiene número y título, usa `docencia.portable.activity_name(tipo, numero, titulo_breve)` para la carpeta nueva. Ejemplo: `practica-04-antenas`. Conserva las rutas existentes salvo migración aprobada.
 For numbered activities with titles, use `activity_name(kind, number, short_title)` for new folders, e.g. `lab-04-antennas`. Preserve existing paths unless a migration is approved.
+
+
+Si se consultó contenido del mapa, el agente principal aplica al cierre la [mejora continua](../../docs/MAPA-DOCENTE.md#mejora-continua) según la modalidad del curso. No repetirla al orientar, mantener el mapa o mostrar vistas.
