@@ -370,8 +370,6 @@ Para citar el proyecto en su conjunto, utiliza el DOI permanente de Zenodo.
 
 > Escudero, C. J. (2026). *Asistente docente / Teaching Assistant* [Software]. Zenodo. [https://doi.org/10.5281/zenodo.23454378](https://doi.org/10.5281/zenodo.23454378)
 
-Si tu estudio depende de una versión concreta, abre [el registro en Zenodo](https://doi.org/10.5281/zenodo.23454378), selecciona la versión que utilizaste y copia su cita con el año, el número de versión y el DOI de esa publicación. Así, otras personas podrán recuperar el mismo código.
-
 **BibTeX del proyecto**
 
 ```bibtex

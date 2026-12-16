@@ -72,6 +72,9 @@ ninguna de estas configuraciones remotas hasta verificarla.
 
 ## Presentación en Zenodo
 
+En las citas, insignias, notas de publicación y comunicaciones, enlazar únicamente
+el [DOI permanente del proyecto](https://doi.org/10.5281/zenodo.23454378).
+
 `.zenodo.json` mantiene título, descripción, autoría, licencia y enlaces para las
 releases archivadas por la integración de GitHub. No fija DOI, fecha ni versión:
 se dejan a la integración. No crear depósitos independientes para estas releases.

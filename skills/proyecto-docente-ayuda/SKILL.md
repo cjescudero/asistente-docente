@@ -102,9 +102,9 @@ anticipar qué ocurrirá después. Elegir solo el caso pertinente.
   Ofrecer instalación con permiso o guía para su sistema, sin reiniciar el curso.
 - **Quiere citar el plugin.** Facilitar la referencia o el BibTeX del
   [README español](../../README.md#cómo-citar-el-plugin) o
-  [inglés](../../README.en.md#how-to-cite-the-plugin). Para el proyecto usar el
-  [DOI permanente](https://doi.org/10.5281/zenodo.23454378). Para reproducir
-  un estudio, comprobar la versión utilizada y su DOI en Zenodo antes de citarla.
+  [inglés](../../README.en.md#how-to-cite-the-plugin). En todas las referencias, incluso
+  si se menciona una versión concreta, usar únicamente el
+  [DOI permanente del proyecto](https://doi.org/10.5281/zenodo.23454378).
 
 ## Reconocer el estado sin leerlo todo
 

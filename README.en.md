@@ -72,8 +72,6 @@ Use the permanent Zenodo DOI to cite the project as a whole.
 
 > Escudero, C. J. (2026). *Asistente docente / Teaching Assistant* [Software]. Zenodo. [https://doi.org/10.5281/zenodo.23454378](https://doi.org/10.5281/zenodo.23454378)
 
-If your study depends on a specific release, open [the Zenodo record](https://doi.org/10.5281/zenodo.23454378), select the version you used and copy its citation, including the publication year, version number and release DOI. This lets others retrieve the same code.
-
 **BibTeX for the project**
 
 ```bibtex

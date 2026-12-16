@@ -1,5 +1,13 @@
 # Historial
 
+## 0.23.1
+
+Los dos README, la ayuda y la guía de publicación utilizan únicamente el [DOI permanente del proyecto](https://doi.org/10.5281/zenodo.23454378) para citar Asistente docente.
+
+### English
+
+Both READMEs, the help skill and the publishing guide use only the [permanent project DOI](https://doi.org/10.5281/zenodo.23454378) to cite Teaching Assistant.
+
 ## 0.23.0
 
 - La ayuda incorpora diagramas de flujo y una guía visual descargable con diez recorridos en español e inglés. Funciona sin conexión, se puede imprimir y permite copiar peticiones al chat.
