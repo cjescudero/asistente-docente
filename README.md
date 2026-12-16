@@ -1,12 +1,12 @@
 # Asistente docente / Teaching Assistant
 
-[![DOI permanente en Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.23454378.svg)](https://doi.org/10.5281/zenodo.23454378)
+[![DOI permanente en Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.23454378.svg)](https://doi.org/10.5281/zenodo.23454378) · [Cómo citar el plugin](#cómo-citar-el-plugin)
 
 [Estructura portable y migración](docs/PORTABLE.md)
 
 [English — Installation and first course](README.en.md) · Español
 
-Trece skills para organizar fuentes, crear materiales, evaluar y devolver feedback en
+Catorce skills para organizar fuentes, crear materiales, evaluar y devolver feedback en
 cualquier asignatura. Puedes usar las mismas skills en **ChatGPT Work**,
 **Codex**, **Claude Cowork**, **Claude Code** y **OpenCode 2.x**.
 El proyecto se distribuye bajo [MIT](LICENSE).
@@ -18,6 +18,11 @@ El proyecto se distribuye bajo [MIT](LICENSE).
 Las skills cubren actividades, cuestionarios, mapa y proyecto docente, además de
 apuntes, apoyos visuales y redacción en español e inglés. Consulta sus
 [nombres y funciones](docs/CATALOGO.md).
+
+**¿Quieres ver cómo funciona?** [Descarga la guía visual](https://github.com/cjescudero/asistente-docente/releases/latest/download/ayuda-visual.html)
+y abre el HTML en tu navegador. Elige un proceso y tu campus. También puedes
+pedir «Explícame con un diagrama cómo devolver las notas». Si utilizas
+[otro LMS](docs/OTROS-LMS.md), encontrarás alternativas a los pasos de Moodle.
 
 Incluye ayuda contextual, bancos con preguntas principales y variantes, cuatro
 modelos de cuestionario por defecto y una wiki explicativa. Consulta el
@@ -79,7 +84,15 @@ curso. Escribe **«Inicia mi proyecto docente»**.
 
 Al empezar, el asistente [comprueba las herramientas disponibles](docs/INSTALACION.md#comprobación-de-herramientas-al-iniciar). Si falta alguna, te explica para qué sirve y te ofrece instalarla con tu permiso cuando sea posible. También puede guiarte paso a paso en Windows, macOS o Linux. Puedes dejar los complementos para más adelante.
 
-El agente te pregunta dónde guardas el material de la asignatura, los documentos generados por IA y las entregas. Si ya tienes carpetas, puedes conservarlas tal como están. En un curso nuevo prepara los tres espacios. Después puedes pedir «Crea el mapa con estas fuentes». El catálogo permite seguir encontrando un documento aunque cambies su nombre o ubicación.
+Puedes empezar en una carpeta con materiales. El asistente te ofrece [tres opciones](docs/PROYECTO-DOCENTE.md#elegir-cómo-organizar-las-carpetas) en orden de recomendación.
+
+1. Organizarlos por contenido en **Material docente** para distinguir los originales de lo generado por IA.
+2. Moverlos a **Material docente** manteniendo intacta tu estructura.
+3. Dejarlos en su sitio. Las carpetas nuevas aparecerán junto a las originales, lo que puede dificultar distinguirlas.
+
+Antes de mover nada, el asistente te muestra las rutas para que las apruebes. Si la carpeta está vacía, puedes aportar los materiales después, uno a uno, en un ZIP o directamente en la carpeta. Cuando tengas fuentes, pide «Crea el mapa docente».
+
+Puedes elegir por separado los idiomas de conversación, carpetas y materiales. Por ejemplo, «Háblame en español, usa carpetas en inglés y redacta los apuntes en español».
 
 En ChatGPT y Claude, comprueba que tu espacio de trabajo haya sincronizado
 el marketplace tras una actualización. En OpenCode, actualiza tu copia local
@@ -121,6 +134,21 @@ Para tus ideas de clase, posibles preguntas y notas de planificación, puedes pe
 Para reorganizar, pide una propuesta y elige qué movimientos aceptar. Para convertir un borrador de IA en referencia de la asignatura, pide que lo incorpore a la carpeta elegida. El catálogo conserva su procedencia. Los trabajos y calificaciones se usan en su proceso de evaluación y quedan fuera de la wiki.
 
 [Guía de organización](docs/PROYECTO-DOCENTE.md) · [Curso de ejemplo](examples/curso-v4/README.md).
+
+## Si cambias los materiales por tu cuenta
+
+Puedes seguir editando, añadiendo o moviendo tus archivos como de costumbre.
+Al retomar el trabajo con el curso en cada sesión, el agente comprueba qué ha
+cambiado en las carpetas acordadas. Primero compara los datos de los archivos.
+Si detecta cambios, te avisa y te explica qué está revisando. Si prevé que el
+proceso llevará tiempo, te lo dice antes de empezar. Solo profundiza en las
+fuentes necesarias. No tienes que programar tareas en cada equipo.
+
+Prueba **«He actualizado el tema 3. ¿Qué prácticas y preguntas debo revisar?»**
+El agente explica qué ha podido comprobar, qué páginas del mapa pueden estar
+desactualizadas y qué decisiones te corresponden. La revisión conserva las
+evaluaciones ya distribuidas y las calificaciones.
+[Cómo funciona la revisión de coherencia](docs/COHERENCIA.md).
 
 ## Del material a la evaluación
 
@@ -335,6 +363,28 @@ No se sobrescriben resultados de cuestionarios ni comentarios existentes.
   El registro del mapa documenta las fuentes y páginas necesarias para lector y grafo.
 
 [Contratos técnicos](docs/CONTRATOS.md) · [Guía Moodle](docs/MOODLE.md)
+
+## Cómo citar el plugin
+
+Para citar el proyecto en su conjunto, utiliza el DOI permanente de Zenodo.
+
+> Escudero, C. J. (2026). *Asistente docente / Teaching Assistant* [Software]. Zenodo. [https://doi.org/10.5281/zenodo.23454378](https://doi.org/10.5281/zenodo.23454378)
+
+Si tu estudio depende de una versión concreta, abre [el registro en Zenodo](https://doi.org/10.5281/zenodo.23454378), selecciona la versión que utilizaste y copia su cita con el año, el número de versión y el DOI de esa publicación. Así, otras personas podrán recuperar el mismo código.
+
+**BibTeX del proyecto**
+
+```bibtex
+@misc{escudero2026asistente,
+  author    = {Escudero, Carlos J.},
+  title     = {{Asistente docente / Teaching Assistant}},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Software},
+  doi       = {10.5281/zenodo.23454378},
+  url       = {https://doi.org/10.5281/zenodo.23454378}
+}
+```
 
 ## Desarrollo y distribución
 

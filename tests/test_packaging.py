@@ -50,6 +50,11 @@ class PackagingTests(unittest.TestCase):
                 self.assertEqual({n.split("/")[1] for n in names if n.startswith("skills/") and n.endswith("/SKILL.md")}, set(DISPLAY_NAMES))
                 self.assertIn("skills/proyecto-docente-inicializacion-adaptacion/SKILL.md", names)
                 self.assertIn("skills/proyecto-docente-ayuda/SKILL.md", names)
+                self.assertIn("skills/proyecto-docente-revision-coherencia/SKILL.md", names)
+                self.assertIn("docs/COHERENCIA.md", names)
+                self.assertIn("docs/CONVOCATORIAS.md", names)
+                self.assertIn("docencia/coherence.py", names)
+                self.assertIn("docencia/course_baselines.py", names)
                 self.assertEqual({n.split("/")[1] for n in names if n.startswith("skills/") and n.endswith("/agents/openai.yaml")}, set(DISPLAY_NAMES))
                 self.assertIn("skills/mapa-docente-creacion-visualizacion/references/visualizacion.md", names)
                 self.assertFalse(any(n.startswith("skills/visualizar-mapa-docente/") for n in names))
@@ -59,6 +64,37 @@ class PackagingTests(unittest.TestCase):
                 self.assertFalse(any(".venv" in n or "__pycache__" in n or n.endswith(".zip") for n in names))
                 entries.append({n:archive.read(n) for n in names if Path(n).name != 'plugin.json'})
         self.assertEqual(entries[0], entries[1])
+
+    def test_distributed_guides_cover_the_registered_skills(self):
+        for package in self.hashes:
+            with zipfile.ZipFile(self.root / "release" / package) as archive:
+                for guide in ("CATALOGO.md", "USO.md", "RESEARCHER-GUIDE.md"):
+                    contents = archive.read(f"docs/{guide}").decode("utf-8")
+                    for skill in DISPLAY_NAMES:
+                        with self.subTest(package=package, guide=guide, skill=skill):
+                            reference = f"`{skill}`" if guide == "CATALOGO.md" else f"(../skills/{skill}/SKILL.md)"
+                            self.assertIn(reference, contents)
+
+    def test_every_course_skill_can_reach_the_consistency_review(self):
+        skill = "proyecto-docente-revision-coherencia"
+        for name in set(DISPLAY_NAMES) - {skill}:
+            with self.subTest(skill=name):
+                instructions = (self.root / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+                self.assertIn(f"(../{skill}/SKILL.md)", instructions)
+
+    def test_offline_guide_matches_both_packages_and_has_a_release_checksum(self):
+        release = self.root / "release"
+        guide = (release / "ayuda-visual.html").read_bytes()
+        self.assertEqual(guide, (self.root / "docs" / "ayuda-visual.html").read_bytes())
+        self.assertIn(hashlib.sha256(guide).hexdigest() + "  ayuda-visual.html",
+                      (release / "SHA256SUMS").read_text(encoding="utf-8").splitlines())
+        for package in self.hashes:
+            with zipfile.ZipFile(release / package) as archive:
+                self.assertEqual(guide, archive.read("docs/ayuda-visual.html"))
+                self.assertIn("docs/OTROS-LMS.md", archive.namelist())
+                help_skill = archive.read("skills/proyecto-docente-ayuda/SKILL.md").decode("utf-8")
+                for resource in ("ayuda-visual.html", "OTROS-LMS.md", "ESQUEMAS-PROCESOS.md"):
+                    self.assertIn(f"(../../docs/{resource})", help_skill)
 
     def test_reproducible_archive(self):
         self.assertEqual(build_release(self.root), self.hashes)
@@ -91,6 +127,20 @@ class PackagingTests(unittest.TestCase):
                     self.assertTrue((course / "Entregas").is_dir())
                     self.assertTrue((course / "Material de la asignatura").is_dir())
                     self.assertEqual(list((course / "Material generado por IA").iterdir()), [])
+                    document = course / "Material de la asignatura" / "Tema.md"
+                    document.write_text("Tema 1", encoding="utf-8")
+                    command = [sys.executable, "-S", str(install / "scripts/docencia.py"),
+                               "coherence-check", str(course)]
+                    scanned = subprocess.run(command + ["--sync"], cwd=base, capture_output=True,
+                                             text=True, encoding="utf-8")
+                    self.assertEqual(scanned.returncode, 2, scanned.stderr)
+                    self.assertEqual(json.loads(scanned.stdout)["counts"], {"new": 1})
+                    document.write_text("Revisión del tema", encoding="utf-8")
+                    review = subprocess.run(command, cwd=base, capture_output=True, text=True, encoding="utf-8")
+                    self.assertEqual(review.returncode, 2, review.stderr)
+                    self.assertEqual(json.loads(review.stdout)["changes"], {"modified": 1})
+                    self.assertTrue(json.loads(review.stdout)["notify_changes"])
+                    self.assertTrue(json.loads(review.stdout)["read_only"])
                     connected = subprocess.run(
                         [sys.executable, str(install / "examples/recorrido-docente/comprobar.py"),
                          str(base / "recorrido")], cwd=base, capture_output=True,

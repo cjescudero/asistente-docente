@@ -54,6 +54,7 @@ CORPUS_MATERIAL_STATUSES = frozenset({"revisado", "listo-para-entregar"})
 AGENTS_BLOCK_V3 = """<!-- asistente-docente:proyecto:inicio -->
 ## Proyecto docente
 
+- Invocar `proyecto-docente-revision-coherencia` al primer uso del curso en cada sesión y antes de reutilizar materiales. Verificar manualmente solo las entradas necesarias y la versión de la convocatoria. Avisar siempre de los cambios y de qué se está comprobando. Advertir antes de una posible demora. Mantener las consultas en solo lectura y pedir permiso para actualizar la wiki.
 - Consultar `_datos_internos_proyecto/proyecto-docente.json` para conocer la estructura, las fuentes
   elegidas y sus exclusiones. La selección no declara documentos leídos ni
   autoriza su publicación. No ampliar las fuentes a carpetas vecinas.
@@ -828,10 +829,10 @@ def plan_migration(root, moves) -> dict:
 
 
 def initialize_course(root, *, spaces=None, notes=None, include=None, exclude=None, dry_run=False, adopt_v3=False,
-                      language=None, output_language=None, portable=False, wiki_mode=None):
+                      language=None, output_language=None, portable=False, wiki_mode=None, layout_language=None):
     """Preparar o adoptar un curso v4. Ver initialize_project para el contrato v3."""
     from .spaces import initialize
     with use_language(course_language(root, language=language, purpose="conversation")):
         return initialize(root, spaces=spaces, notes=notes, include=include, exclude=exclude,
                           dry_run=dry_run, adopt_v3=adopt_v3, language=language, output_language=output_language,
-                          portable=portable, wiki_mode=wiki_mode)
+                          portable=portable, wiki_mode=wiki_mode, layout_language=layout_language)

@@ -1,5 +1,8 @@
 # Actividades, cuestionarios y feedback en Moodle
 
+¿Usas Canvas, Brightspace, Blackboard Learn Ultra u otro campus? Consulta las
+[equivalencias para otros LMS](OTROS-LMS.md) antes de elegir un archivo o formato.
+
 El plugin prepara archivos para dos recorridos docentes:
 
 - **Actividades:** enunciado y criterios → entregas descargadas → corrección con

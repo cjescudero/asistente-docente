@@ -10,7 +10,7 @@ import stat
 import tempfile
 import uuid
 from collections import defaultdict
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
@@ -65,8 +65,52 @@ def _bytes(obj):
 
 def _versioned(path):
     data = json.loads(path.read_bytes())
-    if data.get("schema_version") != 1 or not isinstance(data.get("materials"), dict):
+    if (not isinstance(data, dict) or data.get("schema_version") != 1
+            or type(data.get("revision")) is not int or data["revision"] < 0
+            or not isinstance(data.get("materials"), dict)):
         raise ValueError("Versión o estructura no reconocida en el catálogo.")
+    return data
+
+
+def _check_lineage(directory, data):
+    """Compare just the latest event, even with a long synchronised history."""
+    history = directory / HISTORY
+    expected = data.get("last_operation_id")
+    if not history.exists():
+        if expected:
+            raise ValueError("Historial incompleto / Incomplete catalogue history.")
+        return
+    with history.open("rb") as stream:
+        end = stream.seek(0, os.SEEK_END)
+        if not end and not expected and not data["revision"]:
+            return
+        size = 4096
+        while True:
+            start = max(0, end - size)
+            stream.seek(start)
+            lines = stream.read().rstrip(b"\r\n").rsplit(b"\n", 1)
+            if len(lines) == 2 or start == 0:
+                break
+            size *= 2
+    last = json.loads(lines[-1])
+    if (not isinstance(last, dict) or last.get("revision") != data["revision"] or
+            expected and last.get("operation_id") != expected):
+        raise ValueError("Conflicto de sincronización entre catálogo e historial / Catalogue history conflict.")
+
+
+def snapshot(root):
+    """Strictly read-only, including on an interrupted or unsynchronised course."""
+    root = _root(root)
+    if load_project(root)["structure"] != "curso-v4":
+        raise ValueError("El catálogo requiere un proyecto curso-v4.")
+    folder = management_dir(root)
+    directory = _safe_path(root, folder)
+    for name in (CATALOG, HISTORY, PENDING_TX):
+        path = _safe_path(root, f"{folder}/{name}")
+        if path.exists() and (name == PENDING_TX or not path.is_file() or unreadable_entry(path.lstat())):
+            raise ValueError(f"Revisar el catálogo antes de continuar / Check catalogue first: {name}")
+    data = _versioned(directory / CATALOG) if (directory / CATALOG).exists() else _empty()
+    _check_lineage(directory, data)
     return data
 
 
@@ -111,9 +155,14 @@ def _recover(directory):
         return
     entry = json.loads(intent.read_bytes())
     target = directory / CATALOG
-    observed = _versioned(target)["revision"] if target.exists() else 0
+    current = _versioned(target) if target.exists() else _empty()
+    observed = current["revision"]
     if observed not in (entry["before_revision"], entry["after"]["revision"]):
         raise ValueError("Conflicto de revisión al recuperar el catálogo.")
+    if ((observed == entry["before_revision"] and
+         entry.get("before_id", current.get("last_operation_id")) != current.get("last_operation_id"))
+            or (observed != entry["before_revision"] and current != entry["after"])):
+        raise ValueError("Conflicto de sincronización al recuperar el catálogo.")
     if observed == entry["before_revision"]:
         _atomic(target, _bytes(entry["after"]))
     payload = _bytes(entry["event"])
@@ -133,10 +182,13 @@ def _recover(directory):
 
 
 class CatalogTransaction:
-    def __init__(self, directory):
+    def __init__(self, directory, *, preview=None):
         self.directory = directory
         path = directory / CATALOG
-        self.data = _versioned(path) if path.exists() else _empty()
+        self.preview = preview is not None
+        self.data = preview if self.preview else (_versioned(path) if path.exists() else _empty())
+        if not self.preview:
+            _check_lineage(directory, self.data)
         self.original = copy.deepcopy(self.data)
         self.events = []
 
@@ -144,8 +196,13 @@ class CatalogTransaction:
         self.events.append({"kind": kind, **details})
 
     def flush(self):
-        if self.original == self.data and not self.events:
+        if self.preview or (self.original == self.data and not self.events):
             return
+        path = self.directory / CATALOG
+        current = _versioned(path) if path.exists() else _empty()
+        if current != self.original:
+            raise ValueError("Catálogo modificado en otro proceso / Catalogue changed concurrently.")
+        _check_lineage(self.directory, current)
         revision = self.original["revision"]
         self.data["revision"] = revision + 1
         before, after = self.original["materials"], self.data["materials"]
@@ -155,9 +212,11 @@ class CatalogTransaction:
                 changes[key] = {"before": before.get(key), "after": after.get(key)}
         event = {"operation_id": str(uuid.uuid4()), "time": _now(), "revision": revision + 1,
                  "operations": self.events, "materials": changes}
+        self.data["last_operation_id"] = event["operation_id"]
         history = self.directory / HISTORY
         _atomic(self.directory / PENDING_TX, _bytes({
-            "before_revision": revision, "after": self.data, "event": event,
+            "before_revision": revision, "before_id": current.get("last_operation_id"),
+            "after": self.data, "event": event,
             "offset": history.stat().st_size if history.exists() else 0}))
         _recover(self.directory)
         self.original = copy.deepcopy(self.data)
@@ -295,13 +354,16 @@ def unreadable_entry(st):
             or bool(getattr(st, "st_file_attributes", 0) & (0x1000 | 0x400000)))
 
 
-def _scan(root, roots, excluded, spaces):
+def _scan(root, roots, excluded, spaces, *, screen=None):
     entries, unavailable = {}, []
     def scan(relative, origin, *, descend=True):
         path = root / relative
         if relative in entries or any(_under(relative, x) for x in excluded):
             return
         if path.name.startswith(".") or path.name in SKIP or reserved(relative):
+            return
+        if screen and screen(relative):
+            unavailable.append(relative)
             return
         try:
             st = path.lstat()
@@ -450,22 +512,24 @@ def _stable_metadata(old, new):
     return all(old.get(k) == new.get(k) for k in ("size", "mtime_ns"))
 
 
-def reconcile(root, *, scope=None):
+def reconcile(root, *, scope=None, tx=None, screen=None):
     """Inventariar los espacios indicados. Nunca identificar una copia solo por su ruta."""
     root = _root(root)
     report = {"status": "ok", "created": [], "modified": [], "moves": [], "pending": []}
-    with transaction(root) as tx:
+    own_transaction = tx is None
+    with (transaction(root) if own_transaction else nullcontext(tx)) as tx:
         if any(op.get("status", op.get("state")) == "moving"
                for plan in tx.data.get("organization_plans", {}).values()
                for op in plan.get("operations", [])):
             raise ValueError("Hay un movimiento interrumpido. Reanuda el plan antes de reconciliar.")
         config = load_project(root)
-        policy = corpus_policy(root, config, refresh=True)
+        policy = corpus_policy(root, config, refresh=not tx.preview)
         config = {**config, "sources": policy}
         report["pending"].extend({"path": path, "material_id": None, "reason": "corpus_policy", "candidates": []}
                                  for path in policy["review"])
         roots, excluded = _selection(config, scope)
-        entries, unavailable = _scan(root, roots, excluded, config["spaces"]["sources"] + config["spaces"]["generated"])
+        entries, unavailable = _scan(root, roots, excluded, config["spaces"]["sources"] + config["spaces"]["generated"],
+                                     screen=screen)
         rows = tx.data["materials"]
         questions = tx.data.setdefault("identity_questions", {})
         known = {row["path"]: key for key, row in rows.items() if row.get("path")}
@@ -596,8 +660,13 @@ def reconcile(root, *, scope=None):
             else:
                 row = rows[key]
             is_new = key not in rows
+            # A renamed file can have different bytes despite an unchanged size
+            # and mtime. A moved ancestor alone leaves its name and parent ID intact.
+            moved_file = (kind == "file" and path != row["path"]
+                          and (parent_id != row["physical_parent_id"]
+                               or PurePosixPath(path).name != PurePosixPath(row["path"]).name))
             changed = (is_new or not _stable_metadata(row, fields) or _physical(row) != _physical(fields)
-                       or (path == row["path"] and row.get("ctime_ns") != fields["ctime_ns"]))
+                       or moved_file or row.get("ctime_ns") != fields["ctime_ns"])
             new_hash = None
             if changed and kind == "file":
                 try:
@@ -647,13 +716,18 @@ def reconcile(root, *, scope=None):
                 del incidents[path]
         for item in report["pending"]:
             key = item["path"]
+            if screen and screen(key):
+                # The agent can report the incident privately during this run.
+                # Do not put an unexpected grade or roster filename in the ledger.
+                continue
             details = {k: item[k] for k in ("reason", "material_id", "candidates")}
             incidents.setdefault(key, []).append(details)
         if tx.original != tx.data:
             tx.event("reconcile", scope=list(roots), moves=report["moves"], created=report["created"],
                      modified=report["modified"], incidents={k: v for k, v in incidents.items() if prior.get(k) != v},
                      resolved=sorted(prior.keys() - incidents.keys()))
-        tx.flush()
+        if own_transaction:
+            tx.flush()
         report["revision"] = tx.data["revision"]
     return report
 

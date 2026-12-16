@@ -27,11 +27,15 @@ no imprimirlas como instrucciones del alumnado.
 
 ## Preparar Moodle con modelos impresos
 
+Si el profesor utiliza [otro LMS](../../docs/OTROS-LMS.md#recoger-respuestas-de-un-modelo-impreso), guiar la prueba de dos preguntas con la ayuda del proyecto. Comprobar la equivalencia del modelo, el orden, la puntuación y la exportación antes de habilitarlo. Reservar las instrucciones siguientes para Moodle.
+
 Si ya existen modelos, pasar directamente al [acompañamiento en Moodle](../../docs/MOODLE.md#acompañamiento-en-moodle) y [preparar cada modelo](../../docs/MOODLE.md#preparar-moodle-por-modelo) sin regenerar el cuestionario. El profesor realiza cada operación en Moodle. Indicarle un solo paso, explicar el resultado esperado y esperar su confirmación antes de continuar. No ofrecer realizar las operaciones en su nombre.
 
 Usar `check-moodle` para contrastar el GIFT ofuscado y las referencias en el orden observado. Comprobar categoría, actividad oculta por modelo, orden de posiciones, opciones sin barajar, revisión, puntuaciones y vista del alumnado frente al papel. Si hay discrepancias, guiar al profesor para que las corrija y repita la verificación antes de habilitar el cuestionario. Mantener el estado por modelo sin divulgar datos académicos.
 
 ## Contexto del proyecto
+
+Invocar la [revisión de coherencia](../proyecto-docente-revision-coherencia/SKILL.md) antes de componer modelos. Revisar la vigencia de las familias elegidas y sus fuentes. Apartar las dudosas y consultar si ya no se cumplen las cuotas. Registrar dependencias al cerrar. Para modelos utilizados, comprobar la [versión de la convocatoria](../../docs/CONVOCATORIAS.md) y el manifiesto original. Ofrecer conservarlos al confirmar su uso sin modificar ni reconstruir modelos ya distribuidos.
 
 Resolver las rutas desde los espacios asignados del curso. Los nombres de carpeta de los ejemplos corresponden a la configuración inicial. Si hay varias raíces posibles, reutilizar la decisión del encargo o preguntar por el destino. Consultar el catálogo por identidad y versión cuando el trabajo dependa de materiales persistentes.
 

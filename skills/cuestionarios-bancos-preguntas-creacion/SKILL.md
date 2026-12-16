@@ -29,6 +29,8 @@ no imprimirlas como instrucciones del alumnado.
 
 ## Contexto del proyecto
 
+Invocar la [revisión de coherencia](../proyecto-docente-revision-coherencia/SKILL.md) antes de crear o reutilizar preguntas del curso. Contrastar temario, localizadores, enunciados, respuestas, distractores, tolerancias y variantes de las familias afectadas. Distinguir cobertura nueva de respuestas inválidas. Registrar dependencias de los bancos y preservar las copias congeladas.
+
 Resolver las rutas desde los espacios asignados del curso. Los nombres de carpeta de los ejemplos corresponden a la configuración inicial. Si hay varias raíces posibles, reutilizar la decisión del encargo o preguntar por el destino. Consultar el catálogo por identidad y versión cuando el trabajo dependa de materiales persistentes.
 
 Aplicar el [contrato común del proyecto](../../docs/PROYECTO-DOCENTE.md) solo en

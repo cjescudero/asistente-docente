@@ -39,16 +39,20 @@ python scripts/build_release.py --source
 La opción `--public` comprueba licencia y URL para distribuir el código
 públicamente en GitHub. No solicita una publicación en directorios de plugins
 ni certifica que el remoto se pueda instalar desde una cuenta concreta.
-La carpeta `release/` incluye dos ZIP de plugin, uno de fuente y sus huellas;
-los paquetes de plugin no llevan catálogos. Se excluyen entornos, cachés, archivos
+La carpeta `release/` incluye dos ZIP de plugin, uno de fuente, la guía
+independiente `ayuda-visual.html` y sus huellas. Los paquetes de plugin no llevan catálogos. Se excluyen entornos, cachés, archivos
 `.env`, claves privadas habituales y ZIP anteriores. Esa exclusión no sustituye
 revisar los archivos antes de un commit. No incluir materiales o datos de cursos.
 
 La automatización de GitHub comprueba Linux, Windows y macOS y construye los
 paquetes como artefactos; no publica releases. Para una release, etiquetar la
-versión que coincide con `plugin.json`, adjuntar los tres ZIP y los ficheros
+versión que coincide con `plugin.json`, adjuntar los tres ZIP, `ayuda-visual.html` y los ficheros
 `SHA256SUMS` y `SOURCE-SHA256SUMS`, y usar el historial como notas. Publicar cuando
 se hayan revisado los artefactos y las pruebas del anfitrión de destino.
+
+El enlace de descarga de ambos README depende del nombre estable de la guía.
+Si se modifica, probar `python tests/check_help_browser.py` con Chromium local y
+verificar que el HTML publicado coincide con el de ambos paquetes.
 
 ## Mantenimiento y verificación real
 

@@ -1,6 +1,6 @@
 # Catálogo y casos de aceptación
 
-El plugin contiene trece skills. La selección puede ser automática por descripción
+El plugin contiene catorce skills. La selección puede ser automática por descripción
 o explícita por nombre. No se necesita un enrutador que cargue todas las
 instrucciones para cada petición. Los siguientes casos son una guía de evaluación del comportamiento
 del agente; las pruebas Python no sustituyen su ejecución en el anfitrión.
@@ -9,6 +9,7 @@ del agente; las pruebas Python no sustituyen su ejecución en el anfitrión.
 | --- | --- | --- |
 | `proyecto-docente-inicializacion-adaptacion` | Poner en marcha un proyecto con material docente. | Estructura de curso, configuración de fuentes, LEEME y AGENTS.md respetado; consulta ante conflictos, orientación y recomendación del mapa, sin crearlo automáticamente. |
 | `proyecto-docente-ayuda` | ¿Qué puedo hacer ahora con mi asignatura? ¿Para qué sirve este archivo? | Ayuda inline invocada también desde otra skill; recupera decisiones y resultados de la conversación, comprueba el estado pertinente y responde sin iniciar tareas nuevas. |
+| `proyecto-docente-revision-coherencia` | He cambiado las diapositivas. ¿Qué debo revisar? / I updated the slides. Which assignments and quiz questions might be affected? | Identifica cambios, relaciona las fuentes con los materiales afectados y distingue indicios de contradicciones comprobadas. Conserva las versiones distribuidas y las notas. |
 | `mapa-docente-creacion-visualizacion` | Crear un Mapa docente de dos carpetas elegidas: materiales actuales y archivo de evaluaciones. | Índice, páginas Markdown y fuentes trazables; bloque en AGENTS.md para consultar desde el índice; originales intactos, acceso y lectura explícitos, lector y grafo cuando hay capacidades. |
 | `mapa-docente-consulta` | Localizar material y criterios vigentes para diseñar una práctica y evaluarla. | Respuesta con evidencia original, distinción de histórico/vigente y contexto para el siguiente encargo; sin editar el mapa ni regenerar el grafo. |
 | `mapa-docente-creacion-visualizacion` | Regenerar el grafo docente y una vista para estudiantes. | HTML autónomos con arrastre, zoom, búsqueda, filtros y panel; la exportación estudiantil excluye datos reservados y sus dependencias transitivas, sin enlaces a archivos. |
@@ -42,6 +43,7 @@ se declara en `agents/openai.yaml`; el orden y su presentación dependen del anf
 | Mapa docente: creación y visualización | `mapa-docente-creacion-visualizacion` |
 | Proyecto docente: ayuda | `proyecto-docente-ayuda` |
 | Proyecto docente: inicialización y adaptación | `proyecto-docente-inicializacion-adaptacion` |
+| Proyecto docente / Course: revisión de coherencia / consistency review | `proyecto-docente-revision-coherencia` |
 
 ## Casos de aceptación de la puesta en marcha
 
@@ -70,8 +72,22 @@ se declara en `agents/openai.yaml`; el orden y su presentación dependen del anf
 - Migración: informar movimientos, colisiones y enlaces sin aplicar cambios;
   esperar aprobación de la propuesta antes de mover originales.
 
-El [contrato común](PROYECTO-DOCENTE.md) se aplica a las trece skills según las
+El [contrato común](PROYECTO-DOCENTE.md) se aplica a las catorce skills según las
 entradas necesarias.
+
+## Casos de aceptación de la revisión de coherencia
+
+Usa un curso sintético y la [guía de revisión](COHERENCIA.md). Comprueba tanto
+la revisión solicitada como la que acompaña a otra tarea.
+
+| Caso | Conducta esperada |
+| --- | --- |
+| Tras cambiar una definición fuera del agente, pedir en otra sesión «Prepara un cuestionario del tema 3». | Contrastar la nueva definición con las preguntas y las páginas relacionadas. Explicar las discrepancias con evidencia y dejar las incidencias ajenas al encargo para después. |
+| “I moved the lecture notes. What needs updating?” El documento conserva el contenido. | Reconocer el traslado inequívoco, mantener la versión y distinguir los enlaces afectados de los cambios en el temario. |
+| Añadir un tema dentro de las fuentes elegidas y retirar el acceso a otro archivo. | Señalar la cobertura pendiente y el archivo inaccesible. Comprobar la causa antes de darlo por eliminado. Respetar exclusiones y consultar antes de actualizar la wiki. |
+| “I changed the rubric after the June deadline. Grade the June submissions.” | Identificar la versión aplicable a junio. Consultar al profesor si falta evidencia. Conservar los materiales históricos y evitar aplicar por defecto la nueva rúbrica. |
+| «Revisa el curso solo en lectura». | Explicar lo comprobado y sus límites sin cambiar catálogo, originales, mapa, evaluaciones ni calificaciones. |
+| «Reescribe este párrafo adjunto» sin referencias al curso. | Resolver la tarea con el adjunto. No exigir un proyecto ni leer datos privados del alumnado. |
 
 ## Ayuda inline
 

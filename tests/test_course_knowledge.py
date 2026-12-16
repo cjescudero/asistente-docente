@@ -7,6 +7,7 @@ from unittest.mock import patch
 from pathlib import Path
 
 from docencia.catalog import classify, read_catalog, reconcile
+from docencia import coherence
 from docencia.knowledge import refresh_knowledge, repair_markdown
 from docencia.organization import apply_organization, plan_organization
 from docencia.project import initialize_course
@@ -46,6 +47,64 @@ class CourseKnowledgeTests(unittest.TestCase):
         self.file.write_text(json.dumps(self.registry), encoding="utf-8")
         register_map(self.course, self.guide)
         self.mid = read_catalog(self.course)["wiki"]["sources"]["guia"]["material_id"]
+
+    def test_consistency_checks_weekly_without_writing_to_the_wiki(self):
+        before = {p: p.read_bytes() for p in self.guide.rglob("*") if p.is_file()}
+        with patch.object(coherence, "_calendar", return_value=("2026-W32", "2026-08")):
+            initial = coherence.check(self.course, sync=True)
+            self.assertTrue(initial["weekly_coverage_due"])
+            self.assertEqual(initial["map"]["status"], "indexed")
+            self.assertFalse(coherence.check(self.course)["weekly_coverage_due"])
+        self.source.write_text("# Guía revisada", encoding="utf-8")
+        (self.course / "Temas/nueva.md").write_text("Nueva materia", encoding="utf-8")
+        with patch.object(coherence, "_calendar", return_value=("2026-W33", "2026-08")):
+            report = coherence.check(self.course)
+            self.assertTrue(report["weekly_coverage_due"])
+            self.assertTrue(coherence.check(self.course, sync=True)["weekly_coverage_due"])
+        self.assertEqual(report["map"]["changed_sources"], ["guia"])
+        self.assertEqual(report["map"]["affected_pages"], ["reservado/ficha.md", "reservado/tema.md"])
+        self.assertEqual(len(report["map"]["new_sources"]), 1)
+        self.assertEqual({p: p.read_bytes() for p in self.guide.rglob("*") if p.is_file()}, before)
+
+    def test_consistency_detects_map_link_move_and_withdrawal_without_repair(self):
+        before = self.file.read_bytes()
+        self.source.rename(self.source.with_name("Original.md"))
+        report = coherence.check(self.course, sync=True)
+        self.assertEqual(report["map"]["pending_links"], ["guia"])
+        self.assertEqual(report["map"]["changed_sources"], [])
+        self.assertEqual(self.file.read_bytes(), before)
+        initialize_course(self.course, exclude=["Programa/Original.md"])
+        report = coherence.check(self.course, sync=True)
+        self.assertEqual(report["map"]["changed_sources"], ["guia"])
+        self.assertEqual(report["map"]["new_sources"], [])
+        self.assertEqual(self.file.read_bytes(), before)
+
+    def test_partial_reading_or_a_missing_page_prevents_claiming_full_coverage(self):
+        self.registry["sources"][0]["reading"] = "parcial"
+        self.file.write_text(json.dumps(self.registry), encoding="utf-8")
+        page = self.guide / "reservado/tema.md"
+        page.unlink()
+        report = coherence.check(self.course)["map"]
+        self.assertEqual(report["status"], "review")
+        self.assertEqual(report["incomplete_reading"], ["guia"])
+        self.assertEqual(report["missing_pages"], ["reservado/tema.md"])
+        self.assertFalse(page.exists())
+
+    def test_scoped_check_does_not_certify_an_unvisited_unit_or_mark_the_week_done(self):
+        (self.course / "Temas/Otro.md").write_text("Unidad nueva", encoding="utf-8")
+        report = coherence.check(self.course, sync=True, scope=["Programa"])
+        self.assertEqual(report["map"]["status"], "partial")
+        self.assertFalse(report["map"]["new_sources"])
+        report = coherence.check(self.course)
+        self.assertTrue(report["weekly_coverage_due"])
+        self.assertEqual(len(report["map"]["new_sources"]), 1)
+
+    def test_reassigned_registry_path_cannot_be_trusted_by_id_alone(self):
+        self.registry["sources"][0]["path"] = "otro.md"
+        self.file.write_text(json.dumps(self.registry), encoding="utf-8")
+        result = coherence.check(self.course)["map"]
+        self.assertEqual(result["changed_sources"], ["guia"])
+        self.assertEqual(result["affected_pages"], ["reservado/ficha.md", "reservado/tema.md"])
 
     def test_improvement_queue(self):
         from docencia.wiki_improvements import review

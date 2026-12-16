@@ -1,29 +1,26 @@
 # Guía visual de los procesos docentes
 
-Estos esquemas muestran qué aportar, qué hace el agente y qué revisa el profesor.
-Las flechas indican el recorrido posible: no autorizan a ejecutar el siguiente
-paso sin encargo. El profesor realiza las operaciones en Moodle con la [guía paso a paso](MOODLE.md#acompañamiento-en-moodle) del asistente.
+Elige una tarea concreta. Los diagramas indican qué aportas, qué prepara el
+asistente y en qué momento te toca decidir. Puedes leerlos aquí o
+[descargar la guía visual interactiva](https://github.com/cjescudero/asistente-docente/releases/latest/download/ayuda-visual.html)
+y abrirla en tu navegador sin conexión. Si ya tienes la carpeta del plugin,
+abre el [archivo local](ayuda-visual.html). La guía solo explica el proceso.
 
-La organización sigue los procesos explicados en la charla **XIGAID — «E agora
-que a IA pode facelo, que facemos nós?»**, especialmente las fichas sobre mapa,
-actividades, bancos, modelos y devolución de comentarios. Los diagramas se han
-redactado para el funcionamiento actual del plugin; no requieren los archivos
-privados de la charla ni presentan sus demostraciones pendientes como verificadas.
+El profesor opera el campus con [ayuda para Moodle](MOODLE.md#acompañamiento-en-moodle)
+o con [equivalencias para otros LMS](OTROS-LMS.md).
 
 ## Elige tu recorrido
 
 ```mermaid
 flowchart TD
-    A[Inicializar o adaptar el proyecto] --> B[Elegir fuentes y exclusiones]
-    B --> C[Crear y revisar el mapa docente]
-    C --> D[Consultar explicaciones, fuentes y grafo]
-    D --> E[Preparar actividad]
-    E --> F[Recibir y evaluar entregas]
-    D --> G[Crear banco de preguntas]
-    G --> H[Crear modelos impresos y GIFT]
-    H --> I[Preparar Moodle y realizar el cuestionario]
-    I --> J[Devolver observaciones sobre las calificaciones]
-    D --> K[Crear apuntes o apoyos visuales]
+    A{"¿Con qué quieres empezar?"} -->|Una carpeta de materiales| B["Acordar fuentes y preparar un mapa"]
+    A -->|Un objetivo de aprendizaje| C["Diseñar una actividad y su rúbrica"]
+    A -->|Unas preguntas| D["Revisar el banco y elegir modelos"]
+    B --> E["Consultar, explicar o actualizar un tema"]
+    C --> F["Contrastar entregas con los criterios distribuidos"]
+    D --> G["Ensayar la recogida de respuestas en el campus"]
+    F --> H["Revisar notas y comentarios privados"]
+    G --> H
 ```
 
 El mapa facilita reutilizar conocimiento, pero una tarea con adjuntos suficientes
@@ -37,21 +34,23 @@ ayuda contextual. Puedes pedir español simplificado o inglés técnico claro ju
 ```mermaid
 flowchart TD
     A[Profesor indica carpeta y propósito] --> B[Agente lee instrucciones e inventaría materiales]
-    B --> C{¿Hace falta reorganizar?}
-    C -->|Sí| D[Proponer origen, destino, motivo y dudas]
-    D --> E{Profesor decide}
-    E -->|Acepta todo o parte| F[Comprobar colisiones y mover solo lo aprobado]
-    E -->|Conserva organización| G[Respetar ubicación de los materiales]
-    C -->|No| G
-    F --> H[Acordar fuentes y exclusiones]
-    G --> H
-    H --> I[Asignar espacios y preparar instrucciones]
-    I --> J[Orientar y recomendar crear el mapa]
+    B --> C{¿Hay materiales?}
+    C -->|No| V[Explicar cómo añadir adjuntos, ZIP o archivos más adelante]
+    C -->|Sí| O{¿Cómo guardar los originales?}
+    O -->|1. Organizar por contenido| D[Proponer destinos dentro de Material docente]
+    O -->|2. Mover sin reorganizar| T[Conservar nombres y árbol en Material docente]
+    O -->|3. Mantener ubicación| G[Reutilizar rutas y advertir de posibles confusiones]
+    T --> E{¿Aprueba los orígenes y destinos?}
+    D --> E
+    E -->|Todo o parte| F[Verificar colisiones y mover solo lo aprobado]
+    E -->|Revisar| O
+    V --> I[Preparar espacios e instrucciones]
+    F --> I
+    G --> I
+    I --> J[Acordar fuentes y ofrecer el mapa cuando haya materiales]
 ```
 
-**Resultado:** originales en `Material de la asignatura/`, productos en `Material generado por IA/`,
-datos técnicos cuando se necesiten en `Gestión del proyecto/` y resultados en `Entregas/`,
-según la organización acordada. La inicialización no crea el mapa automáticamente.
+**Resultado.** El curso conserva los originales según la opción elegida y separa los productos de IA, la gestión y las evaluaciones privadas. La creación del mapa requiere un encargo.
 [Skill de inicialización y adaptación](../skills/proyecto-docente-inicializacion-adaptacion/SKILL.md) ·
 [Organización del proyecto](PROYECTO-DOCENTE.md).
 
@@ -188,6 +187,8 @@ circuito impreso. El GIFT contiene claves y permanece reservado al docente.
 
 ## 7. Preparar Moodle: trabajo del profesor
 
+Si el campus es otro, salta a [la prueba con dos preguntas](OTROS-LMS.md#recoger-respuestas-de-un-modelo-impreso).
+
 ```mermaid
 flowchart TD
     A[GIFT ofuscados y manifiesto] --> B[Importar preguntas por categorías de modelo]
@@ -269,5 +270,41 @@ flowchart TD
 recorridos anteriores. No se promete una presentación editable. Los borradores
 no se incorporan automáticamente al corpus del mapa.
 
-Para continuar: [ayuda y siguientes pasos](FLUJOS-DOCENTES.md),
+## 11. Cambios en un curso en marcha
+
+**«Actualicé las diapositivas. ¿Qué tengo que volver a comprobar?»**
+
+```mermaid
+flowchart TD
+    A["Comparar metadatos de los archivos"] --> B{"¿Hay novedades?"}
+    B -->|No| C["Reutilizar lo ya verificado"]
+    B -->|Sí| D["Avisar de los cambios y de posibles demoras"]
+    D --> E["Verificar solo las fuentes pertinentes"]
+    E --> F{"¿Cambia una explicación o una respuesta válida?"}
+    F -->|Sí| G["Señalar páginas, rúbricas y preguntas afectadas"]
+    F -->|No| H["Conservar la revisión y comprobar los enlaces"]
+    G --> I["Tú decides qué actualizar"]
+```
+
+Consulta la [revisión de coherencia](COHERENCIA.md). Una convocatoria ya
+utilizada conserva las condiciones que el alumnado recibió.
+
+## 12. Elegir la vía de devolución en otro campus
+
+```mermaid
+flowchart TD
+    A["Descarga la plantilla del campus"] --> B{"¿Vas a cambiar la nota?"}
+    B -->|Sí| C["Comprueba ID, actividad y escala con dos filas ficticias"]
+    B -->|No| D["Conserva las notas originales"]
+    C --> E{"¿El campus permite importar texto privado?"}
+    D --> E
+    E -->|Sí| F["Revisa las columnas antes de publicar"]
+    E -->|No| G["Entrega cada comentario por separado"]
+    F --> H["Contrasta las notas y la visibilidad"]
+    G --> H
+```
+
+Consulta [los ejemplos de Canvas, Brightspace y Blackboard Learn Ultra](OTROS-LMS.md#ejemplos-por-plataforma).
+
+Para continuar, consulta [ayuda y siguientes pasos](FLUJOS-DOCENTES.md),
 [catálogo de skills](CATALOGO.md) y [ejemplo completo](../examples/recorrido-docente/README.md).

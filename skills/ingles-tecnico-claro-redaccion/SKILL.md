@@ -15,6 +15,8 @@ For a combined request, load the skill responsible for the deliverable as well. 
 
 A request about the worksheet's style applies to the author's prose. Add a language requirement for students or award points for their writing style only if the teacher asks to assess it. Preserve the rubric's learning objectives and weights.
 
+When editing persistent course materials, reuse the primary task’s [course consistency review](../proyecto-docente-revision-coherencia/SKILL.md) or invoke it for the relevant sources. Preserve conditions, values and manual edits. Skip this check for standalone text.
+
 ## Make choices that preserve meaning
 
 - In instructions, identify the action, its object and any prerequisite. Put a condition where the reader needs it. Split steps when that helps someone perform them independently. Keep a condition and its exception together when splitting them would change their scope.

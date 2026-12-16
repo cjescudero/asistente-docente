@@ -88,7 +88,14 @@ def build_release(root=ROOT):
             content_hashes = common
             archive = release / f"asistente-docente-{manifest['version']}-{target}.zip"
             hashes[archive.name] = write_archive(stage, archive)
-    (release / "SHA256SUMS").write_text("".join(f"{digest}  {name}\n" for name,digest in hashes.items()), encoding="utf-8", newline="\n")
+    # Publish the same offline guide as a standalone download for teachers
+    # who do not need to extract a ZIP. Keep the return value ZIP-only.
+    guide = release / "ayuda-visual.html"
+    if guide.is_symlink():
+        raise ValueError(f"No se admiten enlaces en la salida: {guide}")
+    shutil.copyfile(root / "docs" / guide.name, guide)
+    checksums = {**hashes, guide.name: hashlib.sha256(guide.read_bytes()).hexdigest()}
+    (release / "SHA256SUMS").write_text("".join(f"{digest}  {name}\n" for name,digest in checksums.items()), encoding="utf-8", newline="\n")
     (release / "contents.json").write_text(json.dumps(content_hashes, indent=2)+"\n", encoding="utf-8", newline="\n")
     return hashes
 

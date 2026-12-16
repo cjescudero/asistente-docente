@@ -27,7 +27,8 @@ DISPLAY_NAMES = {
     "mapa-docente-consulta": "Mapa docente / Course map: explore",
     "mapa-docente-creacion-visualizacion": "Mapa docente / Course map: build and view",
     "proyecto-docente-ayuda": "Proyecto docente / Course: help",
-    "proyecto-docente-inicializacion-adaptacion": "Proyecto docente / Course: setup"
+    "proyecto-docente-inicializacion-adaptacion": "Proyecto docente / Course: setup",
+    "proyecto-docente-revision-coherencia": "Proyecto docente / Course: revisión de coherencia / consistency review",
 }
 EXPECTED = set(DISPLAY_NAMES)
 ALLOWED = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}

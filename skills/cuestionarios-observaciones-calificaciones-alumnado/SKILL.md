@@ -13,6 +13,8 @@ Si el docente pide expresamente [español conciso](../espanol-conciso-redaccion/
 
 ## Contexto del proyecto
 
+Invocar la [revisión de coherencia](../proyecto-docente-revision-coherencia/SKILL.md) y comprobar la [versión de la convocatoria](../../docs/CONVOCATORIAS.md) antes de asociar respuestas. Contrastar el manifiesto y los bancos congelados que se utilizaron. Si falta evidencia, suspender solo el cruce afectado. Conservar las notas y no inventariar respuestas ni comentarios individuales.
+
 Resolver las rutas desde los espacios asignados del curso. Los nombres de carpeta de los ejemplos corresponden a la configuración inicial. Si hay varias raíces posibles, reutilizar la decisión del encargo o preguntar por el destino. Consultar el catálogo por identidad y versión cuando el trabajo dependa de materiales persistentes.
 
 Aplicar el [contrato común del proyecto](../../docs/PROYECTO-DOCENTE.md) solo en
@@ -32,6 +34,8 @@ En `curso-v4`, conservar exportaciones e identificación en
 actualizadas, auditoría e incidencias en `correccion/` del mismo lote. Todo ese contenido queda fuera de la wiki. Esa exclusión no impide el feedback expresamente solicitado.
 
 ## Acompañamiento del profesor
+
+Para [otro LMS](../../docs/OTROS-LMS.md#devolver-notas-y-comentarios), comprobar si exporta resultados por pregunta, modelo e intento. Guiar al profesor a la vía privada apropiada. Conservar las notas y no prometer la reimportación del CSV de Moodle.
 
 Al guiar al profesor en Moodle, aplicar el [protocolo de acompañamiento](../../docs/MOODLE.md#acompañamiento-en-moodle). El profesor realiza cada operación. Indicarle un paso y esperar a que confirme el resultado antes de continuar. No ofrecer realizar las operaciones en su nombre. No pedir credenciales ni trasladar datos del alumnado a la wiki.
 

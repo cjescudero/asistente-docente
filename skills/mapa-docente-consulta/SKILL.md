@@ -13,6 +13,8 @@ Si el docente pide expresamente [español conciso](../espanol-conciso-redaccion/
 
 ## Contexto del proyecto
 
+Invocar la [revisión de coherencia](../proyecto-docente-revision-coherencia/SKILL.md) en modo de solo lectura al comprobar la vigencia. Reutilizar la comprobación de cobertura de esta sesión. Ante cambios, verificar las afirmaciones afectadas en los originales autorizados, sin guardar revisiones ni modificar el mapa durante la consulta.
+
 Resolver las rutas desde los espacios asignados del curso. Los nombres de carpeta de los ejemplos corresponden a la configuración inicial. Si hay varias raíces posibles, reutilizar la decisión del encargo o preguntar por el destino. Consultar el catálogo por identidad y versión cuando el trabajo dependa de materiales persistentes.
 
 Aplicar el [contrato común del proyecto](../../docs/PROYECTO-DOCENTE.md) solo en

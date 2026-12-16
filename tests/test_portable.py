@@ -39,6 +39,25 @@ class PortableTests(unittest.TestCase):
                 self.assertEqual(setup(root, language, apply=True)["created"], [])
                 self.assertNotIn("Correcciones/", (root / "AGENTS.md").read_text(encoding="utf-8"))
 
+    def test_folder_language_independent_of_conversation_and_materials(self):
+        for conversation, folders, materials in (("es", "en", "es"), ("en", "es", "es")):
+            with self.subTest(folders=folders), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp) / "course"
+                options = dict(layout_language=folders, output_language=materials)
+                preview = setup(root, conversation, **options)
+                self.assertFalse(root.exists())
+                result = setup(root, conversation, apply=True, **options)
+                self.assertEqual(preview["would_create"], result["created"])
+                config = load_project(root)
+                self.assertEqual(config["languages"], {"conversation": conversation, "materials": materials})
+                self.assertEqual(config["naming"]["language"], folders)
+                self.assertTrue(all((root / d).is_dir() for d in layout(folders)))
+                self.assertFalse((root / layout(conversation)[0]).exists())
+                self.assertFalse(config["sources"]["selected"])
+                self.assertIsNone(config["map"])
+                self.assertEqual(setup(root, conversation, apply=True, **options)["created"], [])
+                self.assertEqual(load_project(root), config)
+
     def test_preserve(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

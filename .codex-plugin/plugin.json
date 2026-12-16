@@ -1,6 +1,6 @@
 {
   "name": "asistente-docente",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "description": "Asistente docente / Teaching Assistant — Materiales y evaluación docente. Course materials, assignments, quizzes and Moodle feedback in English or Spanish.",
   "author": {
     "name": "Carlos J. Escudero"
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Asistente docente / Teaching Assistant",
     "shortDescription": "Docencia / Teaching tools",
-    "longDescription": "Organiza tu curso, crea materiales y prepara cuestionarios y comentarios para Moodle. Set up your course, explore your course map, design assignments, grade submissions and prepare printable quizzes with Moodle feedback. Work in English or Spanish and choose a different language for your handouts.",
+    "longDescription": "Organiza tu curso, revisa qué cambia en tus materiales y prepara actividades, cuestionarios y comentarios para Moodle. Set up your course, explore the course map, check what changed, design assignments, grade submissions and prepare printable quizzes with Moodle feedback. Work in English or Spanish and choose a different language for your handouts.",
     "developerName": "Carlos J. Escudero",
     "defaultPrompt": [
       "Set up my course.",

@@ -1,3 +1,12 @@
+# Coherencia del curso y ayuda visual de 0.23.0
+
+Comprobaciones locales del 16 de diciembre de 2026 con un curso sintético.
+
+- Las 544 pruebas de regresión pasaron con `RUN_PDF_TESTS=1`, incluidas las dos de PDF. Se probaron altas, cambios, traslados, ausencias, dependencias, protección de convocatorias y consultas sin escritura.
+- En una carpeta local con 1.000 documentos breves, la mediana de cinco ejecuciones de `coherence-check` sin cambios fue de 85 ms, incluido el arranque de Python. La salida ocupó 79 caracteres. Tras modificar un archivo, la vista previa avisó del cambio sin leer el contenido de los documentos. La confirmación calculó una sola huella. Los tiempos dependen del equipo y del almacenamiento.
+- Con `python tests/check_help_browser.py` se recorrieron los diez temas sin conexión en Chromium, en ambos idiomas, con cuatro anchos de pantalla y cinco opciones de campus. Se revisaron las capturas de escritorio y móvil y la impresión A4 de un recorrido de Canvas.
+- Las equivalencias para otros campus son orientaciones. Estas comprobaciones no incluyen instalaciones en cuentas de profesores ni importaciones en LMS reales.
+
 # Organización de materiales y catálogo
 
 Comprobaciones locales del 24 de noviembre de 2026 en macOS con Python 3.12.9 y Chrome.

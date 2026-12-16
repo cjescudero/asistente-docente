@@ -3,6 +3,9 @@
 Consulta la [guía visual de los procesos](ESQUEMAS-PROCESOS.md) para ver entradas,
 revisiones, resultados y controles de Moodle en cada recorrido.
 
+Cuando el profesor use otro campus, adaptar el recorrido con la [guía de otros LMS](OTROS-LMS.md).
+Explicar las equivalencias del proceso sin ofrecer el GIFT ni la hoja de Moodle como archivos compatibles.
+
 El profesor puede conversar sin conocer los nombres de las skills. El agente
 respeta el idioma del encargo. Si el docente pide inglés técnico claro o español
 conciso, la skill correspondiente redacta la prosa indicada dentro de esa misma
@@ -10,7 +13,9 @@ tarea. Conserva rigor, términos, citas y restricciones. [Idiomas y estilos](LAN
 
 ## Antes y después de trabajar con materiales
 
-Cuando el encargo dependa de los archivos actuales, el agente reconcilia las raíces o la unidad pertinente con `catalog-sync`. Reutiliza su resultado mientras esté vigente. Para orientación o consultas de solo lectura, comprueba el catálogo existente, la selección y las incidencias que afecten a la respuesta. Una conversación con adjuntos suficientes puede continuar sin inicializar el curso.
+Invocar [Proyecto docente, revisión de coherencia](../skills/proyecto-docente-revision-coherencia/SKILL.md) al primer uso del curso en cada sesión y antes de utilizar fuentes persistentes. El agente principal reúne los hallazgos de las skills implicadas y reutiliza comprobaciones vigentes. Aplicar el [procedimiento](COHERENCIA.md) sin trabajos en segundo plano. La ayuda y las consultas de solo lectura conservan los archivos intactos. Una conversación con adjuntos suficientes puede continuar sin inicializar el curso.
+
+Empezar por `coherence-check RUTA` sin opciones. Avisar siempre de los cambios y de qué se va a procesar. Advertir antes de una posible demora. Con escritura autorizada en gestión, usar `--sync` para conciliar datos técnicos. Acotar al material pertinente con `--scope`. Antes de corregir o preparar feedback, contrastar la [convocatoria](CONVOCATORIAS.md). Resolver las dudas relevantes con el docente. Evitar el uso de una fuente que se sabe desactualizada. Continuar con las partes independientes. Reservar `catalog-sync` para cuando también esté autorizado el mantenimiento de enlaces y vistas.
 
 Tras crear un material en el espacio de producción, registra el conjunto y sus dependencias en el catálogo. Si el profesor pide incorporarlo a la asignatura, verifica el destino, aplica el plan de consolidación y atiende las incorporaciones y dependencias señaladas en el mismo encargo. Pide permiso para actualizar las páginas pertinentes de una wiki existente, sus referencias y vistas si el encargo no lo incluye. Si el corpus acordado excluye el destino, informa antes de ampliarlo. Una wiki nueva requiere un encargo de creación. Los datos del espacio de entregas solo se usan en el lote correspondiente.
 

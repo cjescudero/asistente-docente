@@ -1,5 +1,21 @@
 # Historial
 
+## 0.23.0
+
+- La ayuda incorpora diagramas de flujo y una guía visual descargable con diez recorridos en español e inglés. Funciona sin conexión, se puede imprimir y permite copiar peticiones al chat.
+- La guía explica cómo adaptar la devolución de notas y comentarios y la recogida de respuestas de cuestionarios impresos en Canvas, Brightspace, Blackboard Learn Ultra y otros LMS. El intercambio implementado sigue siendo el de Moodle.
+- La nueva skill de revisión de coherencia detecta cambios al trabajar con el curso. El primer paso compara metadatos y devuelve un resumen breve. El asistente avisa de los cambios y de qué va a revisar. Si prevé una demora, lo indica antes de empezar. No hace falta programar tareas.
+- El asistente identifica las fuentes, páginas del mapa, actividades, rúbricas y preguntas que conviene contrastar. Permite conservar y verificar los documentos distribuidos en cada convocatoria. La revisión respeta las calificaciones y las ediciones del profesor.
+- La ayuda y la puesta en marcha distinguen tres formas de organizar los originales. Se puede elegir el idioma de las carpetas independientemente de la conversación y los materiales. Ambos README incluyen la cita de Zenodo.
+
+### English
+
+- Help includes flowcharts and a downloadable bilingual guide with ten workflows. It works offline, supports printing and lets you copy prompts into chat.
+- The guide explains how to adapt grade and feedback workflows and masked paper quizzes for Canvas, Brightspace, Blackboard Learn Ultra and other LMSs. The built-in exchange tools still target Moodle.
+- The new course consistency skill starts with a short metadata check during course use. The assistant tells you what changed and what it is checking, and warns you before work that may take a while. No scheduled tasks are needed.
+- The assistant traces changes to sources, course map pages, assignments, rubrics and questions. Teachers can preserve and verify the materials issued for each sitting. The review preserves existing grades and manual edits.
+- Help and setup offer three options for existing materials. Folder, conversation and material languages can be chosen independently. Both READMEs include Zenodo citation instructions.
+
 ## 0.22.0
 
 - Al iniciar o adaptar un curso, el asistente comprueba qué herramientas están disponibles para los materiales y tareas del profesor. Distingue entre herramientas ausentes, bloqueadas y pendientes de comprobación.

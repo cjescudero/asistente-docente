@@ -84,9 +84,25 @@ Un material puede recibir una clasificación directa, heredarla de su agrupació
 
 ## Elegir cómo organizar las carpetas
 
-Si el agente encuentra materiales al iniciar o adaptar el curso, te pregunta si prefieres dejarlos en su sitio o ver una propuesta basada en la estructura de carpetas del plugin. Puedes indicar tu preferencia en la petición inicial. Si eliges conservar, el agente reutiliza las rutas y añade solo las carpetas de trabajo acordadas que falten. También puedes pedir carpetas de categorías vacías para ordenar los materiales por tu cuenta.
+Puedes empezar en la carpeta que ya utilizas. Si contiene materiales y aún no has decidido cómo organizarlos, el asistente te ofrecerá estas opciones en orden de recomendación.
 
-Si eliges reorganizar, el agente te muestra qué conservaría y cada origen y destino, junto con las colisiones y dependencias que encuentre. Entonces puedes aprobar todos los traslados, aceptar solo una parte o cambiar algún destino. Por ejemplo, «Acepto los movimientos de Laboratorio, salvo los del tema 3». El agente aplica los pares concretos que hayas aprobado y revisa de nuevo cualquier operación afectada por cambios de identidad o contenido.
+1. **Organizar los originales dentro de Material docente.** El asistente revisa el contenido y propone agrupar los materiales por su función, manteniendo juntas las unidades relacionadas. Recomendamos esta opción para distinguir los originales de lo que generes con IA.
+2. **Mover los originales a Material docente sin reorganizarlos.** Las carpetas conservan sus nombres y todo su árbol interno. Los archivos docentes sueltos pasan directamente a Material docente.
+3. **Dejar todo donde está.** Se reutilizan las rutas actuales. Los materiales generados por IA tienen su propio espacio, aunque ver las nuevas carpetas junto a las originales en la raíz puede dificultar distinguirlas.
+
+Por ejemplo, si «Tema 1» contiene teoría, el destino de un documento podría ser el siguiente.
+
+| Opción | Ubicación de los apuntes |
+| --- | --- |
+| Organizar por contenido | `01-material-docente/teoria/Tema 1/apuntes.pdf` |
+| Mover el conjunto intacto | `01-material-docente/Tema 1/apuntes.pdf` |
+| Mantener la ubicación | `Tema 1/apuntes.pdf` |
+
+Elegir la primera o la segunda opción permite preparar la propuesta. El agente muestra los orígenes, destinos, colisiones y dependencias antes de mover nada. Puedes aprobar todos los traslados, aceptar solo una parte o cambiar algún destino. Si cambian las rutas propuestas, se pide confirmación de los cambios. Las entregas, los datos personales y la gestión quedan fuera de Material docente.
+
+**Si la carpeta está vacía**, puedes empezar ya. Cuando quieras, adjunta los materiales al chat uno a uno o en un ZIP si tu aplicación admite adjuntos. También puedes guardarlos en Material docente o indicar dónde están. Podrás crear el mapa cuando haya fuentes.
+
+**Elige los idiomas por separado.** Por ejemplo, «Háblame en español, usa la estructura de carpetas en inglés y redacta los apuntes en español». Los árboles [español](#propuesta-de-estructura-numerada-en-español) e [inglés](#portable-english-layout) se aplican a carpetas nuevas. Cambiar de idioma conserva las rutas existentes.
 
 Aplica la [separación por actividad](ACTIVIDADES.md#definición-planificación-y-evaluación) y revisa los avisos de edición y datos personales antes de consolidar.
 
@@ -102,6 +118,12 @@ Al crear el mapa, el asistente incorpora a `AGENTS.md` la consulta progresiva de
 
 Durante el mantenimiento autorizado se respeta el alcance acordado. El mapa y las entregas quedan fuera del corpus. Una fuente nueva seleccionada, incluida una consolidación, queda pendiente de lectura. Ante un cambio de contenido, el agente relee la versión afectada, los localizadores y las páginas que dependían de ella, revisa sus síntesis y vuelve a validar el mapa. Ante un traslado reconocido conserva la versión y repara enlaces. Para índices adicionales, cada fragmento debe apuntar al par `material_id` y `content_version`. Esta distribución gestiona la wiki, su lector y grafo. No incluye un motor vectorial.
 
+## Cambios realizados fuera del asistente
+
+Puedes continuar editando la asignatura desde tu ordenador habitual o desde otro equipo. Al retomar el trabajo, la [revisión de coherencia](COHERENCIA.md) contrasta los materiales disponibles con el inventario privado y avisa de las consecuencias pertinentes. No instala tareas programadas. Si trabajas con una carpeta sincronizada, espera a que se actualice antes de resolver una ausencia. Mantén juntos los materiales y los archivos de gestión del curso.
+
+Prueba «He cambiado la teoría del tema 3. Comprueba qué prácticas y preguntas debo revisar». Si la práctica ya se distribuyó, el asistente contrasta la [versión de la convocatoria](CONVOCATORIAS.md) antes de corregir. La comprobación no cambia notas ni sustituye los originales.
+
 ## Configuración y utilidades
 
 Los siguientes comandos son para el agente. El profesor puede pedir las operaciones en lenguaje natural. Ejecutarlos con el Python del plugin y rutas explícitas. Una inicialización mínima con selección aplazada se reconoce por el bloque del curso en `AGENTS.md`. Las asignaciones personalizadas y la selección se guardan en `Archivos de gestión del proyecto/proyecto-docente.json`. En cursos existentes se reutiliza también `Gestión del proyecto/` y se conserva la visibilidad elegida. Se admite una sola carpeta de gestión por curso, incluso oculta en Finder. En cursos anteriores los espacios pueden llamarse `01 Material docente`, `03 Material generado por IA`, `04 Entregas` y `05 Anotaciones durante el curso`. La selección explícita determina qué ramas alimentan el mapa. Organización, datos reservados, referencias y archivo se mantienen fuera de esa selección. Las rutas de configuración se interpretan desde la raíz del curso.
@@ -110,7 +132,8 @@ Los siguientes comandos son para el agente. El profesor puede pedir las operacio
 python scripts/docencia.py init-project "/ruta/curso" --dry-run
 python scripts/docencia.py init-project "/ruta/curso" --spaces espacios.json --include "Temas"
 python scripts/docencia.py check-project "/ruta/curso"
-python scripts/docencia.py catalog-sync "/ruta/curso"
+python scripts/docencia.py coherence-check "/ruta/curso"
+python scripts/docencia.py coherence-check "/ruta/curso" --sync
 python scripts/docencia.py catalog-show "/ruta/curso"
 python scripts/docencia.py catalog-classify "/ruta/curso" UUID "Práctica" --evidence "Guion de laboratorio confirmado por el docente"
 python scripts/docencia.py organize-plan "/ruta/curso" --mode moves --moves movimientos.json

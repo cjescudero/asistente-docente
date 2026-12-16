@@ -7,8 +7,9 @@ import os
 from pathlib import Path
 import stat
 import tempfile
+from contextlib import nullcontext
 
-from .catalog import read_catalog, refresh_stat, transaction
+from .catalog import read_catalog, refresh_stat, transaction, unreadable_entry
 from .knowledge import repair_markdown
 from .project import _safe_path, load_project
 from .spaces import under, corpus_policy
@@ -26,30 +27,50 @@ def _generated(path, config):
             and not (config.get("map") and under(path, config["map"])))
 
 
-def _candidates(root, config, records):
-    """Localizar salidas registradas y tres contratos concretos en sus unidades."""
+def _registers(root, folders):
+    """Discover the three live register names by metadata, never a frozen quiz."""
     frozen = set()
-    folders = {}
-    for mid, row in records.items():
-        path = row.get("path")
-        if not path or row["presence"] != "present" or row["origin"] != "ai" or not _generated(path, config):
-            continue
-        if row["kind"] == "folder" and _safe_path(root, path + "/_datos_internos").is_dir():
-            folders[mid] = path
+    internal = []
+    for path in folders:
+        if _safe_path(root, path + "/_datos_internos").is_dir():
+            internal.append(path)
             if _safe_path(root, path + "/_datos_internos/manifest.json").is_file():
                 frozen.add(path)
+    found = set()
+    for path in internal:
+        if not any(under(path, base) for base in frozen):
+            for name in REGISTERS:
+                location = path + "/_datos_internos/" + name
+                if _safe_path(root, location).is_file():
+                    found.add(location)
+    return found, frozen
+
+
+def _in_scope(path, scope):
+    return not scope or any(under(path, p) or under(p, path) for p in scope)
+
+
+def _candidates(root, config, records, *, scope=None, tracked=(), screen=None):
+    """Localizar salidas registradas y tres contratos concretos en sus unidades."""
+    eligible = {}
     for mid, row in records.items():
         path = row.get("path")
         if (not path or row["presence"] != "present" or row["origin"] != "ai"
-                or not _generated(path, config) or any(under(path, base) for base in frozen)):
+                or not _generated(path, config) or not _in_scope(path, scope) or screen and screen(path)):
+            continue
+        eligible[mid] = row
+    found, frozen = _registers(root, (row["path"] for row in eligible.values() if row["kind"] == "folder"))
+    for mid, row in eligible.items():
+        path = row["path"]
+        if any(under(path, base) for base in frozen):
             continue
         if row["kind"] == "file" and path.lower().endswith(".md"):
             yield mid, mid, "", path
-        if mid in folders:
+        if row["kind"] == "folder":
             for name in REGISTERS:
                 suffix = "_datos_internos/" + name
                 location = path + "/" + suffix
-                if _safe_path(root, location).is_file():
+                if location in found or mid + "/" + suffix in tracked:
                     yield mid + "/" + suffix, mid, suffix, location
 
 
@@ -84,13 +105,14 @@ class _Targets:
     def __init__(self, root, paths, records, previous, config, ambiguous):
         self.root, self.paths, self.records = root, paths, records
         self.previous, self.config, self.ambiguous = previous, config, ambiguous
-        self.refs, self.issues = {}, set()
+        self.refs, self.issues, self.restricted = {}, set(), set()
+        self.unresolved = False
 
     def get(self, path, default):
         if not path.is_relative_to(self.root):
             return default
         relative = path.relative_to(self.root).as_posix()
-        ref = self.previous.get(relative)
+        ref = self.previous.get(relative, {}).copy()
         if not ref:
             # Los registros internos de un banco se trasladan con la unidad a la que pertenecen.
             if "/_datos_internos/" in relative:
@@ -103,6 +125,10 @@ class _Targets:
                 return default
             mid = self.paths.get(base)
             if not mid:
+                # Never follow an unknown path in order to discover a dependency.
+                # It might name an excluded file or a private student submission.
+                if relative != "." and not (self.config.get("map") and under(relative, self.config["map"])):
+                    self.unresolved = True
                 return default
             ref = {"material_id": mid, "content_version": self.records[mid]["content_version"],
                    "suffix": suffix}
@@ -114,6 +140,7 @@ class _Targets:
                 under(dest, r) for r in config["spaces"]["sources"] + config["spaces"]["generated"])
                 or any(under(dest, r) for r in config["sources"]["exclude"] + config["spaces"]["submissions"])):
             self.issues.add(mid)
+            self.restricted.add(mid)
             self.refs[relative] = ref
             return default
         target = dest + ref["suffix"]
@@ -130,6 +157,7 @@ def _render(raw, path, previous_path, root, targets):
         return repair_markdown(text, previous_path.parent, path.parent, targets)
     data = json.loads(text.lstrip("\ufeff"))
     changed = False
+    verified, mismatched = set(), set()
     for entry, key, base in _fields(data, path.name, root, previous_path.parent):
         value = entry[key]
         if not isinstance(value, str) or os.path.isabs(value):
@@ -147,8 +175,19 @@ def _render(raw, path, previous_path, root, targets):
             ref = targets.refs.get(new.relative_to(root).as_posix())
             if ref:
                 ref["reviewed_hash"] = entry["sha256"]
-                if targets.records[ref["material_id"]].get("sha256") != entry["sha256"]:
-                    targets.issues.add(ref["material_id"])
+                mid = ref["material_id"]
+                row = targets.records[mid]
+                if row["presence"] != "present" or row.get("sha256") != entry["sha256"]:
+                    mismatched.add(mid)
+                else:
+                    # The teacher updated this explicit pin in the actual record.
+                    # A review decision alone cannot supersede a frozen digest.
+                    verified.add(mid)
+                    ref["content_version"] = row["content_version"]
+    targets.issues.difference_update(verified - targets.restricted)
+    targets.issues.update(mismatched)
+    if mismatched:
+        targets.unresolved = True
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n" if changed else text
 
 
@@ -212,14 +251,19 @@ def _stat(path):
     return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns
 
 
-def refresh_dependencies(root, changes=()):
-    """Reparar enlaces e informar de qué derivados requieren revisión de contenido."""
+def refresh_dependencies(root, changes=(), *, observe=None, scope=None, screen=None):
+    """Con una transacción de observación solo inventariar. Nunca reescribir derivados."""
     root = Path(root).resolve()
     config = load_project(root)
     config = {**config, "sources": corpus_policy(root, config)}
     report = {"repaired": [], "needs_review": [], "registered": 0}
-    with transaction(root) as tx:
-        _resume(tx, root, config)
+    if observe is not None:
+        report["pending_links"] = []
+    with (transaction(root) if observe is None else nullcontext(observe)) as tx:
+        if observe is None:
+            _resume(tx, root, config)
+        elif tx.data.get("dependency_write"):
+            raise ValueError("Reparación interrumpida / Pending link repair.")
         rows = tx.data["materials"]
         bindings = tx.data.setdefault("derived_documents", {})
         paths = {r["path"]: mid for mid, r in rows.items() if r.get("path") and r["presence"] == "present"}
@@ -231,12 +275,14 @@ def refresh_dependencies(root, changes=()):
             mid = item["material_id"]
             if before and mid in rows and rows[mid]["path"] != before:
                 hints.setdefault(before, set()).add(mid)
-        candidates = list(_candidates(root, config, rows))
+        candidates = list(_candidates(root, config, rows, scope=scope, screen=screen,
+                                      tracked=bindings if observe is not None else ()))
         if hints and any(key not in bindings for key, _, _, _ in candidates):
             # Persistir las correspondencias hasta vincular todos los documentos, también
             # en el primer uso, por si el proceso se interrumpe tras reparar solo uno.
             tx.data["dependency_moves"] = {name: sorted(ids) for name, ids in hints.items()}
-            tx.flush()
+            if observe is None:
+                tx.flush()
         for before, ids in hints.items():
             current = paths.get(before)
             if len(ids) != 1 or (current and current not in ids):
@@ -251,7 +297,10 @@ def refresh_dependencies(root, changes=()):
             old_path = previous.get("path") or (old_names.get(mid, rows[mid]["path"]) + ("/" + suffix if suffix else ""))
             refs = previous.get("refs", {})
             try:
-                if previous and previous["stat"] == list(_stat(path)) and old_path == relative:
+                if unreadable_entry(path.lstat()):
+                    raise ValueError("Documento inaccesible / Inaccessible document.")
+                if (previous and not previous.get("unresolved") and not previous.get("missing")
+                        and previous["stat"] == list(_stat(path)) and old_path == relative):
                     targets = _Targets(root, paths, rows, refs, config, ambiguous)
                     if all(targets.get(root / p, root / p) == root / p for p in refs):
                         issues = sorted(set(previous["issues"]) | targets.issues)
@@ -267,7 +316,17 @@ def refresh_dependencies(root, changes=()):
                 updated = output.encode("utf-8")
                 binding = {"path": relative, "refs": targets.refs, "issues": sorted(targets.issues),
                            "sha256": _hash(updated)}
+                if observe is not None and targets.unresolved:
+                    binding["unresolved"] = True
+                    report["needs_review"].append({"path": relative,
+                                                   "reason": "Referencia sin verificar / Unverified reference"})
                 if raw != updated:
+                    if observe is not None:
+                        # Mantener la base antigua hasta que se apruebe reparar los enlaces.
+                        report["pending_links"].append(relative)
+                        if targets.issues:
+                            report["needs_review"].append({"path": relative, "materials": sorted(targets.issues)})
+                        continue
                     tx.data["dependency_write"] = {"key": key, "path": relative, "text": output,
                                                    "binding": binding, "stat_before": stamp, "before": _hash(raw), "after": _hash(updated)}
                     tx.flush()
@@ -282,7 +341,11 @@ def refresh_dependencies(root, changes=()):
             except (ValueError, OSError, TypeError, KeyError) as exc:
                 if "dependency_write" in tx.data:
                     raise
+                if observe is not None and suffix and previous and isinstance(exc, FileNotFoundError):
+                    # Preserve the last known links until the record can be verified again.
+                    previous["missing"] = True
                 report["needs_review"].append({"path": relative, "reason": str(exc)})
-        tx.data.pop("dependency_moves", None)
+        if observe is None:
+            tx.data.pop("dependency_moves", None)
     report["status"] = "review" if report["needs_review"] else "ok"
     return report

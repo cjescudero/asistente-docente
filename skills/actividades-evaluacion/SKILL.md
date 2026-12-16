@@ -9,9 +9,13 @@ Follow the [language settings](../../docs/LANGUAGES.md) for this task. Example r
 
 Aplicar los criterios del profesor a evidencias de cada entrega. No deducir una política de evaluación ni una sanción a partir del estilo del texto o de una respuesta inesperada.
 
+Si el destino es [otro LMS](../../docs/OTROS-LMS.md#devolver-notas-y-comentarios), adaptar la explicación con la ayuda del proyecto. Contrastar la plantilla propia del campus y sus vías de comentarios privados. No presentar el CSV de Moodle como importable en otra plataforma.
+
 Si el docente pide expresamente [español conciso](../espanol-conciso-redaccion/SKILL.md) o [inglés técnico claro](../ingles-tecnico-claro-redaccion/SKILL.md), invocar la skill elegida y aplicarla al texto indicado dentro de este encargo. Una preferencia expresa para el curso rige en el idioma correspondiente.
 
 ## Contexto del proyecto
+
+Antes de corregir, invocar la [revisión de coherencia](../proyecto-docente-revision-coherencia/SKILL.md) y comprobar la [versión de la convocatoria](../../docs/CONVOCATORIAS.md). Evaluar desde cero con el enunciado y los criterios que regían en esa entrega. Si difieren de los actuales, usar la versión histórica verificada o consultar cuál se aplicó. No incluir entregas ni resultados en el catálogo, las síntesis o el informe de coherencia.
 
 Resolver las rutas desde los espacios asignados del curso. Los nombres de carpeta de los ejemplos corresponden a la configuración inicial. Si hay varias raíces posibles, reutilizar la decisión del encargo o preguntar por el destino. Consultar el catálogo por identidad y versión cuando el trabajo dependa de materiales persistentes.
 

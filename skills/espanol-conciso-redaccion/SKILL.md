@@ -17,6 +17,8 @@ En «crea la wiki en español simplificado», invoca también la skill del mapa.
 
 En “Write the worksheet in plain Spanish and explain your choices in English”, redacta la hoja con este estilo y responde al profesor en inglés. En un encargo bilingüe, aplica cada estilo únicamente a las partes para las que se haya pedido. Elegir un idioma para el curso solo establece el idioma.
 
+Si la redacción depende de materiales persistentes del curso, reutilizar la [revisión de coherencia](../proyecto-docente-revision-coherencia/SKILL.md) del encargo principal o invocarla para el alcance necesario. Proteger cifras, condiciones y ediciones manuales. Un texto aislado no necesita esta comprobación.
+
 ## Qué debe conseguir el texto
 
 - **Fidelidad.** Conserva condiciones, excepciones, cifras, unidades, términos técnicos y atribuciones. Respeta la diferencia entre obligación, permiso, recomendación e hipótesis. Mantén intactas las citas literales. Si hay una ambigüedad importante, localízala y solicita el dato que permitiría resolverla.

@@ -55,19 +55,21 @@ def layout(language):
     return paths + [management]
 
 
-def setup(root, language, *, apply=False):
+def setup(root, language, *, apply=False, layout_language=None, output_language=None):
     root = p._root(root)
-    paths = layout(language)
+    layout_language = layout_language or language
+    paths = layout(layout_language)
     if p.project_config_path(root) or p._implicit_v4(root):
         previous = p.load_project(root)
-        if previous.get("naming", {}).get("language") == language:
+        if previous.get("naming", {}).get("language") == layout_language:
             return {"status": "unchanged", "config": previous, "created": []}
         raise ValueError("Existing course / Curso existente")
     if root.exists() and any(item.name not in {"AGENTS.md", *p.IGNORED_FILENAMES} for item in root.iterdir()):
         raise ValueError("Expected an empty folder / Se requiere una carpeta vacía")
     roles = dict(zip(("sources", "generated", "submissions", "notes"), ([paths[i]] for i in (0, 2, 3, 4))))
     report = spaces.initialize(root, spaces=roles, notes=None, include=None, exclude=None,
-                               dry_run=not apply, adopt_v3=False, language=language, portable=True)
+                               dry_run=not apply, adopt_v3=False, language=language, portable=True,
+                               layout_language=layout_language, output_language=output_language)
     key = "created" if apply else "would_create"
     for path in paths:
         if path + "/" not in report[key]:
@@ -83,10 +85,14 @@ if __name__ == "__main__":
     target.add_argument("root", nargs="?")
     target.add_argument("--name")
     parser.add_argument("--language", choices=["en", "es"], default="es")
+    parser.add_argument("--layout-language", choices=["en", "es"], help="Language of new folders")
+    parser.add_argument("--output-language", choices=["en", "es"], help="Default language for course materials")
     parser.add_argument("--extension", default="")
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     if args.name is not None:
         print(portable_name(args.name, args.extension))
     else:
-        print(json.dumps(setup(args.root, args.language, apply=args.apply), ensure_ascii=False, indent=2))
+        report = setup(args.root, args.language, apply=args.apply,
+                       layout_language=args.layout_language, output_language=args.output_language)
+        print(json.dumps(report, ensure_ascii=False, indent=2))

@@ -15,6 +15,8 @@ Si el docente pide expresamente [español conciso](../espanol-conciso-redaccion/
 
 ## Contexto del proyecto
 
+Invocar la [revisión de coherencia](../proyecto-docente-revision-coherencia/SKILL.md) para crear o actualizar. Usar sus altas, cambios, traslados y páginas afectadas para delimitar el mantenimiento autorizado. Al terminar, comprobar de nuevo las dependencias y la cobertura tras el lint y el registro. Mostrar o regenerar vistas por sí solo conserva el contenido y no inicia una revisión general.
+
 Resolver las rutas desde los espacios asignados del curso. Los nombres de carpeta de los ejemplos corresponden a la configuración inicial. Si hay varias raíces posibles, reutilizar la decisión del encargo o preguntar por el destino. Consultar el catálogo por identidad y versión cuando el trabajo dependa de materiales persistentes.
 
 Aplicar el [contrato común del proyecto](../../docs/PROYECTO-DOCENTE.md) solo en

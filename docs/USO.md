@@ -1,6 +1,6 @@
 # Uso de Asistente docente
 
-El plugin reúne trece skills que comparten criterios de claridad y trazabilidad.
+El plugin reúne catorce skills que comparten criterios de claridad y trazabilidad.
 Se puede pedir directamente el resultado en lenguaje natural, sin conocer sus
 nombres. Para descubrir el siguiente paso, pregunta **«¿Qué puedo hacer ahora
 con mi asignatura?»**. La ficha del curso ayuda cuando hay decisiones docentes
@@ -10,6 +10,7 @@ relevantes; no es un trámite obligatorio para cada petición.
 | --- | --- |
 | Preparar el curso, elegir fuentes y conciliar sus instrucciones | [Proyecto docente: inicialización y adaptación](../skills/proyecto-docente-inicializacion-adaptacion/SKILL.md) |
 | Conocer opciones y entradas necesarias según el estado del curso | [Proyecto docente: ayuda](../skills/proyecto-docente-ayuda/SKILL.md) |
+| Comprobar qué materiales necesitan revisión tras un cambio | [Proyecto docente: revisión de coherencia](../skills/proyecto-docente-revision-coherencia/SKILL.md) |
 | Organizar carpetas elegidas y establecer el mapa como entrada del proyecto | [Mapa docente: creación y visualización](../skills/mapa-docente-creacion-visualizacion/SKILL.md) |
 | Localizar evidencia en el mapa sin modificarlo | [Mapa docente: consulta](../skills/mapa-docente-consulta/SKILL.md) |
 | Generar o regenerar el lector HTML de la wiki y su grafo | [Mapa docente: creación y visualización](../skills/mapa-docente-creacion-visualizacion/SKILL.md) |
@@ -66,6 +67,7 @@ archivos necesarios:
 | --- | --- |
 | Materiales elegidos, sin mapa | «Crea el mapa docente de las fuentes seleccionadas». |
 | Mapa disponible | «Localiza los materiales sobre este tema» o «Muéstrame el mapa». |
+| Cambios en los originales | «He actualizado el tema 3. Comprueba qué prácticas y preguntas debo revisar». |
 | Materiales para diseñar una actividad | «Ayúdame a preparar un taller sobre estas fuentes y su rúbrica». |
 | Materiales o actividad ya definidos | «Crea un banco de preguntas asociado a estos apuntes y a esta actividad». |
 | Bancos disponibles | «Prepara tres modelos de evaluación de estos temas y prácticas». |
@@ -78,6 +80,26 @@ adjuntos suficientes aunque el curso todavía no tenga mapa.
 
 Como apoyo puedes pedir apuntes para estudiantes, infografías o diapositivas
 visuales individuales.
+
+## Revisar los cambios del curso
+
+Puedes editar los documentos con tus herramientas habituales. Cuando vuelvas
+a trabajar con el curso, el agente comprueba los cambios en las carpetas
+acordadas. Te avisa de los cambios y de lo que está revisando. Si prevé una demora,
+te lo comunica antes de empezar. Profundiza solo en lo necesario. Si detecta una
+discrepancia que afecta al encargo, explica la evidencia y qué decisión hace falta.
+Puedes preguntar **«¿Qué tengo pendiente de revisar?»** para consultar el resto.
+
+Por ejemplo, si modificas una rúbrica, pide **«Comprueba qué versión correspondía
+a la convocatoria de junio de la práctica 2»**. El agente contrasta la versión
+conservada con la actual. Si falta, te pide la evidencia necesaria antes de aplicar
+los criterios. La revisión conserva las calificaciones y los cuestionarios ya
+utilizados. Consulta la [guía de coherencia del proyecto](COHERENCIA.md).
+
+Para aprender un proceso, pide **«Enséñame con un diagrama cómo pasar de una
+práctica a sus calificaciones»**. También puedes abrir la [guía visual](ayuda-visual.html)
+en tu navegador y elegir tu campus. Si utilizas [otro LMS](OTROS-LMS.md),
+indícalo al asistente para adaptar los pasos.
 
 ## Trabajar con un curso
 

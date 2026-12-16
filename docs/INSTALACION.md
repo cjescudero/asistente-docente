@@ -56,7 +56,8 @@ los conoces. El asistente sigue estos pasos.
 
 - Pregunta solo por el contexto, las carpetas, los tipos de material y las
   exclusiones que falten; permite dejar la selección pendiente.
-- Prepara los espacios **Material de la asignatura**, **Material generado por IA** y **Entregas**. Si ya tienes carpetas, puedes asignar las tuyas y seguir trabajando con ellas.
+- Si ya tienes materiales, te ofrece [organizarlos por contenido, moverlos juntos sin reorganizarlos o dejarlos en su sitio](PROYECTO-DOCENTE.md#elegir-cómo-organizar-las-carpetas). Si empiezas sin materiales, puedes aportarlos después en el chat, por separado o en un ZIP, o guardarlos en la carpeta del curso.
+- Puedes elegir la estructura de carpetas en español o en inglés independientemente del idioma de conversación y del de los materiales.
 - Conserva las instrucciones del profesor en `AGENTS.md`, consulta los conflictos y pide aprobación antes de trasladar originales.
 - [Revisa las herramientas disponibles](#comprobación-de-herramientas-al-iniciar) antes de escribir en la carpeta. Si el curso necesita un catálogo o una selección persistente, prepara **Gestión del proyecto**.
 - Recomienda crear el mapa. Puedes encargarlo cuando hayas elegido las carpetas que le servirán de fuente.
@@ -327,6 +328,14 @@ Verifica la versión instalada y prueba primero con el
 [curso sintético](../examples/curso-v4/README.md). Las actualizaciones del
 plugin no migran automáticamente los materiales ni las instrucciones del curso.
 Desinstalarlo no elimina esos archivos, que viven fuera de su instalación.
+
+Si ya tenías un curso, puedes pedir **«Revisa las instrucciones de mi proyecto
+para incorporar la comprobación de coherencia y conserva mis reglas»**. El
+agente te consultará si encuentra conflictos. Para probarlo, cambia un dato en
+una fuente del curso sintético y pregunta en una sesión nueva qué materiales
+dependen de ese dato. La [revisión de coherencia](COHERENCIA.md) se realiza
+durante el uso del proyecto. No necesitas instalar un servicio de vigilancia
+ni configurar tareas en cada equipo.
 
 La documentación de los procedimientos se contrastó el **20 de octubre de 2026**
 con las fuentes oficiales enlazadas. Esa revisión y la validación de manifiestos

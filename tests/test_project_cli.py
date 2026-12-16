@@ -55,6 +55,30 @@ class ProjectCliTests(unittest.TestCase):
         self.assertIn("francés", proposal["proposed_content"])
         self.assertIn("conflictos", proposal["reason"])
 
+    def test_existing_tree_with_independent_folder_language(self):
+        source = self.course / "Mis temas" / "Tema 1.md"
+        source.parent.mkdir(parents=True)
+        source.write_text("Original", encoding="utf-8")
+        assignments = self.base / "spaces.json"
+        assignments.write_text(json.dumps({
+            "sources": ["Mis temas"], "generated": ["03-ai-generated-materials"],
+            "submissions": ["04-assessments"],
+        }), encoding="utf-8")
+        args = ("init-project", self.course, "--portable", "--spaces", assignments,
+                "--language", "es", "--output-language", "en", "--layout-language")
+        created = self.run_cli(*args, "en")
+        self.assertEqual(created.returncode, 0, created.stderr)
+        stored = self.course / "project-management/proyecto-docente.json"
+        config = json.loads(stored.read_bytes())
+        self.assertEqual(config["languages"], {"conversation": "es", "materials": "en"})
+        self.assertEqual(config["naming"]["language"], "en")
+        self.assertTrue((self.course / "04-assessments/labs/grading").is_dir())
+        self.assertIn("Instrucciones del proyecto docente", (self.course / "AGENTS.md").read_text(encoding="utf-8"))
+        self.assertEqual(self.run_cli(*args, "es").returncode, 1)
+        self.assertEqual(json.loads(stored.read_bytes()), config)
+        self.assertFalse((self.course / "gestion-del-proyecto").exists())
+        self.assertEqual(source.read_text(encoding="utf-8"), "Original")
+
     def test_portable_adaptation_preserves_material_and_prepares_assessments(self):
         examples = (
             ("es", "03-material-generado-ia", "04-evaluaciones", "practicas/correcciones", "gestion-del-proyecto"),

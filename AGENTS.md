@@ -2,7 +2,7 @@
 
 ## Alcance
 
-Este proyecto contiene trece skills docentes y utilidades portables para ChatGPT
+Este proyecto contiene catorce skills docentes y utilidades portables para ChatGPT
 Work, Codex, Claude Cowork, Claude Code y OpenCode. Por decisión explícita del usuario, carpeta, identificador
 y paquetes se llaman `asistente-docente`, sin prefijo `plugin-`. Las skills
 usan nombres sin prefijo `skill-` y se agrupan por categoría. La organización
@@ -69,6 +69,7 @@ vigente se documenta en `docs/PROYECTO-DOCENTE.md`.
 
 - Aplicar el contrato de espacios asignables de `docs/PROYECTO-DOCENTE.md`. Respetar el árbol del profesor y crear la carpeta de gestión al iniciar un curso nuevo y guardar la configuración y el catálogo cuando hagan falta. Separar identidad, ubicación, versión, origen, clasificación y consolidación. Clasificar por agrupaciones lógicas con prioridad a confirmaciones.
 - Serializar los cambios en el catálogo y conservar el historial y la recuperación de operaciones. Los traslados y consolidaciones requieren operaciones concretas aceptadas. Preservar originales, unidades docentes y snapshots. Reconciliar sin releer contenido inalterado y actualizar únicamente dependencias afectadas.
+- Integrar `proyecto-docente-revision-coherencia` en los flujos que usan materiales persistentes y en el AGENTS.md generado en ambos idiomas. Seguir [la guía de coherencia](docs/COHERENCIA.md). Comenzar por metadatos y una respuesta acotada. Avisar de los cambios y su procesamiento y advertir antes de una posible demora. Mantener las consultas sin escritura y preservar las versiones distribuidas por convocatoria.
 - La skill del mapa distingue crear/actualizar, regenerar vistas y mostrar vistas
   existentes. Regenerar vistas conserva páginas y metadatos; mostrar no regenera.
   Mantener la consulta separada y de solo lectura.

@@ -49,7 +49,7 @@ las demás reglas aplicables a este proyecto.
 
 ### Revisión de cobertura
 
-En la primera consulta docente de cada semana de uso y cuando haya indicios de cambios, comprobar la cobertura en solo lectura tras abrir `index.md`. Usar la fecha de la última revisión conocida en el contexto o en `log.md`. Si se desconoce, comprobar ahora. No programar tareas ni escribir registros durante una consulta.
+Reutilizar la comprobación vigente de `proyecto-docente-revision-coherencia` si cubre este alcance. En la primera consulta docente de cada semana de uso y cuando haya indicios de cambios, comprobar la cobertura en solo lectura tras abrir `index.md`. Usar la fecha de la última revisión conocida en el contexto o en `log.md`. Si se desconoce, comprobar ahora. No programar tareas ni escribir registros durante una consulta.
 
 - Comparar las rutas y metadatos actuales del material docente con la selección, el catálogo y `_datos_internos/fuentes.json` (o el registro existente). Resolver cada ruta desde su raíz. Respetar exclusiones y privacidad incluso al seguir enlaces. Distinguir lo excluido de lo pendiente. No abrir todos los originales ni ejecutar `catalog-sync` durante la comprobación.
 - Localizar altas, cambios de versión, traslados, ausencias, fuentes sin página enlazada desde el índice y lecturas pendientes, parciales o fallidas. Si falta acceso o evidencia, indicar qué no se pudo comprobar. No presentar el inventario como cobertura completa.

@@ -36,6 +36,22 @@ def main(argv=None):
     project.add_argument("--adopt-v3", action="store_true", help="Aplicar una adopción previamente aceptada")
     from docencia.catalog_cli import add_commands, dispatch, read_json
     add_commands(commands)
+    consistency = commands.add_parser("coherence-check", help="Vista rápida de cambios / Quick metadata check")
+    consistency.add_argument("root", type=Path)
+    consistency.add_argument("--scope", action="append", help="Ruta relativa / Course-relative path")
+    consistency.add_argument("--details", action="store_true", help="Verificar archivos y mostrar el detalle / Verify files and show full evidence")
+    consistency.add_argument("--sync", action="store_true", help="Update private inventory only (default: read-only)")
+    reviews = commands.add_parser("coherence-record", help="Registrar revisiones / Save reviewed evidence")
+    reviews.add_argument("root", type=Path)
+    reviews.add_argument("--input", type=Path, required=True)
+    for action, label in (("freeze", "Preservar una convocatoria / Preserve issued materials"),
+                          ("compare", "Verificar una convocatoria / Verify issued materials")):
+        sitting = commands.add_parser("coherence-" + action, help=label)
+        sitting.add_argument("root", type=Path)
+        sitting.add_argument("--assessment", required=True)
+        sitting.add_argument("--sitting", required=True)
+        if action == "freeze":
+            sitting.add_argument("--files", type=Path, required=True)
     check = commands.add_parser("check-project", help="Diagnosticar estructura y entradas sin modificarlas")
     check.add_argument("root", type=Path)
     migration = commands.add_parser("plan-migration", help="Previsualizar movimientos y enlaces; nunca mover")
@@ -103,6 +119,8 @@ def main(argv=None):
     for command in (project, check, register, bank, catalog, questionnaire, feedback, grades, markdown):
         command.add_argument("--language", choices=("en", "es"),
                              help="Language for this operation (course conversation language during setup)")
+    project.add_argument("--layout-language", choices=("en", "es"),
+                         help="Language of new portable folders, independent of the conversation")
     project.add_argument("--output-language", choices=("en", "es"),
                          help="Save a default language for course materials")
     args = parser.parse_args(argv)
@@ -126,8 +144,28 @@ def main(argv=None):
                                        spaces=read_json(args.spaces) if args.spaces else None, notes=args.notes,
                                        adopt_v3=args.adopt_v3, include=[] if args.no_sources else args.include,
                                        exclude=[] if args.no_exclusions else args.exclude, dry_run=args.dry_run,
-                                       portable=args.portable, wiki_mode=args.wiki_mode)
+                                       portable=args.portable, wiki_mode=args.wiki_mode, layout_language=args.layout_language)
             status = 2 if result["status"] == "pending_approval" else 0
+        elif args.command.startswith("coherence-"):
+            from docencia import coherence, coherence_preview, course_baselines
+            from docencia.project import _unique_json
+            if args.command == "coherence-check":
+                if args.sync or args.details:
+                    result = coherence.check(args.root, scope=args.scope, details=args.details, sync=args.sync)
+                    if not args.details:
+                        result = coherence_preview.summary(result)
+                else:
+                    result = coherence_preview.preview(args.root, scope=args.scope)
+            elif args.command == "coherence-record":
+                report = json.loads(args.input.read_text(encoding="utf-8-sig"), object_pairs_hook=_unique_json)
+                result = coherence.record(args.root, report)
+            elif args.command == "coherence-freeze":
+                files = json.loads(args.files.read_text(encoding="utf-8-sig"), object_pairs_hook=_unique_json)
+                result = course_baselines.capture(args.root, assessment=args.assessment,
+                                                  sitting=args.sitting, files=files)
+            else:
+                result = course_baselines.check(args.root, assessment=args.assessment, sitting=args.sitting)
+            status = 2 if result["status"] in {"review", "missing", "blocked"} else 0
         elif args.command.startswith(("catalog-", "organize-")):
             result = dispatch(args)
             status = 2 if isinstance(result, dict) and result.get("status") == "needs_review" else 0
@@ -211,7 +249,10 @@ def main(argv=None):
                     status = 1
                 elif result["project"]["status"] != "ok" and status == 0:
                     status = 2
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+        if args.command == "coherence-check" and not args.details:
+            print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
+        else:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
         return status
     except KeyError as exc:
         print(json.dumps({"status": "error", "message": f"Identificador o campo desconocido: {exc}."}, ensure_ascii=False), file=sys.stderr)

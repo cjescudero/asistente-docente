@@ -1,20 +1,35 @@
 # Asistente docente / Teaching Assistant
 
-[![Permanent Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23454378.svg)](https://doi.org/10.5281/zenodo.23454378)
+[![Permanent Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23454378.svg)](https://doi.org/10.5281/zenodo.23454378) · [How to cite the plugin](#how-to-cite-the-plugin)
 
 [Portable setup and migration](docs/PORTABLE.md)
 
 English · [Español](README.md)
 
+[Download the interactive guide](https://github.com/cjescudero/asistente-docente/releases/latest/download/ayuda-visual.html)
+and open it in a browser. Choose **EN**, a task and your learning platform.
+You can also ask “Show me a flowchart for returning grades in my LMS.”
+The [platform guide](docs/OTROS-LMS.md) explains alternatives to the Moodle workflow.
+
 Turn course materials into a linked course wiki, assignments, study notes, printable quizzes and individual Moodle feedback. Bring your existing course folder. You choose the sources, the language of the materials and which files students receive.
 
-**Adapting the assistant for a study?** The [researcher guide](docs/RESEARCHER-GUIDE.md) maps all thirteen skills to their source files and shows how to test a change on a synthetic course.
+**Adapting the assistant for a study?** The [researcher guide](docs/RESEARCHER-GUIDE.md) maps all fourteen skills to their source files and shows how to test a change on a synthetic course.
 
 ## Install and start
 
 1. **Install in your teaching environment.** Choose your route from the table below. The GitHub marketplace address is `https://github.com/cjescudero/asistente-docente`. The plugin identifier is `asistente-docente`.
 2. **Open your course folder** and give the agent access. A locally available OneDrive or SharePoint folder also works. If your host does not automatically read project instructions, ask it to read the course's `AGENTS.md`.
-3. Say **“Set up my course.”** The assistant checks the tools available for your course, explains what is missing and offers to install it with your permission where possible. If it cannot install a tool, it guides you step by step on Windows, macOS or Linux. You can defer optional tools. For a new English course the agent proposes **Course materials**, **AI-generated materials** and **Student submissions**. You can assign your existing folders and keep the original files in place. Choose which sources the course map may use. Ask **“What can I do next?”** at any point.
+3. Say **“Set up my course.”** The assistant checks the tools available for your course, explains what is missing and offers to install it with your permission where possible. If it cannot install a tool, it guides you step by step on Windows, macOS or Linux. You can defer optional tools. Ask **“What can I do next?”** at any point.
+
+If your folder already contains teaching materials, the assistant offers three options in order of recommendation.
+
+1. Organise the originals by content under **Teaching materials** to distinguish them from AI-generated work.
+2. Move them under **Teaching materials** with all names and subfolders intact.
+3. Leave them in place. The new folders will sit alongside your originals, which may make them harder to tell apart.
+
+You review and approve the exact paths before anything moves. If you start with an empty folder, add materials later, one at a time, in a ZIP or directly in the folder. When ready, ask **“Build my course map.”**
+
+You can choose the conversation, folder and material languages separately. Try **“Talk to me in English, use Spanish folder names and write my handouts in English.”** See the [English folder layout](docs/PROYECTO-DOCENTE.md#portable-english-layout).
 
 | Environment | How to install |
 | --- | --- |
@@ -33,12 +48,15 @@ Try the [bilingual sample course](examples/bilingual-course/README.md). An Engli
 | Ask the agent | What to expect |
 | --- | --- |
 | “Build my course map in English.” | Linked explanatory pages, source references, an offline HTML reader and a concept graph. Ask “What does the map say about measurement?” to consult it. |
+| “I updated the slides. Which assignments and quiz questions might be affected?” | A review of affected materials and map pages. The assistant explains what it verified, what still needs checking and which decisions are yours. |
 | “Design a measurement activity and a rubric.” | A dialogue about outcomes, evidence and resources, followed by a student brief and templates. The detailed rubric and marking guide are for the teacher. |
 | “Grade these submissions using the rubric.” | Evidence-based feedback and a copy of your Moodle grading CSV with the approved grades and comments. For a cumulative gradebook supply the submissions, the current XLSX template (headers only) and a separate official roster. Each assignment has one current folder. Regrading starts from scratch. Offline worksheets still use CSV. |
 | “Create a question bank from this unit.” | Questions linked to the source, with variants, suggested coverage and an editable GIFT bank. |
 | “Prepare four printable quiz forms.” | Student forms, separate answer keys, masked Moodle GIFT files and a frozen manifest. Review and print the PDFs. Import the GIFT categories into Moodle, select the corresponding form and disable question and answer shuffling. |
 | “Give my students feedback on this quiz.” | Supply the frozen manifest, Moodle's question-level results and the target gradebook/profile. Review the feedback CSV and check the original grades before and after import. |
 | “Prepare study notes” or “Create a visual slide.” | Source-based notes or a single educational visual. If image generation is unavailable, the agent provides the design and prompt. |
+
+**Keep using your usual editor.** The assistant first checks file metadata in the agreed folders when you work with the course in a new session. It tells you what changed and what it is checking, and warns you before work that may take a while. It examines only the sources needed for your task. You do not need to schedule anything on your devices. The [consistency review](docs/COHERENCIA.md) preserves previously distributed assessments and existing grades.
 
 For quiz setup and feedback, ask **“Guide me through Moodle one step at a time.”** You perform each step in Moodle. The assistant explains what to select and waits for you to confirm what you see. Use one hidden quiz per form. Sort by question name, check every position and answer against the printout, and make the quiz available only when everything matches. When importing comments, map the original grade as well as the feedback to the same quiz.
 
@@ -47,3 +65,25 @@ You can say **“Speak to me in English and write the student handout in Spanish
 To request a particular writing style, name it alongside the task. Try **“Design a lab activity and write the student instructions in plain technical English”** or **“Build the course wiki in plain Spanish.”** The English style draws on ASD-STE100 and adapts to your readers and subject. Both styles are optional. [Language and style choices](docs/LANGUAGES.md).
 
 PDF export uses Python, Playwright and Chromium. For assistance, ask **“Check whether I can generate PDFs on this computer.”** If PDF generation is unavailable, you can review the editable source and HTML. Folder names describe the intended audience. Check actual file-sharing permissions before distributing student materials.
+
+## How to cite the plugin
+
+Use the permanent Zenodo DOI to cite the project as a whole.
+
+> Escudero, C. J. (2026). *Asistente docente / Teaching Assistant* [Software]. Zenodo. [https://doi.org/10.5281/zenodo.23454378](https://doi.org/10.5281/zenodo.23454378)
+
+If your study depends on a specific release, open [the Zenodo record](https://doi.org/10.5281/zenodo.23454378), select the version you used and copy its citation, including the publication year, version number and release DOI. This lets others retrieve the same code.
+
+**BibTeX for the project**
+
+```bibtex
+@misc{escudero2026asistente,
+  author    = {Escudero, Carlos J.},
+  title     = {{Asistente docente / Teaching Assistant}},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Software},
+  doi       = {10.5281/zenodo.23454378},
+  url       = {https://doi.org/10.5281/zenodo.23454378}
+}
+```

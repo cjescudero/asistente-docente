@@ -342,7 +342,9 @@ def instructions(config):
                      "Respetar las excepciones para cada encargo y citar los títulos y localizadores originales.")
     lines.extend(["", """Respetar las carpetas y las decisiones del docente. Consultar en la carpeta de gestión del proyecto la selección de fuentes, el catálogo y las incidencias cuando existan. Clasificar unidades lógicas con IDs estables, conservar las agrupaciones y dar prioridad a las confirmaciones del docente. Mantener separados ubicación, procedencia, acceso y estado.
 
-Para reorganizar el curso o mover o renombrar un original, invocar `proyecto-docente-inicializacion-adaptacion`. Mostrar cada origen y destino exactos y esperar la confirmación explícita del docente en un turno posterior, incluso si la petición inicial ya indica ambas rutas. Aplicar solo los traslados confirmados. Promover material generado a referencia oficial únicamente por decisión expresa. Comprobar identidades y versiones al comenzar un trabajo que dependa del inventario. Reparar enlaces tras un movimiento y actualizar solo los contenidos derivados afectados por cambios de fuente.
+Para reorganizar el curso o mover o renombrar un original, invocar `proyecto-docente-inicializacion-adaptacion`. Mostrar cada origen y destino exactos y esperar la confirmación explícita del docente en un turno posterior, incluso si la petición inicial ya indica ambas rutas. Aplicar solo los traslados confirmados. Promover material generado a referencia oficial únicamente por decisión expresa.
+
+Al primer trabajo de cada sesión con el curso, invocar `proyecto-docente-revision-coherencia`. Comparar primero solo metadatos. Avisar siempre de los cambios detectados y de qué se va a procesar. Advertir antes de una posible demora. Acotar la revisión a las dependencias necesarias, reutilizar comprobaciones y registrar resultados al terminar. Sin tareas programadas ni inventarios completos en la conversación. Mantener la ayuda y las consultas en solo lectura. Comprobar la cobertura del mapa al primer uso semanal y ante cambios, pedir permiso para actualizarlo y ofrecer una revisión general mensual. Proteger ediciones manuales, notas y modelos utilizados. Verificar la versión distribuida de cada convocatoria antes de evaluar y suspender solo el uso afectado por una duda relevante.
 
 Conservar el mismo identificador de actividad en la definición reutilizable, la planificación reservada del curso (asignaciones, fechas y orden) y la evaluación (evidencias y resultados). Excluir planificación y evaluación del catálogo y del mapa. Revisar los datos personales antes de consolidar.
 
@@ -375,7 +377,9 @@ def _english_instructions(config):
                   "Keep original source titles and locators when citing material in another language.",
                   "", """Respect the teacher's folders and decisions. Consult the selected sources, catalogue and incidents in the project management folder when needed. Classify logical units with stable IDs. Preserve groupings and give priority to the teacher's confirmations. Track location, origin, access and status separately.
 
-Invoke `proyecto-docente-inicializacion-adaptacion` to reorganise the course or move or rename an original. Show the exact source and destination for each move and wait for the teacher's explicit confirmation in a later turn, even if the first request gives both paths. Apply only the confirmed moves. Promote generated content to course materials only on explicit request. Check identities and versions before inventory-dependent work. Repair links after a move and update only outputs affected by a source change.
+Invoke `proyecto-docente-inicializacion-adaptacion` to reorganise the course or move or rename an original. Show the exact source and destination for each move and wait for the teacher's explicit confirmation in a later turn, even if the first request gives both paths. Apply only the confirmed moves. Promote generated content to course materials only on explicit request.
+
+Invoke `proyecto-docente-revision-coherencia` on first course use each session. Check metadata first. Always tell the teacher what changed and what you are checking. Warn before a likely delay. Reuse checks, inspect only relevant dependencies and record results afterwards. Avoid scheduled jobs and full inventories in chat. Keep help and queries read-only. Check map coverage on first weekly use and on changes. Ask before updating it and offer a monthly course review. Protect manual edits, grades and previously used forms. Verify the materials issued for each sitting before marking. Pause only the affected work if evidence is uncertain.
 
 Use the same activity ID for the reusable brief, private course planning (allocations, dates and order) and assessment (evidence and results). Keep planning and assessment out of the catalogue and map. Review personal data before promotion.
 
@@ -422,17 +426,24 @@ def _pending(root, reason, **detail):
             "wiki_created": False, "warnings": []}
 
 
-def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, language=None, output_language=None, portable=False, wiki_mode=None):
+def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, language=None,
+               output_language=None, portable=False, wiki_mode=None, layout_language=None):
     root = p._root(root)
     control = p.project_config_path(root)
     previous = p.load_project(root) if control or p._implicit_v4(root) else None
     v3 = previous is not None and previous["structure"] == "curso-v3"
     config = copy.deepcopy(previous) if previous else defaults(language)
+    if layout_language is not None:
+        p.supported_language(layout_language)
+        if not portable:
+            raise ValueError("--layout-language requires --portable / El idioma de carpetas requiere --portable.")
+        if previous and previous.get("naming", {}).get("language") != layout_language:
+            raise ValueError("Layout change requires migration / Cambiar el idioma de las carpetas requiere una migración.")
     if portable:
         if previous is not None and not previous.get("naming"):
             raise ValueError("Use the existing course settings or agree a migration / Conserva la configuración existente o acuerda una migración.")
         if previous is None:
-            config["naming"] = {"language": language or "es", "charset": "ascii",
+            config["naming"] = {"language": layout_language or language or "es", "charset": "ascii",
                                 "style": "kebab-case", "numbered_roots": True}
     if v3:
         config = _adoption(previous)

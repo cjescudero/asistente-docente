@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Guía visual · Asistente docente</title>
+<style>
+:root{--ink:#153935;--paper:#f8f6f0;--line:#c8d1c8;--green:#006451;--rail:#54736c;--orange:#aa4022;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.43 'Avenir Next','Segoe UI',Helvetica,sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+button{background:none;border:0}
+button:hover,a:hover{color:var(--green)}
+:focus-visible{outline:3px solid #c3491b;outline-offset:3px}
+svg{display:block;flex-shrink:0}
+.bar{background:var(--ink);color:#fffefa}
+.wrap{width:min(1360px,100%);margin:auto;padding-inline:clamp(20px,4vw,62px)}
+.topline,.brand,.controls,.language,.print,.prompt,.label,.control,.foot,.turn,.navlink,.choice{display:flex;align-items:center}
+.topline,.foot{justify-content:space-between}
+.topline{min-height:74px;gap:12px}
+.brand{font-size:23px;letter-spacing:-.7px;font-weight:650;gap:13px}
+.brand svg{color:#f4c664}
+.brand span+span{font:italic 20px Georgia,serif;color:#b1d5c9;border-left:1px solid #628881;padding-left:17px;margin-left:3px}
+.controls{gap:20px;font-size:14px}
+.language{border:1px solid #628881;border-radius:6px;padding:3px;gap:2px}
+.language button{font:600 13px var(--mono);padding:5px 8px;border-radius:3px}
+.language [aria-pressed=true]{color:var(--ink);background:#fffaf0}
+.print{gap:8px;color:#fffcf6}
+.bar button:hover{color:#ffc86b}
+.bar [aria-pressed=true]:hover{color:var(--ink)}
+.shell{display:grid;grid-template-columns:clamp(211px,20vw,255px) minmax(0,1fr);gap:clamp(30px,4vw,62px);padding-block:34px 26px}
+.eyebrow,.label,.mini,.tag{font:600 12px/1.25 var(--mono);letter-spacing:1.15px;text-transform:uppercase}
+.eyebrow,.mini{color:#49655e}
+nav{border-right:1px solid var(--line);padding-right:clamp(14px,1.8vw,26px)}
+nav .eyebrow{display:block;margin:4px 0 19px}
+.navlink{gap:12px;font-size:15px;line-height:1.33;border-radius:7px;padding:12px 10px 12px 12px;margin:3px 0;font-weight:550}
+.navlink .num{font:13px var(--mono);color:#54756b}
+.navlink:hover{background:#e8ede8}
+.navlink[aria-current=page]{background:#d1e9de;color:#074f44;font-weight:700;box-shadow:inset 4px 0 var(--green)}
+.navlink[aria-current=page] .num{color:var(--green)}
+.navlink:nth-child(4),.navlink:nth-child(6),.navlink:nth-child(10){margin-top:17px}
+.aside-note{border-top:1px solid var(--line);padding:18px 4px 0;margin-top:24px;color:#466058;font-size:13px;line-height:1.6}
+main{min-width:0}
+.control{justify-content:space-between;gap:12px;min-height:29px;flex-wrap:wrap}
+.control .eyebrow{color:var(--green);font-weight:bold}
+h1{font:500 clamp(31px,3vw,43px)/1.13 Georgia,'Times New Roman',serif;letter-spacing:-1.3px;margin:10px 0 9px;text-wrap:balance}
+.lead{margin:0;color:#425c52;max-width:79ch;font-size:16px}
+select{appearance:auto;max-width:100%;padding:5px 9px;background:#fff;border:1px solid #9db2a8;border-radius:5px;font-weight:600;font-size:14px}
+label{color:#385349;font-size:14px;font-weight:600}
+.campus label{margin-right:7px}
+.compact{display:none}
+.sheet{margin-top:21px;padding:22px;border-radius:13px;border:1px solid #c9d5ce;background-color:#f0f3ed;background-image:radial-gradient(#91a79b55 .85px,transparent 1px);background-size:15px 15px}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.step,.outcome{position:relative;border:1px solid #aebfb4;background:#fffffffa;padding:14px 16px;border-radius:8px;box-shadow:0 2px 0 #284e3d15}
+.step p,.outcome p{margin:6px 0 0;line-height:1.4;font-weight:550;overflow-wrap:anywhere}
+.label{gap:8px;color:#385d53;letter-spacing:.8px}
+.step svg{color:var(--green)}
+.step[data-role=ai] .label,.step[data-role=ai] svg{color:#2858a1}
+.step[data-role=lms] .label,.step[data-role=lms] svg{color:#883c1e}
+.step:not(:last-child)::after{content:'';position:absolute;top:50%;left:100%;width:35px;height:2px;background:var(--rail)}
+.step:not(:last-child)::before{content:'';position:absolute;left:calc(100% + 24px);top:calc(50% - 4px);border:solid var(--rail);border-width:0 2px 2px 0;width:8px;height:8px;transform:rotate(-45deg)}
+.connector{height:31px;width:100%;fill:none;stroke:var(--rail);stroke-width:1.8}
+.choice{max-width:94%;width:fit-content;margin:auto;justify-content:center;text-align:center;gap:11px;padding:11px 22px;background:#ffe4a0;border:1px solid #c4943b;border-radius:8px;line-height:1.25;font-weight:670;position:relative}
+.choice svg{color:#724c17}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.outcome{padding:12px 16px}
+.outcome .label{font-weight:bold}
+.outcome.ok{background:#e1f3ea;border-color:#86b8a1}
+.outcome.ok .label{color:#075b42}
+.outcome.wait{background:#fcece2;border-color:#dbab92}
+.outcome.wait .label{color:#903516}
+.outcome p{font-size:15px;font-weight:500;margin-top:4px}
+.prompt{background:var(--ink);color:#fffefb;padding:17px 20px;gap:20px;margin-top:16px;justify-content:space-between;border-radius:10px}
+.prompt .mini{color:#aedccb;letter-spacing:1px;font-size:11.5px}
+#request{margin:.32em 0 0;font:normal 18px/1.38 Georgia,serif;user-select:all;overflow-wrap:anywhere}
+#copy{display:flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;padding:9px 13px;border-radius:6px;color:var(--ink);background:#fff5da;font-weight:700;font-size:14px}
+#copy:hover{background:#ffdf91}
+#campusTip{margin:16px 0 0;padding-left:15px;border-left:3px solid #d59a3d;font-size:14px;color:#3d584e;overflow-wrap:anywhere}
+.foot{margin-top:20px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;gap:20px}
+.turn{gap:9px;color:var(--green);font-weight:650}
+#prev{color:#466058}
+#next{text-align:right;margin-left:auto}
+[hidden]{display:none!important}
+@media(min-width:861px) and (max-width:1080px){.shell{gap:25px}.sheet{padding:15px}.step{padding:12px}.step p{font-size:15px}.navlink{font-size:14px}}
+@media(max-width:860px){.shell{display:block;padding-block:20px}.compact{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}.compact select{flex:1;min-width:0}.topline{min-height:62px}.brand{font-size:20px}.brand span+span,nav{display:none}.controls{gap:12px}.sheet{padding:15px}.wrap{padding-inline:19px}}
+@media(max-width:655px){.brand{font-size:17px;gap:8px}.brand svg{width:26px}.controls{gap:5px}.print span,.connector{display:none}.language button{padding:4px 6px}.wrap{padding-inline:14px}.sheet{padding:14px}.chain{display:block}.step{padding:12px 14px}.step p{font-size:15px;margin-top:3px}.step:not(:last-child){margin-bottom:20px}.step:not(:last-child)::after{left:50%;top:100%;height:20px;width:2px}.step:not(:last-child)::before{left:calc(50% - 4px);top:calc(100% + 9px);transform:rotate(45deg)}.choice{margin:20px auto 0;padding:11px 14px;max-width:100%;font-size:15px}.choice::before,.choice::after{content:'';background:var(--rail);height:21px;width:2px;position:absolute;left:50%;bottom:100%}.choice::after{top:100%}.branches{margin-top:20px;gap:10px}.outcome{padding:10px}.outcome p{font-size:14px}.prompt{align-items:flex-start;flex-direction:column;gap:13px}.control{gap:7px}.lead{font-size:15px}.foot{font-size:13px}h1{font-size:30px}.label{font-size:11px;gap:5px}.mini{font-size:10px}}
+@media(max-width:460px){.branches{grid-template-columns:1fr}.brand{font-size:16px}.control .eyebrow{font-size:11px}.compact label{font-size:13px}}
+@media print{@page{size:A4;margin:13mm}body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar{color:var(--ink);background:transparent;border-bottom:1pt solid var(--line)}.brand span+span{color:var(--green);display:inline}.wrap{padding:0}.shell{display:block;padding-block:24px}nav,.compact,.foot,#copy,.controls{display:none!important}.sheet,.prompt{break-inside:avoid}.sheet{background:white}h1{font-size:29px}.step p{font-size:14px}.outcome p,#campusTip{font-size:13px}.step,.outcome{padding:12px}.choice{font-size:15px}.connector{display:block}.chain{display:grid}.branches{display:grid;grid-template-columns:1fr 1fr}#request{font-size:16px}.topline{min-height:55px}.prompt{background:#fff;border:1px solid var(--line);color:var(--ink)}.prompt .mini{color:var(--green)}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap topline">
+<div class="brand"><svg width="36" height="33" viewBox="0 0 36 33" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q8-2 15 3q7-5 15-3v21q-8-2-15 3q-7-5-15-3Z M18 8v21M8 11l5 1M8 16l5 1M23 15l2 2 4-5"/></svg><span id="brand"></span><span id="subtitle"></span></div>
+<div class="controls"><div class="language" role="group" id="languages"><button id="es" type="button" lang="es" aria-label="Español">ES</button><button id="en" type="button" lang="en" aria-label="English">EN</button></div><button type="button" class="print" id="print"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9V3h12v6M6 18H2V9h20v9h-4M6 14h12v7H6zM17 11h2"/></svg><span id="printLabel"></span></button></div></div></header>
+<div class="wrap shell">
+<nav id="menu"><span class="eyebrow" id="menuTitle"></span><div id="routes"></div><p class="aside-note" id="note"></p></nav>
+<main>
+<div class="compact"><label for="topics" id="choose"></label><select id="topics"></select></div>
+<div class="control"><span class="eyebrow" id="position"></span><div class="campus" id="campusBox"><label for="lms" id="campusLabel"></label><select id="lms"></select></div></div>
+<section aria-live="polite" aria-atomic="true">
+<h1 id="title"></h1><p class="lead" id="lead"></p>
+<div class="sheet" id="diagram">
+<div class="chain" id="chain"></div>
+<svg class="connector" viewBox="0 0 1000 31" preserveAspectRatio="none" aria-hidden="true"><path d="M845 0V8Q845 15 837 15H508Q500 15 500 23V30M494 24L500 30 506 24"/></svg>
+<div class="choice"><svg width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M11 1 21 11 11 21 1 11Z M9 9a2 2 0 1 1 3 2L11 12v1M11 14v1.5"/></svg><span id="gate"></span></div>
+<svg class="connector" viewBox="0 0 1000 31" preserveAspectRatio="none" aria-hidden="true"><path d="M500 0V14M245 30V22Q245 14 253 14H747Q755 14 755 22V30M239 24L245 30 251 24M749 24L755 30 761 24"/></svg>
+<div class="branches"><div class="outcome ok"><span class="label" id="yes"></span><p id="continue"></p></div><div class="outcome wait"><span class="label" id="no"></span><p id="adjust"></p></div></div></div>
+<p id="campusTip" hidden></p>
+<div class="prompt"><div><div class="mini" id="promptLabel"></div><p id="request" tabindex="-1"></p></div><button type="button" id="copy"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span id="copyLabel" role="status"></span></button></div></section>
+<div class="foot"><a class="turn" id="prev"></a><a class="turn" id="next"></a></div>
+<noscript>Activa JavaScript para consultar los diagramas. Enable JavaScript for the diagrams.</noscript>
+</main></div>
+<script>
+'use strict';
+const pages = [];
+// Each route contains two short explanations of the same decision. No course data is read.
+function route(id, roles, es, en, campus = false){ pages.push({id,roles:roles.split(' '),es,en,campus}); }
+route('curso','teacher ai teacher',[
+'Preparar el curso','¿Qué hago con mis materiales?','Puedes empezar con tu carpeta habitual, aunque esté vacía. Decide qué hacer con los originales antes de que el asistente cambie nada.',
+'Abre la carpeta. Si está vacía, podrás añadir documentos o un ZIP más adelante.',
+'Examina la estructura, comprueba las herramientas y propone dónde trabajar.',
+'Elige ordenar, trasladar el árbol intacto o dejar cada archivo en su sitio.',
+'¿Quieres mover algún original?',
+'Revisa las rutas de origen y destino. Confirma los movimientos concretos en un mensaje posterior.',
+'Conserva las rutas. Identifica dónde se guardarán los nuevos borradores para evitar confusiones.',
+'Inicia mi proyecto docente. Muéstrame las opciones para mi carpeta y espera mi confirmación antes de mover originales.'
+],[
+'Set up a course','Where do my existing files go?','Start in your usual folder, even if it is empty. Decide what to do with the originals before the assistant changes anything.',
+'Open the folder. If it is empty, you can add files or a ZIP later.',
+'Checks the structure and available tools, then suggests a layout.',
+'Choose to organise by topic, move the intact tree or keep everything in place.',
+'Do you want to move any originals?',
+'Review each source and destination. Confirm the specific moves in a later message.',
+'Keep the existing paths. Identify where new drafts will go so they are easy to tell apart.',
+'Set up my course. Show me the options for this folder and wait for confirmation before moving any originals.'
+]);
+route('mapa','teacher ai teacher',[
+'Mapa docente','¿Cómo encuentro una idea y su fuente?','El mapa explica conceptos y enlaza las evidencias del curso. Puedes consultarlo desde el índice o explorar su grafo.',
+'Elige las fuentes. Deja fuera entregas, notas privadas y calificaciones.',
+'Redacta páginas relacionadas y enlaza cada explicación con sus fuentes.',
+'Busca un concepto en el índice y abre su página. Sigue la cita si necesitas más detalle.',
+'¿La explicación se puede comprobar?',
+'Usa la página para preparar una actividad. Revisa la audiencia antes de compartir cualquier material.',
+'Localiza el pasaje que falta y autoriza la actualización de las páginas afectadas. Revisa los enlaces al terminar.',
+'Crea un mapa docente con las fuentes acordadas. Muéstrame cómo llegar a una idea desde el índice y cómo consultar su fuente.'
+],[
+'Course map','How do I trace an idea to its source?','The course map explains concepts and links to the evidence behind them. Browse the index or explore the graph.',
+'Select sources. Leave out submissions, private notes and grades.',
+'Writes linked pages and cites the sources behind each explanation.',
+'Find a concept in the index, open its page and follow a citation if needed.',
+'Can you verify the explanation?',
+'Use the page to plan an assignment. Check the audience before sharing any materials.',
+'Locate the missing passage and approve an update to affected pages. Check links afterwards.',
+'Build a course map from the agreed sources. Show me how to find an idea from the index and follow its citation.'
+]);
+route('cambios','teacher ai ai',[
+'Revisar cambios','He editado un tema. ¿Qué afecta?','Al retomar el curso, el asistente compara primero los datos de los archivos. Si anticipa una espera, te avisa antes de empezar.',
+'Edita las diapositivas o mueve un documento con tus herramientas habituales.',
+'Avisa de los cambios y de qué va a revisar. Distingue un traslado de una posible edición.',
+'Contrasta la fuente vigente con las páginas, rúbricas y preguntas relacionadas.',
+'¿Cambia lo que debe aprender o responder el alumnado?',
+'Decide qué actualizar. Si una prueba ya se utilizó, conserva las condiciones de esa convocatoria.',
+'Comprueba las referencias afectadas. Una errata o un traslado no requieren rehacer el curso.',
+'He cambiado el tema 3. Comprueba qué prácticas y preguntas pueden haber quedado desactualizadas. Avísame antes de cambiar nada.'
+],[
+'Check changes','I edited a unit. What is affected?','When you return to your course, the assistant checks file metadata first. It warns you before work likely to take a while.',
+'Edit the slides or move a document using your usual tools.',
+'Reports changes and what it will check. Distinguishes a move from a possible edit.',
+'Compares the current source with related pages, rubrics and questions.',
+'Does this change what students should learn or answer?',
+'Decide what to update. Keep the conditions of each assessment already used.',
+'Check the affected links. A typo or a move does not require rebuilding your course.',
+'I changed unit 3. Check which assignments and questions may be outdated. Tell me before editing anything.'
+]);
+route('actividad','teacher ai teacher',[
+'Diseñar una actividad','¿Qué demostrará el alumnado?','Parte de lo que quieres observar. Si el alumnado tiene acceso a IA, pide decisiones justificadas, comparaciones o evidencias propias.',
+'Aporta material de clase, nivel y duración. Un ejemplo anterior puede servir de inspiración.',
+'Propone una tarea, entregables y criterios observables para cada objetivo.',
+'Comprueba si podrías valorar cada criterio con lo que pides entregar.',
+'¿Hay una evidencia para cada criterio?',
+'Prepara el enunciado y las plantillas. Conserva aparte la rúbrica completa y la guía de corrección.',
+'Ajusta la tarea o el criterio. Por ejemplo, pide que se justifique por qué se descartó una alternativa.',
+'Diseñemos una actividad a partir de este tema. Acordemos primero las evidencias de aprendizaje y después prepara enunciado, plantilla y rúbrica.'
+],[
+'Design an assignment','What will students demonstrate?','Start with observable learning. If students have access to AI, ask them to justify a choice, compare results or provide evidence of their own.',
+'Bring your course materials, level and time limit. Prior work can provide inspiration.',
+'Suggests a task, deliverables and observable criteria for each goal.',
+'Check whether the requested work would let you assess every criterion.',
+'Is there evidence for every criterion?',
+'Prepare the brief and templates. Keep the full rubric and marking guide separate.',
+'Adjust the task or criterion. For example, ask students to explain why they rejected an alternative.',
+'Design an assignment from this unit. Agree on the evidence of learning with me before drafting the brief, template and rubric.'
+]);
+route('entregas','teacher ai teacher',[
+'Corregir entregas','¿Cómo devuelvo una nota y un comentario?','Conserva los originales de cada convocatoria y trabaja con una copia de la plantilla del campus. Prueba primero con datos ficticios.',
+'Identifica la versión distribuida, la rúbrica, las entregas y el listado del grupo.',
+'Contrasta cada criterio con evidencias y propone una nota y un comentario privados.',
+'Comprueba el ID de cada persona, las entregas en grupo, la escala y las columnas que cambiarán.',
+'¿Cada resultado corresponde a una sola persona?',
+'Revisa una prueba de importación antes de devolver resultados. Comprueba notas y visibilidad de los comentarios.',
+'Resuelve los casos dudosos. Una entrega ausente o ilegible queda pendiente, sin un cero automático.',
+'Uso {LMS}. Guíame para revisar las entregas con la rúbrica de esta convocatoria. Empecemos por las cabeceras sin datos personales.'
+],[
+'Grade submissions','How can I return a grade and a comment?','Keep the original files for each sitting and work on a copy of your platform’s template. Test with fictional data first.',
+'Identify the issued brief, rubric, submissions and class roster.',
+'Checks each criterion against evidence and proposes a private grade and comment.',
+'Check student IDs, group submissions, the scale and the columns that will change.',
+'Does each result map to the right individual?',
+'Review a trial import before releasing results. Check grades and comment visibility.',
+'Resolve uncertain matches. Leave missing or unreadable submissions pending without assigning a zero.',
+'I use {LMS}. Help me review submissions using the rubric for this sitting. Start with column headings without personal data.'
+],true);
+route('banco','teacher ai teacher',[
+'Banco y modelos','¿Cómo preparo varias pruebas equivalentes?','Una pregunta principal evalúa una idea. Sus variantes cambian el caso o los datos sin aumentar por sí solas la cobertura.',
+'Elige contenidos y duración. Usa pruebas anteriores para orientar la dificultad.',
+'Propone familias y variantes. Relaciona cada pregunta con su fuente y su explicación.',
+'Revisa la clave y acuerda el reparto por tema y dificultad. Se proponen cuatro modelos.',
+'¿El banco permite el reparto acordado?',
+'Genera los modelos imprimibles. Reserva soluciones, GIFT y manifiesto con los bancos congelados.',
+'Amplía el banco o ajusta las cuotas antes de componer los modelos. Evita repetir una familia dentro del mismo modelo.',
+'Propón un banco para estos contenidos. Justifica cuántas preguntas necesito y comprueba si puedo preparar cuatro modelos equilibrados.'
+],[
+'Bank and forms','How can I make equivalent quiz forms?','A question family covers one idea. Variants change the case or data without automatically increasing coverage.',
+'Choose the topics and duration. Use past quizzes to calibrate difficulty.',
+'Proposes families and variants. Links each item to its source and explanation.',
+'Review the key and agree on topic and difficulty quotas. Four forms are suggested.',
+'Can the bank meet the agreed quotas?',
+'Generate printable forms. Keep answer keys, GIFT, the manifest and frozen banks private.',
+'Expand the bank or adjust the quotas before building forms. Avoid two variants of one family in a single form.',
+'Propose a question bank for these materials. Explain how many questions I need and check whether I can prepare four balanced forms.'
+]);
+route('campus','teacher lms teacher',[
+'Preparar el campus','¿Cómo recojo solo las respuestas?','El enunciado está en el papel. El campus muestra etiquetas neutras. La clave y el archivo de importación se reservan al profesor.',
+'Crea una prueba oculta por modelo. Empieza por dos preguntas en el editor o en un formato admitido.',
+'Muestra «Pregunta 01» y «Respuesta A», «Respuesta B»… sin barajar ítems ni opciones.',
+'Haz un intento ficticio. Compara orden, letras, pesos, tolerancias y qué se muestra tras el envío.',
+'¿La prueba y la exportación coinciden con el papel?',
+'Comprueba cada posición de los modelos completos. Habilita solo el que corresponde a cada estudiante.',
+'Corrige los ajustes y repite la prueba. Si no se puede fijar el orden, utiliza una hoja de respuestas identificada.',
+'Uso {LMS}. Guíame para probar un modelo ofuscado con dos preguntas. Quiero comprobar el orden, la puntuación y los datos exportados.'
+],[
+'Set up the LMS','How can I collect answers only?','The paper carries the question text. The LMS displays neutral labels. Keep the answer key and import file private.',
+'Create one hidden quiz per form. Start with two questions in the editor or a supported format.',
+'Shows “Question 01” and “Answer A”, “Answer B”… with both items and choices in fixed order.',
+'Make a test attempt. Check order, labels, weights, tolerances and what appears after submission.',
+'Do both the quiz and its export match the paper?',
+'Check every position in the complete forms. Release only the correct form to each student.',
+'Adjust and retest. If order cannot be fixed, use an identified answer sheet.',
+'I use {LMS}. Walk me through a two-question masked quiz trial. I want to check order, scoring and exported data.'
+],true);
+route('aula','teacher student student',[
+'Durante la prueba','¿Qué ve cada estudiante?','Ofuscar limita el texto que aparece en pantalla. El alumnado necesita acceso al enunciado y tiempo suficiente para transcribir las respuestas.',
+'Indica el código del modelo, el tiempo de resolución y el intervalo para transcribir.',
+'Resuelve la prueba en papel. Abre en el campus el mismo código de modelo.',
+'Transcribe las letras o valores. Revisa números, opciones múltiples y respuestas en blanco.',
+'¿Coinciden modelo y numeración?',
+'Envía las respuestas y verifica la recepción. El profesor revisará los intentos y la puntuación.',
+'Detén el envío y avisa al profesor. Conserva el papel y resuelve la discrepancia antes de continuar.',
+'Redacta instrucciones breves para el alumnado que va a transcribir respuestas en {LMS}. Añade qué hacer si el código no coincide.'
+],[
+'During the quiz','What does each student see?','Masking limits the text shown online. Students need accessible question text and enough time to transfer their answers.',
+'Explain the form code, working time and the time allowed to transfer answers.',
+'Work on paper. Open the quiz with the same form code in the LMS.',
+'Transfer letters or values. Check numbering, multiple selections and unanswered questions.',
+'Do the form code and numbering match?',
+'Submit and check receipt. The teacher will review attempts and scoring.',
+'Pause before submitting and tell the teacher. Keep the paper and resolve the mismatch first.',
+'Write brief instructions for students transferring answers in {LMS}. Include what to do if the form code is wrong.'
+],true);
+route('comentarios','teacher ai teacher',[
+'Devolver comentarios','¿Qué conviene repasar después del cuestionario?','Una nota global no indica qué concepto falló. Conserva la nota oficial y usa las respuestas de la prueba que se realizó.',
+'Exporta el detalle por pregunta con identificador de persona, intento y modelo.',
+'Cruza cada posición con el manifiesto y el banco de esa convocatoria.',
+'Revisa hasta tres dificultades, su evidencia y las recomendaciones de repaso.',
+'¿Son suficientes los datos y está claro el destinatario?',
+'Devuelve el comentario en privado. Comprueba que las notas y el resto de columnas se mantienen.',
+'Pide el informe que falta o identifica el intento correcto. Evita atribuir errores individuales a partir de un promedio.',
+'Uso {LMS}. Comprueba qué informes necesito para devolver comentarios por concepto sin modificar las calificaciones.'
+],[
+'Return feedback','What should students review after a quiz?','A total score cannot identify a misunderstood concept. Preserve official grades and use the actual responses from this sitting.',
+'Export item-level results with student, attempt and form identifiers.',
+'Matches each position to the manifest and frozen bank for that sitting.',
+'Review up to three difficulties, the supporting evidence and study recommendations.',
+'Is the evidence sufficient and the recipient known?',
+'Return comments privately. Check that grades and unrelated columns are unchanged.',
+'Request the missing report or identify the correct attempt. Avoid inferring individual errors from an average.',
+'I use {LMS}. Check which reports I need to return concept-based feedback without changing grades.'
+],true);
+route('apoyos','teacher ai teacher',[
+'Apuntes e infografías','¿Cómo convierto un tema en material de estudio?','Puedes combinar varias skills en una sola petición. Elige el idioma del material y pide un estilo de redacción solo si te resulta útil.',
+'Indica el nivel y la dificultad que quieres aclarar. Aporta una fuente o un tema del mapa.',
+'Prepara apuntes con citas o una explicación visual. Sin generador de imágenes entrega el diseño y el prompt.',
+'Comprueba con un ejemplo si se entienden el concepto, sus condiciones y sus límites.',
+'¿Está listo para el alumnado?',
+'Indica qué quieres entregar. Decide por separado si la versión pasa a ser material de referencia.',
+'Pide una comparación, un ejemplo resuelto o un dibujo más simple. Los borradores se conservan aparte.',
+'Prepara una página de apuntes y una infografía sobre este concepto. Usa español conciso y enlaza las fuentes originales.'
+],[
+'Notes and visuals','How can I turn a unit into a study aid?','Combine skills in a single request. Choose the material language and ask for a writing style only when you want it.',
+'State the level and the difficulty to address. Provide a source or a course map topic.',
+'Prepares cited study notes or a visual explanation. If image generation is unavailable, provides a design and prompt.',
+'Use an example to check whether the concept, its conditions and limits are clear.',
+'Is it ready for students?',
+'Specify what to distribute. Decide separately whether the draft becomes a course reference.',
+'Ask for a comparison, a worked example or a simpler diagram. Drafts remain separate.',
+'Prepare one page of study notes and an infographic about this concept. Use clear technical English and link the original sources.'
+]);
+const systems = [
+['Moodle','Moodle',
+'Para una tarea, usa la hoja sin conexión o la vía del libro acordada. Revisa escala, identificadores y alcance de la importación.',
+'For an assignment, use the offline worksheet or the agreed gradebook procedure. Check the scale, IDs and import scope.',
+'Importa el GIFT con las categorías del archivo. Crea un cuestionario por modelo y comprueba la secuencia completa. La importación sola no fija el orden.',
+'Import GIFT with the file’s categories. Create a quiz per form and check the full sequence. Import alone does not set the order.',
+'Usa los intentos detallados y la hoja de calificaciones. Prueba el CSV aprobado y comprueba que las notas no cambian.',
+'Use the detailed attempts and grades. Preview the approved CSV and verify that scores do not change.'],
+['Canvas','Canvas',
+'Usa una copia del CSV de Gradebook para las notas. En Canvas, los comentarios se dejan por separado, por ejemplo, en SpeedGrader.',
+'Use a Gradebook CSV copy for scores. Leave comments separately, for example in SpeedGrader.',
+'En New Quizzes, utiliza el editor o un paquete QTI ya comprobado. El plugin genera GIFT. Desactiva Shuffle Questions y Shuffle Answers.',
+'Use the New Quizzes editor or a verified QTI package. The plugin produces GIFT. Turn off Shuffle Questions and Shuffle Answers.',
+'El CSV de Gradebook no actualiza los comentarios. Devuelve cada observación de forma privada sin volver a cargar las notas.',
+'Gradebook CSV uploads do not update comments. Return feedback privately without uploading the scores again.'],
+['Brightspace','Brightspace',
+'Parte de la plantilla de Grades. Conserva OrgDefinedID o Username y el indicador final. Comprueba qué se publica al importar.',
+'Start with the Grades template. Keep OrgDefinedID or Username and the end-of-line indicator. Check what is published on import.',
+'Usa la plantilla de Question Library para los tipos admitidos o el editor. Revisa la mezcla por sección y las numéricas por separado.',
+'Use the Question Library template for supported types or the editor. Check section shuffling and numeric questions separately.',
+'Comprueba el destino del comentario en un intento de prueba. Un campo de texto de la calificación podría tener otra función.',
+'Check the destination of feedback with a test attempt. A text grade field may serve another purpose.'],
+['Blackboard Learn Ultra','Blackboard Learn Ultra',
+'Trabaja con la descarga del libro. Revisa posibles anulaciones de notas y si necesitas volver a publicarlas.',
+'Work with the gradebook download. Check for grade overrides and whether you need to post grades again.',
+'Usa el editor o el TXT con tabulaciones y la sintaxis propia de la plataforma. Evita conjuntos aleatorios y ensaya la calificación.',
+'Use the editor or the platform’s tab-delimited TXT syntax. Avoid random sets and test grading.',
+'El libro completo descargado no contiene los comentarios. Comprueba la vía de devolución privada de la actividad.',
+'The full gradebook download does not contain feedback. Check the assessment’s private feedback options.'],
+['Otro campus','Other LMS',
+'Pide la plantilla del campus sin datos personales. Si no admite importación, transcribe y verifica cada resultado de forma privada.',
+'Obtain a template without personal data. If import is unavailable, enter and check each result privately.',
+'Prueba dos preguntas en el editor del campus. Verifica qué datos puedes recuperar tras enviar. Conserva una alternativa en papel.',
+'Test two questions in the LMS editor. Check what can be exported after submission. Keep a paper alternative.',
+'Verifica si hay un campo privado de comentarios. Si falta, usa la devolución individual autorizada por tu centro.',
+'Check for a private comment field. Otherwise, use an individual return method approved by your institution.']
+];
+const glyphs = {
+ teacher:'M3 21v-2a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v2 M10.5 3a3.5 3.5 0 1 0 .01 0 M16 9l2 2 4-5',
+ ai:'M12 2c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z M19 2v5M16.5 4.5h5',
+ lms:'M2 4h20v14H2zM2 9h20M6 6.5h1M12 18v4M7 22h10',
+ student:'M2 8l10-5 10 5-10 5Z M6 11v6q6 5 12 0v-6 M22 8v9'
+};
+const $=id=>document.getElementById(id);
+let lang = new URLSearchParams(location.search).get('lang')==='en'?'en':'es';
+let choice = 0, page = 0, timer;
+const t = (es,en)=>lang==='es'?es:en;
+const put = (id, value)=>{$(id).textContent=value};
+const pad=n=>String(n).padStart(2,'0');
+function label(id, value){$(id).setAttribute('aria-label',value)}
+function update(){
+  clearTimeout(timer);
+  document.documentElement.lang=lang;
+  const route=pages[page], data=route[lang], offset=lang==='es'?0:1;
+  const campusName=systems[choice][offset];
+  const roles={teacher:t('Docente','Teacher'),ai:t('Asistente','Assistant'),lms:t('Campus','LMS'),student:t('Alumnado','Students')};
+  document.title=data[0]+' · '+t('Asistente docente','Teaching Assistant');
+  put('brand',t('Asistente docente','Teaching Assistant'));
+  put('subtitle',t('Guía visual','Visual guide'));
+  label('languages',t('Idioma','Language'));
+  for(const code of ['es','en']) $(code).setAttribute('aria-pressed',String(code===lang));
+  const print=t('Imprimir','Print');
+  label('print',print);put('printLabel',print);
+  put('menuTitle',t('Elige un recorrido','Choose a workflow'));
+  label('menu',$('menuTitle').textContent);put('choose',t('Recorrido','Workflow'));
+  put('note',t('Esta guía funciona sin conexión. Puedes copiar una petición al chat. Tú decides cuándo hacer cambios en el curso o en el campus.','This guide works offline. Copy a prompt into your chat. You decide when to make changes to your course or LMS.'));
+  $('routes').replaceChildren();$('topics').replaceChildren();
+  pages.forEach((item,i)=>{
+     const text=item[lang][0], a=document.createElement('a'), num=document.createElement('span');
+     num.className='num';num.textContent=pad(i+1);a.className='navlink';
+     a.href='#'+item.id;a.append(num,document.createTextNode(text));
+     if(i===page) a.setAttribute('aria-current','page');
+     $('routes').append(a);
+     $('topics').append(new Option(pad(i+1)+' · '+text,item.id,false,i===page));
+  });
+  const position=pad(page+1)+' / '+pad(pages.length);
+  put('position',t('Recorrido ','Workflow ')+position);
+  $('campusBox').hidden=!route.campus;
+  put('campusLabel',t('Mi campus','My LMS'));
+  $('lms').replaceChildren(...systems.map((s,i)=>new Option(s[offset],String(i),false,i===choice)));
+  put('title',data[1]);put('lead',data[2]);put('gate',data[6]);
+  $('chain').replaceChildren();
+  route.roles.forEach((role,i)=>{
+    const step=document.createElement('div'), head=document.createElement('div'), desc=document.createElement('p');
+    step.className='step';step.dataset.role=role;head.className='label';
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    for(const [key,val] of Object.entries({width:'21',height:'21',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linejoin':'round','stroke-linecap':'round','aria-hidden':'true'}))svg.setAttribute(key,val);
+    const icon=document.createElementNS(svg.namespaceURI,'path');icon.setAttribute('d',glyphs[role]);svg.append(icon);
+    head.append(svg,document.createTextNode(roles[role]));desc.textContent=data[i+3];
+    step.append(head,desc);$('chain').append(step);
+  });
+  put('yes',t('Sí','Yes'));put('no',t('No','No'));
+  put('continue',data[7]);put('adjust',data[8]);
+  const tipKey={entregas:2,campus:4,comentarios:6}[route.id];
+  $('campusTip').hidden=!tipKey;
+  if(tipKey){
+      const bold=document.createElement('strong');bold.textContent=campusName+' · ';
+      $('campusTip').replaceChildren(bold,document.createTextNode(systems[choice][tipKey+offset]));
+  }
+  put('promptLabel',t('Prueba esta petición','Try this prompt'));
+  put('request',data[9].replace('{LMS}',choice===4?t('mi campus virtual','my LMS'):campusName));
+  put('copyLabel',t('Copiar','Copy'));
+  const prev=pages[page-1],next=pages[page+1]||pages[0];
+  $('prev').hidden=!prev;
+  if(prev){$('prev').href='#'+prev.id;put('prev','←  '+prev[lang][0])}
+  $('next').href='#'+next.id;
+  put('next',(page===pages.length-1?t('Volver al inicio','Back to start'):next[lang][0])+'  →');
+}
+function navigate(){
+  page=Math.max(0,pages.findIndex(item=>'#'+item.id===location.hash));
+  update();
+  $('title').setAttribute('tabindex','-1');
+  $('title').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+$('es').onclick=()=>{lang='es';update()};
+$('en').onclick=()=>{lang='en';update()};
+$('lms').onchange=event=>{choice=Number(event.target.value);update()};
+$('topics').onchange=event=>{location.hash=event.target.value};
+$('print').onclick=()=>window.print();
+$('copy').onclick=async()=>{
+  const text=$('request').textContent;
+  let copied=false;
+  try {await navigator.clipboard.writeText(text);copied=true}
+  catch {
+    const range=document.createRange(),selection=window.getSelection();
+    range.selectNodeContents($('request'));selection.removeAllRanges();selection.addRange(range);
+    try {copied=document.execCommand('copy')}catch {}
+    if(copied)selection.removeAllRanges();
+  }
+  put('copyLabel',copied?t('Copiado','Copied'):t('Copia la selección','Copy selection'));
+  clearTimeout(timer);
+  timer=setTimeout(()=>put('copyLabel',t('Copiar','Copy')),3000);
+};
+window.addEventListener('hashchange',navigate);
+navigate();
+</script>
+</body></html>

@@ -87,13 +87,15 @@ def repair_markdown(text, old_parent, new_parent, moves):
     return "".join(output)
 
 
-def _dependent_pages(guide, registry, changed):
+def _dependent_pages(guide, registry, changed, *, skip=()):
     from scripts.validate_library import _links
     direct = {p["path"] for p in registry["pages"] if changed.intersection(p["source_ids"])}
     if not direct:
         return []
     edges = {}
     for p in registry["pages"]:
+        if p["path"] in skip:
+            continue
         path = _safe_path(guide, p["path"])
         if not path.is_file():
             continue
