@@ -47,7 +47,7 @@ se declara en `agents/openai.yaml`; el orden y su presentación dependen del anf
 
 ## Casos de aceptación de la puesta en marcha
 
-- Proyecto nuevo sin mapa: asignar los tres espacios y preparar AGENTS.md. Preguntar por ubicación, tipos y selección de
+- Proyecto nuevo sin mapa: crear en una carpeta vacía todo el árbol numerado y escribir automáticamente `AGENTS.md` si falta. Preguntar por ubicación, tipos y selección de
   materiales que falten; recomendar la creación del mapa
   y ofrecer orientación. Crear el mapa requiere un encargo del profesor.
 - Curso anterior: conservar su estructura hasta una migración concreta aprobada.

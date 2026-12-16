@@ -88,7 +88,10 @@ anticipar qué ocurrirá después. Elegir solo el caso pertinente.
 - **Carpeta vacía.** «Puedes empezar sin materiales y pasármelos después en el
   chat, uno a uno o en un ZIP, o guardarlos directamente en Material docente».
   Si el anfitrión no admite adjuntos, indicar cómo compartir una ruta accesible.
-  El mapa puede esperar hasta que haya fuentes.
+  Explica que al iniciar se crea el árbol numerado completo con subcarpetas vacías
+  y que `AGENTS.md` guarda automáticamente las reglas del curso para futuras sesiones.
+  Se conservan las instrucciones existentes. El mapa puede esperar hasta que haya fuentes.
+- **No puede generar una ilustración.** Sigue el [diagnóstico de imágenes](../../docs/INSTALACION.md#si-no-se-puede-generar-una-imagen). Distingue la herramienta de la sesión del acceso por API. Nunca solicites claves en el chat.
 - **Idiomas.** En el primer uso y ante dudas de idioma, indicar que puede elegir
   por separado conversación, materiales y estructura de carpetas. Mostrar el
   [árbol español](../../docs/PROYECTO-DOCENTE.md#propuesta-de-estructura-numerada-en-español)

@@ -27,7 +27,7 @@ If your folder already contains teaching materials, the assistant offers three o
 2. Move them under **Teaching materials** with all names and subfolders intact.
 3. Leave them in place. The new folders will sit alongside your originals, which may make them harder to tell apart.
 
-You review and approve the exact paths before anything moves. If you start with an empty folder, add materials later, one at a time, in a ZIP or directly in the folder. When ready, ask **“Build my course map.”**
+You review and approve the exact paths before anything moves. In an empty folder the assistant creates the [complete numbered layout](docs/PROYECTO-DOCENTE.md#portable-english-layout), including empty subfolders. It automatically writes course instructions to `AGENTS.md` if missing. You can add materials later, one at a time, in a ZIP or directly in the folder. When ready, ask **“Build my course map.”**
 
 You can choose the conversation, folder and material languages separately. Try **“Talk to me in English, use Spanish folder names and write my handouts in English.”** See the [English folder layout](docs/PROYECTO-DOCENTE.md#portable-english-layout).
 
@@ -65,6 +65,10 @@ You can say **“Speak to me in English and write the student handout in Spanish
 To request a particular writing style, name it alongside the task. Try **“Design a lab activity and write the student instructions in plain technical English”** or **“Build the course wiki in plain Spanish.”** The English style draws on ASD-STE100 and adapts to your readers and subject. Both styles are optional. [Language and style choices](docs/LANGUAGES.md).
 
 PDF export uses Python, Playwright and Chromium. For assistance, ask **“Check whether I can generate PDFs on this computer.”** If PDF generation is unavailable, you can review the editable source and HTML. Folder names describe the intended audience. Check actual file-sharing permissions before distributing student materials.
+
+## Images in Codex
+
+With ChatGPT sign-in, the built-in generator depends on your plan, model and settings. With an API key it may be unavailable even when Codex works. Setup checks the session without generating a paid test. Ask “Which image tools can I use here?” You can use an approved compatible account, authorise a separate billable API request, or take the prompt to another generator. Never paste a key into chat. [Troubleshooting](docs/INSTALACION.md#si-no-se-puede-generar-una-imagen)
 
 ## How to cite the plugin
 

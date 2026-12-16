@@ -90,7 +90,7 @@ Puedes empezar en una carpeta con materiales. El asistente te ofrece [tres opcio
 2. Moverlos a **Material docente** manteniendo intacta tu estructura.
 3. Dejarlos en su sitio. Las carpetas nuevas aparecerán junto a las originales, lo que puede dificultar distinguirlas.
 
-Antes de mover nada, el asistente te muestra las rutas para que las apruebes. Si la carpeta está vacía, puedes aportar los materiales después, uno a uno, en un ZIP o directamente en la carpeta. Cuando tengas fuentes, pide «Crea el mapa docente».
+Antes de mover nada, el asistente te muestra las rutas para que las apruebes. En una carpeta vacía se crea desde el primer día el [árbol numerado completo](docs/PROYECTO-DOCENTE.md#propuesta-de-estructura-numerada-en-español), incluidas las subcarpetas vacías. El asistente crea automáticamente `AGENTS.md` con las instrucciones del curso si falta. Puedes aportar los materiales después, uno a uno, en un ZIP o directamente en la carpeta. Cuando tengas fuentes, pide «Crea el mapa docente».
 
 Puedes elegir por separado los idiomas de conversación, carpetas y materiales. Por ejemplo, «Háblame en español, usa carpetas en inglés y redacta los apuntes en español».
 
@@ -363,6 +363,10 @@ No se sobrescriben resultados de cuestionarios ni comentarios existentes.
   El registro del mapa documenta las fuentes y páginas necesarias para lector y grafo.
 
 [Contratos técnicos](docs/CONTRATOS.md) · [Guía Moodle](docs/MOODLE.md)
+
+## Imágenes en Codex
+
+Al iniciar el curso, el asistente comprueba si hay un generador de imágenes disponible. Si accedes con una clave de API, puede faltar el generador integrado. Con una cuenta de ChatGPT depende del plan, el modelo y la configuración. Consulta las [opciones para generar una ilustración](docs/INSTALACION.md#si-no-se-puede-generar-una-imagen). Nunca pegues la clave en el chat.
 
 ## Cómo citar el plugin
 

@@ -68,6 +68,26 @@ Una petición sencilla con texto o adjuntos suficientes puede resolverse sin wik
 ni proyecto completo. Véanse el [contrato del curso](PROYECTO-DOCENTE.md), el
 [ejemplo sintético](../examples/curso-v4/README.md).
 
+### Si no se puede generar una imagen
+
+El estilo manuscrito funciona con distintos generadores. Puedes pedir «Comprueba si puedes crear una imagen aquí. Si no puedes, dame el diseño y el texto para usarlo en otro generador».
+
+1. Comprueba qué herramienta de **generación** ofrece esta sesión. El diagnóstico local de Python o PDF no demuestra que puedas crear ilustraciones. Si no hay herramienta, di «En esta sesión no veo un generador de imágenes disponible». Si la hay pero falla, distingue ese fallo de la ausencia de herramienta.
+2. Si utilizas Codex, abre el [menú de perfil](https://developers.openai.com/codex/auth) para identificar cómo entraste. Basta con distinguir estas dos situaciones.
+
+   | Acceso a Codex | Cómo proceder |
+   | --- | --- |
+   | **Cuenta de ChatGPT** | Usa el generador integrado si está disponible. Depende del plan, del modelo, del proveedor y de la configuración. Si falta, comprueba con el administrador qué permite la cuenta. |
+   | **Clave de API (API key)** | En la configuración estándar de Codex puede faltar el generador integrado. Puedes seguir preparando el curso. Para ilustrar, usa una cuenta de ChatGPT compatible si tu organización lo permite, solicita la vía API independiente o lleva el prompt a otro generador. |
+
+   Si cambias de cuenta, hazlo tú desde el perfil y comprueba la herramienta en una sesión nueva. Si tu institución exige una clave, conserva el acceso autorizado. El agente no debe cerrar sesiones ni cambiar cuentas por su cuenta. Si desconoces el método, basta con comprobar las herramientas disponibles. Este diagnóstico vale también en macOS y Linux.
+
+   La [implementación de Codex consultada](https://github.com/openai/codex/blob/5158940af5b2ca4289ee7b273f1b3daeb320aa8f/codex-rs/core/src/tools/spec_plan.rs#L1086-L1121) distingue [los modos de acceso](https://github.com/openai/codex/blob/5158940af5b2ca4289ee7b273f1b3daeb320aa8f/codex-rs/protocol/src/auth.rs#L54-L63). Comprueba siempre la sesión real. Para la [API de imágenes](https://developers.openai.com/api/docs/guides/image-generation) hace falta un cliente autorizado, permisos y facturación de API. La suscripción de ChatGPT y el acceso de Codex con clave no garantizan ese acceso independiente. No extraigas credenciales de la aplicación.
+
+3. Si se está considerando un cliente externo que usa `OPENAI_API_KEY`, comprueba solo su presencia en el entorno que lo ejecutaría. En Windows, desde PowerShell, `-not [string]::IsNullOrWhiteSpace($env:OPENAI_API_KEY)` devuelve verdadero o falso sin mostrar el secreto. Un resultado negativo solo describe ese proceso. Si el profesor acaba de configurar la variable, vuelve a abrir la aplicación correspondiente y comprueba de nuevo. Nunca pidas que pegue la clave, ni la guardes en el curso, el registro o una captura.
+4. Si el profesor quiere usar una API externa y el entorno lo permite, explica qué texto saldrá del equipo y el posible coste. Espera su aprobación. Usa un prompt sin datos personales. Comprueba una imagen antes de generar más. Si hay un error, revisa el mensaje depurado para distinguir autenticación, permisos del proyecto, límites de uso o conexión. No repitas solicitudes de pago a ciegas.
+5. Si la vía no está disponible o se descarta, entrega el diseño y el prompt reutilizable con el texto literal y marca la ilustración como pendiente. El profesor puede usar otro generador y traer la imagen para revisarla. Acuerda cualquier sustitución por una lámina maquetada.
+
 ### Comprobación de herramientas al iniciar
 
 El asistente comprueba qué puede hacer con tu curso. Por ejemplo, «Puedo organizar tus carpetas y preparar cuestionarios. Para imprimirlos en PDF falta Chromium. ¿Quieres que lo instale en tu equipo? También podemos seguir con HTML y dejar la impresión para después».

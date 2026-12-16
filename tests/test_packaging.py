@@ -124,10 +124,10 @@ class PackagingTests(unittest.TestCase):
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertFalse(json.loads(result.stdout)["wiki_created"])
                     self.assertTrue((course / "AGENTS.md").is_file())
-                    self.assertTrue((course / "Entregas").is_dir())
-                    self.assertTrue((course / "Material de la asignatura").is_dir())
-                    self.assertEqual(list((course / "Material generado por IA").iterdir()), [])
-                    document = course / "Material de la asignatura" / "Tema.md"
+                    self.assertTrue((course / "04-evaluaciones/practicas/correcciones").is_dir())
+                    self.assertTrue((course / "01-material-docente").is_dir())
+                    self.assertEqual(list((course / "03-material-generado-ia").iterdir()), [])
+                    document = course / "01-material-docente" / "Tema.md"
                     document.write_text("Tema 1", encoding="utf-8")
                     command = [sys.executable, "-S", str(install / "scripts/docencia.py"),
                                "coherence-check", str(course)]

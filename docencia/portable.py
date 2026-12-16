@@ -55,28 +55,37 @@ def layout(language):
     return paths + [management]
 
 
-def setup(root, language, *, apply=False, layout_language=None, output_language=None):
+def empty_course(root):
+    root = p._root(root)
+    return not root.exists() or (
+        not p._implicit_v4(root)
+        and all(item.name in {"AGENTS.md", *p.IGNORED_FILENAMES} for item in root.iterdir())
+    )
+
+
+def setup(root, language, *, apply=False, layout_language=None, output_language=None,
+          include=None, exclude=None, wiki_mode=None):
     root = p._root(root)
     layout_language = layout_language or language
     paths = layout(layout_language)
     if p.project_config_path(root) or p._implicit_v4(root):
         previous = p.load_project(root)
         if previous.get("naming", {}).get("language") == layout_language:
+            if not (root / "AGENTS.md").exists():
+                return p.initialize_course(root, dry_run=not apply)
             return {"status": "unchanged", "config": previous, "created": []}
         raise ValueError("Existing course / Curso existente")
-    if root.exists() and any(item.name not in {"AGENTS.md", *p.IGNORED_FILENAMES} for item in root.iterdir()):
+    if not empty_course(root):
         raise ValueError("Expected an empty folder / Se requiere una carpeta vacía")
-    roles = dict(zip(("sources", "generated", "submissions", "notes"), ([paths[i]] for i in (0, 2, 3, 4))))
-    report = spaces.initialize(root, spaces=roles, notes=None, include=None, exclude=None,
-                               dry_run=not apply, adopt_v3=False, language=language, portable=True,
-                               layout_language=layout_language, output_language=output_language)
-    key = "created" if apply else "would_create"
-    for path in paths:
-        if path + "/" not in report[key]:
-            if apply:
-                p._safe_path(root, path).mkdir(parents=True, exist_ok=True)
-            report[key].append(path + "/")
-    return report
+    return spaces.initialize(root, spaces=standard_roles(paths), notes=None, include=include,
+                             exclude=exclude, wiki_mode=wiki_mode, dry_run=not apply,
+                             adopt_v3=False, language=language, portable=True,
+                             layout_language=layout_language, output_language=output_language)
+
+
+def standard_roles(paths):
+    return dict(zip(("sources", "generated", "submissions", "notes"), ([paths[i]] for i in (0, 2, 3, 4))))
+
 
 
 if __name__ == "__main__":

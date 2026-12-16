@@ -41,15 +41,9 @@ Puedes seleccionar o nombrar la skill directamente. Si el agente responde sin ca
 ## Iniciar el proyecto docente
 
 Instala el plugin, abre la carpeta del curso y pide **«Inicia mi proyecto docente»**.
-Si empiezas con una carpeta vacía, el agente prepara `AGENTS.md` y tres espacios:
-**Material de la asignatura**, **Material generado por IA** y **Entregas**. Si ya
-hay carpetas de la asignatura, puedes asignarlas a esos espacios y conservar sus
-nombres y su organización interna. Las propuestas de traslado requieren tu
-aprobación. Las instrucciones previas se conservan y los conflictos se consultan.
+En una carpeta vacía se crean las siete carpetas numeradas con sus subcarpetas y la carpeta de gestión. El asistente crea `AGENTS.md` automáticamente si falta. Ahí guarda las reglas que seguirá en próximas sesiones. Si ya hay materiales, puedes conservar su organización. El asistente necesita tu aprobación para trasladarlos y consulta cualquier conflicto con instrucciones anteriores.
 
-Elige ahora o más adelante qué fuentes podrá utilizar la wiki. La carpeta
-`Gestión del proyecto/` se crea cuando hacen falta datos operativos, por ejemplo
-al guardar esa selección o iniciar el catálogo. Puedes pedir «Clasifica mis materiales
+Elige ahora o más adelante qué fuentes podrá utilizar la wiki. Puedes pedir «Clasifica mis materiales
 conservando mis carpetas» y después «Crea el mapa de las fuentes elegidas».
 [Organización y catálogo del curso](PROYECTO-DOCENTE.md).
 
@@ -107,8 +101,7 @@ Usar la [ficha Markdown](../templates/ficha-asignatura.md) o su [ejemplo JSON](.
 
 Las fuentes conservan la jerarquía del profesor. Las producciones nuevas se guardan
 en el espacio generado. Para incorporar una como referencia oficial, pide
-explícitamente su consolidación. En el espacio **Entregas**, cada lote de
-actividad y convocatoria separa `recibidos/` y `correccion/`. La wiki, los bancos
+explícitamente su consolidación. En [Evaluaciones](ASSESSMENTS.md), cada modalidad tiene una carpeta de correcciones separada de las entregas. La wiki, los bancos
 y el catálogo docente excluyen esos lotes. En los ejemplos siguientes se utilizan
 los nombres predeterminados de los espacios.
 
@@ -117,7 +110,7 @@ sin ejecutar otras tareas ni asumir que una carpeta acredita su finalización.
 Seguir los [flujos docentes](FLUJOS-DOCENTES.md) y el idioma del encargo. Una tarea con adjuntos suficientes no exige preparar
 todo el curso ni crear un mapa.
 
-Para materiales escritos, entregar Markdown y PDF por defecto. El Mapa docente usa Markdown navegable, registro JSON, lector `index.html` y grafo HTML; el PDF solo se añade si se pide una copia estática. Un notebook es opcional. Una petición de imagen o vídeo conserva su formato: ni un prompt ni un guion cuentan como archivo final generado. Las infografías requieren una capacidad de imágenes disponible; si falta, esa skill entrega brief y prompt, sin cambiar por defecto a SVG. El grafo del mapa se construye a partir de datos y enlaces, sin generación de imágenes.
+Para materiales escritos, entregar Markdown y PDF por defecto. El Mapa docente usa Markdown navegable, registro JSON, lector `index.html` y grafo HTML; el PDF solo se añade si se pide una copia estática. Un notebook es opcional. Una petición de imagen o vídeo conserva su formato: ni un prompt ni un guion cuentan como archivo final generado. Las infografías requieren una capacidad de imágenes disponible; si falta, sigue el [diagnóstico de imágenes](INSTALACION.md#si-no-se-puede-generar-una-imagen) y entrega el diseño y el prompt reutilizable. El grafo del mapa se construye a partir de datos y enlaces, sin generación de imágenes.
 
 ## Actividades, bancos y evaluación
 

@@ -511,11 +511,14 @@ def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, lang
     preferred_management = p.ENGLISH_MANAGEMENT_DIR if english and previous is None else p.MANAGEMENT_DIR
     dirs = list(p.project_directories(config))
     if config.get("naming"):
-        from .portable import layout
+        from .portable import empty_course, layout, standard_roles
         portable_paths = layout(config["naming"]["language"])
         preferred_management = portable_paths[-1]
         assessments = portable_paths[3]
-        if portable and spaces is not None and assessments in config["spaces"]["submissions"]:
+        if previous is None and config["spaces"] == standard_roles(portable_paths) and empty_course(root):
+            # Validate the entire numbered tree before writing any file. Management is added below.
+            dirs = portable_paths[:-1]
+        elif portable and spaces is not None and assessments in config["spaces"]["submissions"]:
             dirs.extend(path for path in portable_paths if path.startswith(assessments + "/"))
     management = p.management_dir(root, preferred=preferred_management)
     config_path = f"{management}/{p.CONFIG_NAME}"

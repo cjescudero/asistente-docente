@@ -33,7 +33,7 @@ class ProjectCliTests(unittest.TestCase):
         config = json.loads(created.stdout)["config"]
         self.assertFalse(config["sources"]["selected"])
         self.assertFalse((self.course / "Gestión del proyecto").exists())
-        self.assertEqual(list((self.course / "Material generado por IA").iterdir()), [])
+        self.assertEqual(list((self.course / "03-material-generado-ia").iterdir()), [])
         repeat = self.run_cli("init-project", self.course)
         self.assertEqual(json.loads(repeat.stdout)["created"], [])
         check = self.run_cli("check-project", self.course)
@@ -43,6 +43,32 @@ class ProjectCliTests(unittest.TestCase):
         self.assertEqual(selected.returncode, 0)
         check = self.run_cli("check-project", self.course)
         self.assertEqual(json.loads(check.stdout)["selection_status"], "none")
+
+    def test_new_course_has_full_tree_and_instructions_without_extra_approval(self):
+        from docencia.portable import layout
+        for lang in ("es", "en"):
+            root = self.base / lang
+            root.mkdir()
+            args = ("init-project", root, "--layout-language", lang, "--wiki-mode", "manual")
+            preview = json.loads(self.run_cli(*args, "--dry-run").stdout)
+            self.assertEqual(list(root.iterdir()), [])
+            result = json.loads(self.run_cli(*args).stdout)
+            self.assertEqual(result["status"], "ok")
+            self.assertEqual(result["created"], preview["would_create"])
+            self.assertEqual(result["proposals"], [])
+            self.assertEqual(result["config"]["wiki_mode"], "manual")
+            self.assertTrue(all((root / d).is_dir() for d in layout(lang)))
+            agents = root / "AGENTS.md"
+            self.assertIn(layout(lang)[0], agents.read_text(encoding="utf-8"))
+            agents.unlink()
+            self.assertEqual(json.loads(self.run_cli("init-project", root).stdout)["created"], ["AGENTS.md"])
+            self.assertTrue(agents.is_file())
+            assignment = self.base / f"spaces-{lang}.json"
+            assignment.write_text(json.dumps(result["config"]["spaces"]), encoding="utf-8")
+            explicit = self.run_cli("init-project", self.base / f"explicit-{lang}", "--portable",
+                                    "--layout-language", lang, "--spaces", assignment)
+            self.assertEqual(explicit.returncode, 0, explicit.stderr)
+            self.assertEqual(json.loads(explicit.stdout)["created"], result["created"])
 
     def test_existing_agents_is_preserved_even_when_conflicting(self):
         self.course.mkdir()
@@ -142,7 +168,7 @@ class ProjectCliTests(unittest.TestCase):
                 self.assertEqual({path.name for path in self.course.iterdir()}, {"04-evaluaciones"})
 
     def test_optional_notes_flag_creates_default_or_reuses_chosen_folder(self):
-        for flag, name in (([], "Notas del curso"), (["Cuaderno personal"], "Cuaderno personal")):
+        for flag, name in (([], "05-anotaciones"), (["Cuaderno personal"], "Cuaderno personal")):
             with self.subTest(name=name):
                 course = self.base / ("Curso " + name)
                 folder = course / name
@@ -175,10 +201,10 @@ class ProjectCliTests(unittest.TestCase):
         self.run_cli("init-project", self.course)
         old = self.course / "antiguo.md"
         old.write_text("Material original", encoding="utf-8")
-        target = self.course / "Material de la asignatura/original.md"
+        target = self.course / "01-material-docente/original.md"
         target.write_text("Otro material", encoding="utf-8")
         moves = self.base / "moves.json"
-        moves.write_text(json.dumps([{"from": old.name, "to": "Material de la asignatura/original.md"}]), encoding="utf-8")
+        moves.write_text(json.dumps([{"from": old.name, "to": "01-material-docente/original.md"}]), encoding="utf-8")
         result = self.run_cli("plan-migration", self.course, "--moves", moves)
         self.assertEqual(result.returncode, 1, result.stderr)
         self.assertEqual(json.loads(result.stdout)["status"], "invalid")
@@ -187,7 +213,7 @@ class ProjectCliTests(unittest.TestCase):
 
     def test_invalid_configuration_fails_as_json_without_traceback(self):
         self.run_cli("init-project", self.course, "--no-sources")
-        (self.course / "Archivos de gestión del proyecto/proyecto-docente.json").write_text("{invalid", encoding="utf-8")
+        (self.course / "gestion-del-proyecto/proyecto-docente.json").write_text("{invalid", encoding="utf-8")
         result = self.run_cli("check-project", self.course)
         self.assertEqual(result.returncode, 1)
         self.assertEqual(json.loads(result.stdout)["status"], "invalid")

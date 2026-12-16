@@ -1,5 +1,17 @@
 # Historial
 
+## 0.25.0
+
+- Al empezar en una carpeta vacía se crea el árbol numerado completo, incluidas las subcarpetas vacías. La inicialización crea automáticamente `AGENTS.md` si falta, conserva instrucciones existentes y mantiene la aprobación previa de traslados.
+- La inicialización, las infografías y la ayuda distinguen el acceso a Codex con ChatGPT y con clave de API. Si falta el generador, explican las alternativas disponibles y el posible coste antes de utilizar una API independiente.
+- Se actualizan las guías de instalación y uso y la ayuda visual en ambos idiomas.
+
+### English
+
+- Starting in an empty folder creates the complete numbered layout, including empty subfolders. Setup creates a missing `AGENTS.md` automatically, keeps existing instructions and still requires approval before moving originals.
+- Setup, infographics and help distinguish ChatGPT sign-in from API key access in Codex. If image generation is unavailable, the assistant explains alternatives and potential costs before using a separate API.
+- Updated installation and usage instructions and the bilingual interactive guide.
+
 ## 0.24.0
 
 Los nuevos cuestionarios reúnen todos los modelos impresos en un único archivo ofuscado `docente/moodle.gift`. Impórtalo una sola vez en el banco de Moodle con **Obtener categoría del archivo**. Comprueba las categorías y crea una actividad por modelo sin barajar preguntas ni respuestas.

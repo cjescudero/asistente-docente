@@ -38,9 +38,13 @@ Respetar los destinos explícitos acordados dentro del contrato común.
 
 ## Capacidad disponible
 
-Comprobar si el anfitrión dispone de una herramienta de generación de imágenes y seguir sus instrucciones. No depender de un proveedor ni de un nombre de herramienta concreto. Se pueden usar capacidades especializadas disponibles; no exigir generación «nativa propia».
+Antes de preparar un lote, comprueba las herramientas reales de la sesión, incluidas las especializadas disponibles. Usa el generador adecuado según sus instrucciones. ImageGen es una opción, nunca un requisito del estilo. Distingue dibujar imágenes de leerlas o maquetar un PDF. Si el docente pide una diapositiva, produce una sola.
 
-Si no hay generación de imágenes, entregar un **brief visual y un prompt reutilizable**, indicando que la imagen queda pendiente. No sustituirla por SVG, HTML, diapositivas vectoriales o una ilustración programática por defecto; esas alternativas requieren que el usuario las elija. No afirmar que se ha generado o inspeccionado una imagen cuando solo existe un prompt.
+En Codex, si falta el generador, reutiliza el diagnóstico del inicio o consulta solo el estado de acceso visible. Con **cuenta de ChatGPT**, comprueba compatibilidad del plan, modelo y configuración cuando sea posible. Con **clave de API**, explica que el acceso estándar puede dejar fuera el generador integrado. Ofrece iniciar sesión con una cuenta compatible si la institución lo permite, usar la API de imágenes por separado o llevar el prompt a otro generador. Si no consta el modo de acceso, pregunta solo si cambia el siguiente paso. No lo deduzcas de una variable de entorno. No cambies la sesión ni leas credenciales. Si el docente cambia de acceso, comprueba otra vez las herramientas.
+
+Si falta la herramienta o falla, aplica el [diagnóstico de imágenes](../../docs/INSTALACION.md#si-no-se-puede-generar-una-imagen). Describe qué pudiste verificar y el error sin datos privados. No atribuyas el problema a Windows, a la cuenta o a una clave sin evidencia. Si es viable, ofrece una vía alternativa por API con autorización previa de envío y coste. Nunca pidas la clave en el chat. No envíes documentos originales. Con permiso, prueba primero una sola imagen y verifica el archivo antes de continuar. Si falla, detén los reintentos y conserva el trabajo útil.
+
+Si no hay generación de imágenes disponible o autorizada, entregar un **brief visual y un prompt reutilizable**, indicando que la imagen queda pendiente. No sustituirla por SVG, HTML, diapositivas vectoriales o una ilustración programática por defecto; esas alternativas requieren que el usuario las elija. No afirmar que se ha generado o inspeccionado una imagen cuando solo existe un prompt.
 
 Para fórmulas, geometría, magnitudes o datos exactos, usar representación verificable con herramientas adecuadas; no confiar a una imagen generativa la exactitud matemática. Si eso cambia el formato solicitado, explicar el punto y resolver la alternativa con el usuario.
 

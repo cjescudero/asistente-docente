@@ -58,6 +58,18 @@ class PortableTests(unittest.TestCase):
                 self.assertEqual(setup(root, conversation, apply=True, **options)["created"], [])
                 self.assertEqual(load_project(root), config)
 
+    def test_repeat_restores_missing_instructions_only_on_apply(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            setup(root, "en", apply=True)
+            agents = root / "AGENTS.md"
+            original = agents.read_bytes()
+            agents.unlink()
+            self.assertEqual(setup(root, "en")["would_create"], ["AGENTS.md"])
+            self.assertFalse(agents.exists())
+            self.assertEqual(setup(root, "en", apply=True)["created"], ["AGENTS.md"])
+            self.assertEqual(agents.read_bytes(), original)
+
     def test_preserve(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

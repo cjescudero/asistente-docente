@@ -1,6 +1,6 @@
 # Nombres y migración / Portable courses
 
-Para cursos nuevos ofrece el [árbol numerado](PROYECTO-DOCENTE.md) en el idioma elegido para las carpetas. Desde la raíz del plugin usa el intérprete preparado. Para ejecutar desde otra carpeta incluye la raíz del paquete en PYTHONPATH. El primer comando solo muestra la propuesta. Añade `--apply` tras acordarla. Usa `--language` para la conversación. Tanto aquí como en `init-project --portable`, puedes indicar `--layout-language` para los nombres de las carpetas nuevas y `--output-language` para el idioma habitual de los materiales. Ambos toman por defecto el idioma de conversación en un curso nuevo.
+Al iniciar un curso vacío crea con `python scripts/docencia.py init-project RUTA` el [árbol numerado](PROYECTO-DOCENTE.md) en el idioma elegido para las carpetas. Desde la raíz del plugin usa el intérprete preparado. Para ejecutar desde otra carpeta incluye la raíz del paquete en PYTHONPATH. El primer ejemplo de abajo muestra una previsualización alternativa. Para aplicar ese ejemplo añade `--apply`. El encargo de iniciar un curso vacío ya incluye la creación de las carpetas y de `AGENTS.md`. Usa `--language` para la conversación. Tanto aquí como en `init-project --portable`, puedes indicar `--layout-language` para los nombres de las carpetas nuevas y `--output-language` para el idioma habitual de los materiales. Ambos toman por defecto el idioma de conversación en un curso nuevo.
 
 ```sh
 python -m docencia.portable RUTA --language es --layout-language en --output-language es
@@ -42,7 +42,7 @@ Ejecuta la escritura tras acordar la propuesta. Comprueba el código de salida, 
 
 El agente puede preparar la estructura y las asignaciones aunque Python falte o falle al ejecutarse:
 
-1. Inspecciona la raíz con las herramientas de archivos. Presenta el [árbol portable en español o inglés](PROYECTO-DOCENTE.md) y acuerda el idioma, las rutas y el alcance con el docente. Si hay originales o una configuración previa, conserva sus ubicaciones y ajustes. Haz únicamente las adiciones acordadas. Aplaza la migración y el inventario hasta que funcionen las utilidades.
+1. Inspecciona la raíz con las herramientas de archivos. Si está vacía, aplica el [árbol portable en español o inglés](PROYECTO-DOCENTE.md) completo, incluidas todas las subcarpetas vacías, según el idioma de la petición o la preferencia del docente. Si hay originales o una configuración previa, conserva sus ubicaciones y ajustes. Haz únicamente las adiciones acordadas. Aplaza la migración y el inventario hasta que funcionen las utilidades.
 2. Crea las carpetas acordadas con los nombres portables y las modalidades de evaluación que procedan. Para un curso sin configurar, escribe el siguiente ejemplo en `gestion-del-proyecto/proyecto-docente.json` en UTF-8 o reutiliza la carpeta de gestión existente. Ajusta las asignaciones a las rutas acordadas, relativas a la raíz del curso. Puedes referenciar carpetas originales con sus nombres exactos y omitir `notes` si ese espacio no se ha acordado. Para inglés, usa las rutas del árbol inglés para los espacios nuevos y guarda el archivo en `project-management/` si la gestión es nueva. Guarda el idioma de las carpetas en `naming.language` y el de conversación en `languages.conversation` de forma independiente. Añade `languages.materials` si el docente fija un idioma para los materiales. El ejemplo deja pendiente la selección de fuentes de la wiki.
 
    ```json
@@ -62,7 +62,7 @@ El agente puede preparar la estructura y las asignaciones aunque Python falte o 
    }
    ```
 
-3. Prepara `AGENTS.md` con las asignaciones, los criterios de privacidad y la consulta de las instrucciones del plugin para cada flujo. Incluye la confirmación previa de traslados y la selección explícita de fuentes del mapa. Conserva el contenido que ya haya escrito el docente y consulta cualquier conflicto. La carpeta de gestión funcionará aunque quede visible.
+3. Si falta, crea automáticamente `AGENTS.md` en la raíz, sin pedir otra confirmación, con las asignaciones, los criterios de privacidad y la consulta de las instrucciones del plugin para cada flujo. Incluye la confirmación previa de traslados y la selección explícita de fuentes del mapa. Conserva el contenido que ya haya escrito el docente y consulta cualquier conflicto. La carpeta de gestión funcionará aunque quede visible.
 4. Comprueba las carpetas y vuelve a leer los archivos escritos. Indica qué quedó preparado y deja para más adelante los comandos de inventario, traslado con registro y generación de PDF. Si el docente quiere recuperar esas funciones en Windows, consulta la [guía de recuperación](INSTALACION.md#si-python-falla-al-iniciar-en-windows).
 
 For an English layout without a verified interpreter, follow the same file-based steps. Use `project-management/proyecto-docente.json` with English paths and set `naming.language` to `en`. Keep the conversation and material preferences independent. Keep source selection pending until the teacher authorises it. Preserve any existing course instructions and settings.
