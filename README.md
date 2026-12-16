@@ -1,5 +1,7 @@
 # Asistente docente / Teaching Assistant
 
+[![DOI permanente en Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.23454378.svg)](https://doi.org/10.5281/zenodo.23454378)
+
 [Estructura portable y migración](docs/PORTABLE.md)
 
 [English — Installation and first course](README.en.md) · Español
