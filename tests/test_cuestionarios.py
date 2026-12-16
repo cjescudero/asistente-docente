@@ -211,7 +211,7 @@ class ExamTests(unittest.TestCase):
         manifest = self.build(models=6)
         for model in manifest["models"]:
             gift = (self.root / "output" / model["files"]["gift"]).read_text(encoding="utf-8")
-            parsed = parse_gift(gift)
+            parsed = [q for q in parse_gift(gift) if q["category"] == model["moodle_category"]]
             self.assertEqual(len(parsed), len(model["questions"]))
             for source, obfuscated in zip(model["questions"], parsed):
                 self.assertEqual(obfuscated["prompt"], f"Pregunta {source['number']:02d}")

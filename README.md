@@ -158,7 +158,7 @@ consulta los índices disponibles y propone siguientes pasos con sus entradas.
 - **Actividades:** diálogo sobre conocimientos, fuentes y condiciones de IA;
   enunciado, plantillas pertinentes y rúbrica completa reservada al docente.
 - **Cuestionarios:** preguntas vinculadas a materiales o actividades,
-  reparto de contenidos y dificultad, modelos PDF y GIFT ofuscado sincronizados.
+  reparto de contenidos y dificultad, modelos PDF y un único `moodle.gift` ofuscado. Impórtalo una sola vez con **Obtener categoría del archivo** y crea un cuestionario por modelo.
 - **Corrección:** evidencias por criterio y actualización de una copia de la
   hoja de tarea o del libro de calificaciones, con identificadores explícitos.
 - **Feedback de cuestionario:** hasta tres dificultades prioritarias y recomendaciones

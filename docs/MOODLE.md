@@ -77,7 +77,7 @@ unicidad en una exportación reciente del mismo curso.
 
 ## Cuestionarios en papel y cuestionarios ofuscados
 
-GIFT es un formato de texto para preguntas de Moodle; no es el formato de imagen GIF. Un GIFT ofuscado reduce el contenido visible a números de pregunta y etiquetas de respuesta. El archivo contiene claves y pesos necesarios para corregir: conservarlo como material docente.
+GIFT es un formato de texto para preguntas de Moodle; no es el formato de imagen GIF. Un GIFT ofuscado reduce el contenido visible a números de pregunta y etiquetas de respuesta. El archivo único `docente/moodle.gift` reúne todos los modelos, cada uno en su categoría. En inglés se guarda en `instructor/` y con salida plana en la raíz del lote. El archivo contiene claves y pesos necesarios para corregir: conservarlo como material docente.
 
 ## Preparar y comprobar los modelos
 
@@ -95,14 +95,14 @@ Revisar todos los modelos antes de imprimir. La pregunta 1 y la opción A del pa
 
 Aplicar el [acompañamiento](#acompañamiento-en-moodle) una acción por turno. Desglosar cada apartado en los pasos que necesite el profesor. Los rótulos varían entre versiones. Si ya hay modelos, reutilizar la edición que se imprimió.
 
-1. **Identificar el lote.** Mostrar título, modelo impreso, ID, GIFT ofuscado, categoría exacta, número de preguntas y referencias del manifiesto. Por ejemplo, para Modelo 01 con ID A, `modelo-A.gift` y `A-P001`, `A-P002`… No deducir la correspondencia por orden de carpetas. Comparar con el PDF realmente impreso. Usar la [comprobación local](#comprobación-local-del-orden).
-2. **Elegir el banco del curso.** Abrir el curso correcto y localizar **Más → Banco de preguntas** o **Bancos de preguntas**. Elegir el banco de destino y comprobar si ya existe la categoría del modelo. Si contiene preguntas, comprobar si es el mismo lote antes de continuar. No duplicar, reemplazar ni borrar a ciegas.
-3. **Importar.** Desde el banco elegir **Importar → Formato GIFT**. Activar **Obtener categoría del archivo** si está disponible. Comprobar el contexto del curso. Si no se admite la categoría del archivo, acordar la categoría equivalente y seleccionarla explícitamente. Elegir UTF-8 y error ante calificaciones incompatibles si se ofrece. Adjuntar únicamente el GIFT ofuscado del modelo. Confirmar destino y archivo antes de pulsar **Importar**. Revisar errores, recuento y referencias en la categoría resultante. No aceptar redondeos de pesos sin revisar.
+1. **Identificar el lote.** Mostrar título, modelo impreso, ID, GIFT ofuscado, categoría exacta, número de preguntas y referencias del manifiesto. Por ejemplo, para Modelo 01 con ID A, `moodle.gift` y `A-P001`, `A-P002`… No deducir la correspondencia por orden de carpetas. Comparar con el PDF realmente impreso. Usar la [comprobación local](#comprobación-local-del-orden).
+2. **Elegir el banco del curso.** Abrir el curso correcto y localizar **Más → Banco de preguntas** o **Bancos de preguntas**. Elegir el banco de destino y comprobar si ya existen las categorías de los modelos. Si contiene preguntas, comprobar si es el mismo lote antes de continuar. No duplicar, reemplazar ni borrar a ciegas.
+3. **Importar una sola vez.** Desde el banco elegir **Importar → Formato GIFT**. Activar **Obtener categoría del archivo** si está disponible. Comprobar el contexto del curso. Si no se pueden respetar las categorías del archivo, detenerse para evitar mezclar los modelos. Elegir UTF-8 y error ante calificaciones incompatibles si se ofrece. Adjuntar únicamente `moodle.gift` con todos los modelos. Confirmar destino y archivo antes de pulsar **Importar**. Revisar errores, recuento y referencias en cada categoría resultante. No aceptar redondeos de pesos sin revisar.
 4. **Crear una actividad oculta por modelo.** Activar edición, seleccionar **Añadir una actividad o recurso → Cuestionario** y titular con cuestionario y modelo. Mantenerla oculta. Acordar acceso por modelo o grupo, disponibilidad, duración, intentos y nota máxima. En **Comportamiento de las preguntas** desactivar barajar dentro de las preguntas. Comprobar también las opciones de cada pregunta. En **Opciones de revisión** impedir que se revelen soluciones, corrección o comentarios durante el periodo reservado. Guardar y comprobar.
 5. **Añadir preguntas fijas.** Abrir **Preguntas → Agregar → Del banco de preguntas**. Filtrar solo la categoría de ese modelo, sin subcategorías. Ordenar por **nombre** ascendente (referencia interna), nunca por enunciado, fecha ni ID de base de datos. Seleccionar las referencias exactas, comprobando todas las páginas. No añadir preguntas aleatorias. Si no se puede ordenar, añadir una a una siguiendo el manifiesto.
 6. **Comprobar el orden resultante.** En la actividad desmarcar **Barajar** en cada sección. Verificar todas las posiciones de principio a fin, incluidos los cambios de página. El orden al marcar las casillas del banco no garantiza el orden de inserción. Recolocar las referencias discordantes con los controles de movimiento y volver a comprobar. Ante intentos reales existentes, detenerse y consultar al docente sin borrar intentos ni alterar la prueba.
 7. **Comparar con el papel.** En vista previa y, cuando sea posible, vista de estudiante de prueba, contrastar cada número, tipo y etiqueta en orden. `A-P002` debe ocupar el puesto 2 y mostrar «Pregunta 02». Las letras A, B… deben mantener el orden impreso incluso cuando la correcta sea B. Verificar selección única, múltiple, verdadero/falso como dos opciones y numéricas sin letras. Revisar pesos, tolerancias, puntos por pregunta, escala y [penalizaciones efectivas](PUNTUACION-CUESTIONARIOS.md) con casos de prueba sin intentos reales. Comprobar que no aparecen textos reservados. Si falla, indicar al profesor cómo corregirlo con el cuestionario oculto y repetir la comparación completa.
-8. **Habilitar por separado.** Repetir el circuito para cada modelo. Resumir qué se comprobó y qué falta. Indicar al profesor cómo hacerlo visible solo tras verificar su correspondencia, sus destinatarios y su ventana de acceso. Nunca entregar el GIFT, las claves ni el manifiesto al alumnado.
+8. **Habilitar por separado.** Repetir los pasos 4 a 7 por modelo sin volver a importar el archivo. Resumir qué se comprobó y qué falta. Indicar al profesor cómo hacerlo visible solo tras verificar su correspondencia, sus destinatarios y su ventana de acceso. Nunca entregar el GIFT, las claves ni el manifiesto al alumnado.
 
 ### Comprobación local del orden
 
@@ -216,7 +216,7 @@ Referencias oficiales: [uso de tareas](https://docs.moodle.org/en/Using_Assignme
 
 ## Categorías de los modelos
 
-Cada GIFT incluye, por ejemplo:
+Cada bloque de preguntas de `moodle.gift` comienza con una directiva como la del primer modelo:
 
 ```gift
 $CATEGORY: $course$/top/RespuestasCuestionariosOffline/Talleres 5-8/Modelo 01
@@ -228,8 +228,7 @@ archivos, preguntas originales, opciones, pesos y tolerancias. Los IDs técnicos
 A, B… siguen identificando archivos y cruces de resultados; el nombre visible
 se muestra en el PDF y en la categoría. El LEEME explica ambas correspondencias.
 
-Importar cada GIFT en el banco de preguntas del curso, activando el uso de las
-categorías del archivo cuando Moodle ofrezca esa opción. Comprobar el árbol
+En el segundo bloque la ruta termina en `Modelo 02` y las referencias comienzan por `B-P001`. Todos los modelos comparten la ruta `files.gift` del manifiesto. Para lotes anteriores con rutas distintas, respetar los archivos indicados. Comprobar el árbol
 `RespuestasCuestionariosOffline → título → Modelo 01` y el recuento; crear después
 el cuestionario con las preguntas de ese modelo en su orden, sin barajar opciones.
 Importar preguntas no crea ni configura la actividad cuestionario.

@@ -6,7 +6,7 @@ import json
 from itertools import zip_longest
 from pathlib import Path
 
-from .cuestionarios import obfuscated_gift, reference, verify_obfuscated
+from .cuestionarios import moodle_gift, reference
 from .feedback import _check_question
 from .gift import parse_gift
 
@@ -44,9 +44,10 @@ def check_moodle(manifest_path, model_id, order=None):
                       "labels": [o["label"] for o in question.get("options", [])]})
     gift = local_file(model["files"]["gift"])
     text = gift.read_text(encoding="utf-8-sig")
-    if not slots or text != obfuscated_gift(model):
+    # Previously issued quizzes may have a separate file for each form.
+    group = [m for m in models if m["files"]["gift"] == model["files"]["gift"]]
+    if not slots or text != moodle_gift(group):
         raise ValueError("GIFT distinto del modelo generado / GIFT differs from generated form")
-    verify_obfuscated(model, text)
     differences = []
     if order is not None:
         for i, (expected, observed) in enumerate(zip_longest((s["reference"] for s in slots), order), 1):

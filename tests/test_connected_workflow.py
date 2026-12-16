@@ -73,7 +73,7 @@ class ConnectedWorkflowTests(unittest.TestCase):
         self.assertEqual(len(student_files), 3)
         self.assertTrue(all(path.suffix == ".html" for path in student_files))
         self.assertTrue((self.exams / "_datos_internos/manifest.json").is_file())
-        self.assertEqual(len(list((self.exams / "docente").glob("*.gift"))), 3)
+        self.assertEqual([p.name for p in (self.exams / "docente").glob("*.gift")], ["moodle.gift"])
         state = json.loads((self.exams / "_datos_internos/material-docente.json").read_text(encoding="utf-8"))
         self.assertEqual(state["status"], "borrador")
         self.assertIn("borrador", (self.exams / "LEEME.md").read_text(encoding="utf-8"))

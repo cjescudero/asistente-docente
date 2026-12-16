@@ -1,5 +1,17 @@
 # Historial
 
+## 0.24.0
+
+Los nuevos cuestionarios reúnen todos los modelos impresos en un único archivo ofuscado `docente/moodle.gift`. Impórtalo una sola vez en el banco de Moodle con **Obtener categoría del archivo**. Comprueba las categorías y crea una actividad por modelo sin barajar preguntas ni respuestas.
+
+El manifiesto y la comprobación local conservan las correspondencias de cada modelo. También se pueden verificar los lotes anteriores con archivos separados.
+
+### English
+
+New quizzes include all printed forms in a single masked file, `instructor/moodle.gift`. Import it once into the Moodle question bank with **Get category from file** enabled. Check the categories and create one quiz per form with question and answer shuffling disabled.
+
+The manifest and local checks preserve each form’s mappings. Previously issued quizzes with separate files can still be checked.
+
 ## 0.23.1
 
 Los dos README, la ayuda y la guía de publicación utilizan únicamente el [DOI permanente del proyecto](https://doi.org/10.5281/zenodo.23454378) para citar Asistente docente.

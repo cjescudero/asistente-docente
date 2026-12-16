@@ -1,6 +1,6 @@
 ---
 name: cuestionarios-modelos-imprimir-evaluar
-description: "Combinar bancos GIFT de materiales o actividades para preparar modelos de cuestionario equilibrados, PDF de estudiante, solucionarios y GIFT ofuscados coherentes con su manifiesto Moodle. Usar también para preparar Moodle con modelos existentes, importar GIFT ofuscado y ordenar el cuestionario según el papel. Usar también con un único banco. No inventar preguntas durante la composición ni importar automáticamente en Moodle. Build balanced printable quiz forms, teacher keys and matching masked Moodle GIFT files from question banks. E.g. “Prepare four printable quiz forms” or “Guide me through setting up these quizzes in Moodle.”"
+description: "Combinar bancos GIFT de materiales o actividades para preparar modelos de cuestionario equilibrados, PDF de estudiante, solucionarios y un único GIFT ofuscado con una categoría por modelo. Usar también para preparar Moodle con modelos existentes, importar GIFT ofuscado y ordenar el cuestionario según el papel. Usar también con un único banco. No inventar preguntas durante la composición ni importar automáticamente en Moodle. Build balanced printable quiz forms, teacher keys and one masked Moodle GIFT file with a category per form from question banks. E.g. “Prepare four printable quiz forms” or “Guide me through setting up these quizzes in Moodle.”"
 ---
 
 # Cuestionarios: creación de modelos para imprimir y evaluar
@@ -30,6 +30,8 @@ no imprimirlas como instrucciones del alumnado.
 Si el profesor utiliza [otro LMS](../../docs/OTROS-LMS.md#recoger-respuestas-de-un-modelo-impreso), guiar la prueba de dos preguntas con la ayuda del proyecto. Comprobar la equivalencia del modelo, el orden, la puntuación y la exportación antes de habilitarlo. Reservar las instrucciones siguientes para Moodle.
 
 Si ya existen modelos, pasar directamente al [acompañamiento en Moodle](../../docs/MOODLE.md#acompañamiento-en-moodle) y [preparar cada modelo](../../docs/MOODLE.md#preparar-moodle-por-modelo) sin regenerar el cuestionario. El profesor realiza cada operación en Moodle. Indicarle un solo paso, explicar el resultado esperado y esperar su confirmación antes de continuar. No ofrecer realizar las operaciones en su nombre.
+
+Generar un solo `moodle.gift` por cuestionario, con una directiva `$CATEGORY:` por modelo. Guiar al profesor para importarlo **una sola vez** con **Obtener categoría del archivo**. Revisar recuentos en todas las categorías antes de crear una actividad por modelo. Ante incidencias, comprobar qué se importó para evitar duplicados. Para lotes existentes seguir las rutas reales del manifiesto.
 
 Usar `check-moodle` para contrastar el GIFT ofuscado y las referencias en el orden observado. Comprobar categoría, actividad oculta por modelo, orden de posiciones, opciones sin barajar, revisión, puntuaciones y vista del alumnado frente al papel. Si hay discrepancias, guiar al profesor para que las corrija y repita la verificación antes de habilitar el cuestionario. Mantener el estado por modelo sin divulgar datos académicos.
 

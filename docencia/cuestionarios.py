@@ -87,6 +87,20 @@ def obfuscated_gift(model: dict) -> str:
     return "\n\n".join(chunks) + "\n"
 
 
+def moodle_gift(models: list[dict]) -> str:
+    """One import file, with a blank line before each new category."""
+    if len({m["id"] for m in models}) != len(models):
+        raise ValueError("ID de modelo duplicado / Duplicate form ID")
+    if len({m["moodle_category"] for m in models}) != len(models):
+        raise ValueError("Categoría duplicada / Duplicate category")
+    blocks = []
+    for model in models:
+        block = obfuscated_gift(model)
+        verify_obfuscated(model, block)
+        blocks.append(block)
+    return "\n".join(blocks)
+
+
 def verify_obfuscated(model: dict, text: str):
     t = QuizText(model.get("language", "es"))
     parsed = parse_gift(text)
@@ -280,13 +294,10 @@ def build_cuestionarios(bank_path: str | Path | None, output_dir: str | Path, *,
                 prepared["quota_label"] = selection["selection"]["quotas"][quota]["label"]
             model["coverage"] = coverage_report(selections[i], metadata, selection["selection"]["quotas"])
         built.append(model)
-    # Validar todos los HTML y GIFT antes de escribir cualquier resultado.
-    rendered = []
-    for model in built:
-        gift = obfuscated_gift(model)
-        verify_obfuscated(model, gift)
-        rendered.append((render_model(model, title, teacher=False),
-                         render_model(model, title, teacher=True), gift))
+    # Validar todos los modelos antes de escribir cualquier resultado.
+    gift = moodle_gift(built)
+    rendered = [(render_model(model, title, teacher=False),
+                 render_model(model, title, teacher=True)) for model in built]
     if layout != "flat" and catalog is not None and selection_target.read_bytes() != selection["selection_bytes"]:
         raise ValueError(diagnostic("La selección cambió durante la preparación del cuestionario."))
     output.mkdir(parents=True, exist_ok=True)
@@ -324,7 +335,10 @@ def build_cuestionarios(bank_path: str | Path | None, output_dir: str | Path, *,
     manifest["selection_report"] = selection_diversity(built, metadata, used)
     if catalog is not None:
         manifest["selection_report"]["coverage"] = {model["id"]: model["coverage"] for model in built}
-    for model, (student, teacher, gift) in zip(built, rendered):
+    gift_path = teacher_dir / "moodle.gift"
+    gift_path.write_text(gift, encoding="utf-8", newline="\n")
+    gift_ref = (f"../{teacher_dir.name}/" if layout != "flat" else "") + gift_path.name
+    for model, (student, teacher) in zip(built, rendered):
         stem = f"{t('modelo')}-{model['id']}"
         for role, content in [("student", student), ("teacher", teacher)]:
             role_dir = (base / t("alumnado") if layout != "flat" and role == "student"
@@ -338,9 +352,7 @@ def build_cuestionarios(bank_path: str | Path | None, output_dir: str | Path, *,
             model["pdf_status"][role] = status
             if ok:
                 model["files"][f"{role}_pdf"] = prefix + pdf.name
-        gift_path = teacher_dir / f"{stem}.gift"
-        gift_path.write_text(gift, encoding="utf-8")
-        model["files"]["gift"] = (f"../{teacher_dir.name}/" if layout != "flat" else "") + gift_path.name
+        model["files"]["gift"] = gift_ref
     (output / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     if catalog is not None:
         (output / "coverage.json").write_text(
@@ -351,12 +363,13 @@ def build_cuestionarios(bank_path: str | Path | None, output_dir: str | Path, *,
         record_path.write_text(
             json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         links = ["## " + t("Modelos y archivos") + "\n"]
+        links.append(f"[{t('GIFT para Moodle')}]({gift_ref.removeprefix('../')})\n")
         for model in built:
             files = model["files"]
             name = model["id"]
             labels = [("student_html", f"{t('Modelo')} {name} (HTML)"),
                       ("student_pdf", t("PDF para imprimir")), ("teacher_html", t("Solucionario")),
-                      ("teacher_pdf", t("PDF docente")), ("gift", t("GIFT para Moodle"))]
+                      ("teacher_pdf", t("PDF docente"))]
             items = [f"[{label}]({files[key].removeprefix('../')})" for key, label in labels if key in files]
             links.append(f"- **{model['name']} (ID {name}):** " + " · ".join(items)
                          + f". {t('Categoría Moodle')}: `{model['moodle_category']}`")
@@ -370,12 +383,12 @@ def build_cuestionarios(bank_path: str | Path | None, output_dir: str | Path, *,
         links.append("\n" + " · ".join(controls) + "\n")
         intro = (
             "# Prepared quiz\n\nStatus: **draft**.\n\n"
-            "Open the printable models in `students/` and the answer keys and Moodle GIFT files in "
+            "Open the printable models in `students/` and the answer keys and Moodle GIFT file in "
             "`instructor/`. The manifest and frozen sources are in `_datos_internos/`. "
             "Check each model and its answer mappings before use. Update the status here and "
             "in the material record.\n\n"
             "Ask for step-by-step guidance as you set up Moodle. "
-            "Import the masked GIFT by category. Create one hidden quiz per form. Disable both "
+            "Import moodle.gift once for all forms with ‘Get category from file’ enabled. Create one hidden quiz per form. Disable both "
             "question and answer shuffling. Compare every reference and option with the printed "
             "form in preview before making it available.\n\n"
             "After marking, use the manifest, question-level results and Moodle gradebook to prepare "
@@ -387,7 +400,7 @@ def build_cuestionarios(bank_path: str | Path | None, output_dir: str | Path, *,
             "Revisar modelos y correspondencias antes de utilizarlos. Actualizar el estado en este "
             "documento y en el registro técnico, sin mover los archivos.\n\n"
             "Pide al asistente que te guíe mientras preparas Moodle paso a paso. "
-            "Importa el GIFT ofuscado por categoría. Crea un cuestionario oculto por modelo. "
+            "Importa moodle.gift una sola vez para todos los modelos con «Obtener categoría del archivo». Crea un cuestionario oculto por modelo. "
             "Desactiva la mezcla de preguntas y respuestas. Antes de habilitarlo, compara todas las "
             "referencias y opciones de la vista previa con el papel.\n\n"
             "Después de la evaluación, se podrá preparar feedback con el manifiesto, el detalle por "

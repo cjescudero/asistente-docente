@@ -172,7 +172,7 @@ flowchart TD
     E --> F[Congelar bancos y correspondencias en el manifiesto]
     F --> G[PDF del alumnado]
     F --> H[Solucionarios docentes]
-    F --> I[GIFT ofuscados con categorías por modelo]
+    F --> I[Un GIFT con una categoría por modelo]
     G --> J[Revisar orden, opciones, pesos y legibilidad]
     H --> J
     I --> J
@@ -191,7 +191,7 @@ Si el campus es otro, salta a [la prueba con dos preguntas](OTROS-LMS.md#recoger
 
 ```mermaid
 flowchart TD
-    A[GIFT ofuscados y manifiesto] --> B[Importar preguntas por categorías de modelo]
+    A[GIFT único y manifiesto] --> B[Importar una vez con las categorías del archivo]
     B --> C[Crear un cuestionario Moodle para cada modelo]
     C --> D[Ordenar por referencia y verificar cada posición del papel]
     D --> E[Desactivar mezclas de preguntas y respuestas]

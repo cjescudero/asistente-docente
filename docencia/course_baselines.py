@@ -113,7 +113,8 @@ def _related(root, config, data, name, manifest):
                     raise ValueError("Ruta fuera del modelo / Path outside quiz form")
                 if PurePosixPath(path).name.startswith("."):
                     raise ValueError("Archivo oculto / Hidden file")
-                add(path)
+                if path not in hashes:
+                    add(path)
     except (AttributeError, KeyError, TypeError) as exc:
         raise ValueError("Manifiesto inválido / Invalid quiz manifest") from exc
     return hashes
