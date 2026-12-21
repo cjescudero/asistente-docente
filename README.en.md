@@ -13,7 +13,7 @@ The [platform guide](docs/OTROS-LMS.md) explains alternatives to the Moodle work
 
 Turn course materials into a linked course wiki, assignments, study notes, printable quizzes and individual Moodle feedback. Bring your existing course folder. You choose the sources, the language of the materials and which files students receive.
 
-**Adapting the assistant for a study?** The [researcher guide](docs/RESEARCHER-GUIDE.md) maps all fourteen skills to their source files and shows how to test a change on a synthetic course.
+**Adapting the assistant for a study?** The [researcher guide](docs/RESEARCHER-GUIDE.md) maps all fifteen skills to their source files and shows how to test a change on a synthetic course.
 
 ## Install and start
 
@@ -65,6 +65,10 @@ You can say **“Speak to me in English and write the student handout in Spanish
 To request a particular writing style, name it alongside the task. Try **“Design a lab activity and write the student instructions in plain technical English”** or **“Build the course wiki in plain Spanish.”** The English style draws on ASD-STE100 and adapts to your readers and subject. Both styles are optional. [Language and style choices](docs/LANGUAGES.md).
 
 PDF export uses Python, Playwright and Chromium. For assistance, ask **“Check whether I can generate PDFs on this computer.”** If PDF generation is unavailable, you can review the editable source and HTML. Folder names describe the intended audience. Check actual file-sharing permissions before distributing student materials.
+
+## Review handwritten scans
+
+Ask “Digitise the complete exam and show me one uncertain reading at a time.” The digital document includes questions, answers, editable equations, tables and drawings. The [local reviewer](docs/MANUSCRITOS.md#english-quick-start) keeps teacher hints separate and requires explicit confirmation. Grading is a separate task.
 
 ## Images in Codex
 

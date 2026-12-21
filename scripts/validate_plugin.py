@@ -15,6 +15,7 @@ from validate_library import _links
 from sync_manifests import generated_files
 
 DISPLAY_NAMES = {
+    "manuscritos-revision": "Manuscritos / Handwriting: revisión",
     "actividades-evaluacion": "Actividades / Activities: grading",
     "actividades-preparacion": "Actividades / Activities: design",
     "apuntes-estudio-creacion": "Apuntes / Study notes",

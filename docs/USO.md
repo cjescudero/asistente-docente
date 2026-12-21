@@ -1,6 +1,6 @@
 # Uso de Asistente docente
 
-El plugin reúne catorce skills que comparten criterios de claridad y trazabilidad.
+El plugin reúne quince skills que comparten criterios de claridad y trazabilidad.
 Se puede pedir directamente el resultado en lenguaje natural, sin conocer sus
 nombres. Para descubrir el siguiente paso, pregunta **«¿Qué puedo hacer ahora
 con mi asignatura?»**. La ficha del curso ayuda cuando hay decisiones docentes
@@ -16,6 +16,7 @@ relevantes; no es un trámite obligatorio para cada petición.
 | Generar o regenerar el lector HTML de la wiki y su grafo | [Mapa docente: creación y visualización](../skills/mapa-docente-creacion-visualizacion/SKILL.md) |
 | Diseñar por diálogo enunciados, plantillas y rúbrica docente | [Actividades: preparación](../skills/actividades-preparacion/SKILL.md) |
 | Teoría y materiales de estudio | [Apuntes estudio: creación](../skills/apuntes-estudio-creacion/SKILL.md) |
+| Transcribir escaneos y revisar lecturas | [Manuscritos: revisión](../skills/manuscritos-revision/SKILL.md) · [Guía](MANUSCRITOS.md) |
 | Corregir trabajos y preparar notas y feedback para Moodle | [Actividades: evaluación](../skills/actividades-evaluacion/SKILL.md) |
 | Bancos asociados a materiales y actividades | [Cuestionarios: creación de bancos de preguntas](../skills/cuestionarios-bancos-preguntas-creacion/SKILL.md) |
 | Combinar bancos en modelos impresos y respuestas ofuscadas | [Cuestionarios: creación de modelos para imprimir y evaluar](../skills/cuestionarios-modelos-imprimir-evaluar/SKILL.md) |

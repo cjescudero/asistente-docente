@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Manuscritos · Manuscripts</title>
+<style>
+:root{--ink:#163935;--green:#006954;--dim:#516b65;--line:#d5e0dc;--paper:#f5f6f1;--mint:#e7f4ed}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:#113f38;color:white}
+.bar,main{max-width:1320px;margin:auto;padding:20px clamp(14px,4vw,48px)}
+.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.3px}
+svg{color:#f7d893}
+#count{font-variant-numeric:tabular-nums;font-size:.92rem}
+progress{display:block;width:100%;height:5px;border:none;appearance:none;background:#295752}
+progress::-webkit-progress-bar{background:#295752}
+progress::-webkit-progress-value{background:#8ad6b6}
+progress::-moz-progress-bar{background:#8ad6b6}
+h1,h2,h3,p,figure{margin:0}
+h1{font:500 clamp(26px,3vw,38px)/1.22 Georgia,serif;letter-spacing:-.6px}
+h2{font-size:1.04rem}h3,label{font-weight:650;font-size:.94rem}
+p{margin-top:7px;color:var(--dim);font-size:.92rem}
+.tag{color:var(--green);font-weight:650;font-size:.89rem}
+#work{display:grid;grid-template-columns:1.12fr 1fr;gap:20px;align-items:start;margin-top:18px}
+section,aside{min-width:0;background:white;border-radius:16px;border:1px solid var(--line);padding:clamp(16px,2vw,26px)}
+section{box-shadow:0 6px 18px #204a3c06}
+figure+figure,.group{margin-top:20px}
+figcaption{font-size:.94rem;font-weight:650;margin-bottom:8px}
+.photo{padding:0;width:100%;display:grid;place-items:center;cursor:zoom-in;background:#eef0ec;overflow:hidden}
+.photo img{display:block;max-width:100%;width:100%;object-fit:contain;min-height:110px;max-height:28vh}
+#context{max-height:43vh}
+label{display:block;margin-bottom:6px}
+textarea,button{font:inherit;color:inherit;border:1px solid #b9cac5;border-radius:9px;background:white}
+textarea{width:100%;display:block;padding:11px 12px;resize:vertical;min-height:66px}
+button{cursor:pointer;min-height:41px;font-size:.93rem;line-height:1.35;padding:9px 14px;font-weight:600;white-space:pre-wrap;max-width:100%}
+button:enabled:hover{border-color:var(--green);background:var(--mint)}
+:focus-visible{outline:3px solid #147ab2;outline-offset:3px}
+button:disabled{opacity:.48;cursor:default}
+.primary,.primary:enabled:hover{color:white;background:var(--green);border-color:var(--green)}
+.primary:enabled:hover{background:#004c3c}
+#phrase{font:1.23rem/1.65 Georgia,serif;white-space:pre-wrap;border-left:3px solid #e8ad41;padding:8px 15px;background:#fffbef;margin-top:11px}
+mark{color:#462f00;background:#ffe195;padding:2px 0}
+.actions,.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.actions button{flex:auto}
+.choices button{color:var(--green);border-radius:8px;background:#f7fbf9;font-family:Georgia,serif;font-size:1.1rem}
+.choices button[aria-pressed=true]{border-color:var(--green);background:var(--mint)}
+aside{background:#eff7f5;padding:16px;margin-top:18px}
+aside textarea{font-size:.94rem}
+aside button{margin-top:9px}
+#rounds button{margin-top:0}
+#rounds article{padding:12px 0;border-top:1px solid #c7dfd7;margin-top:12px}
+#rounds p{white-space:pre-wrap}
+.pending{background:#ffefd0;color:#6b4904;padding:11px;border-radius:8px}
+#error{background:#ffebe5;color:#852e14;border-radius:10px;padding:14px;margin-bottom:14px}
+#end{max-width:650px;margin:32px auto}
+#end p{margin:14px 0}
+dialog{background:var(--paper);border:none;border-radius:14px;width:min(96vw,1500px);max-width:96vw;color:inherit;padding:12px}
+dialog::backdrop{background:#061f1dc7}
+#viewport{overflow:auto;max-height:74vh;margin-top:10px}
+#large{display:block;width:100%;margin:auto}
+footer{padding:12px 0;text-align:center}
+@media(min-width:950px){#photos{position:sticky;top:10px}}
+@media(max-width:850px){#work{grid-template-columns:1fr;gap:12px}#context{max-height:26vh}.bar{padding-block:14px}}
+</style>
+</head>
+<body>
+<header>
+<div class="bar">
+<div class="brand"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16 15 4l5 5L8 21H3zM12 7l5 5M3 16l5 5M13 21h8"/></svg>
+<span data-en="Manuscript review">Revisión de manuscritos</span></div>
+<span id="count" aria-live="polite"></span>
+</div>
+<progress id="progress" aria-label="Progreso / Progress"></progress>
+</header>
+<main>
+<div id="error" role="alert" hidden><span id="message"></span> <button id="retry" data-en="Refresh">Actualizar</button></div>
+<div id="review" hidden>
+<div class="row"><h1 id="page" tabindex="-1"></h1><span id="pass" class="tag"></span></div>
+<div id="work">
+<section id="photos">
+<figure><figcaption data-en="Detail">Recorte</figcaption><button class="photo"><img id="crop" alt="Ampliar recorte" data-alt="Enlarge detail"></button></figure>
+<figure><figcaption data-en="Scan context">Contexto del escaneo</figcaption><button class="photo"><img id="context" alt="Ampliar contexto" data-alt="Enlarge context"></button></figure>
+<p data-en="Select either image to zoom in.">Pulsa cualquiera de las imágenes para ampliarla.</p>
+</section>
+<section>
+<h2 data-en="Passage under review">Fragmento en revisión</h2>
+<div id="phrase"><span id="before"></span><mark id="text"></mark><span id="after"></span></div>
+<div id="candidates" class="group">
+<h3 data-en="Possible readings">Lecturas posibles</h3>
+<p data-en="Choose a reading to edit it. Only accept what the handwriting supports.">Elige una lectura para editarla. Acepta solo lo que respalden los trazos.</p>
+<div class="choices" id="choices"></div>
+</div>
+<div class="group">
+<label for="literal" data-en="Literal transcription of the highlighted fragment">Transcripción literal del fragmento resaltado</label>
+<textarea autocomplete="off" rows="2" spellcheck="false" id="literal"></textarea>
+<div class="actions">
+<button class="primary" id="accept" data-en="Accept and save">Aceptar y guardar</button>
+<button id="defer" data-en="Defer">Aplazar</button>
+<button id="illegible" data-en="Mark illegible">Marcar ilegible</button>
+</div>
+<p id="later"></p>
+</div>
+<aside>
+<h2 data-en="Visual interpretation with AI">Interpretación visual con IA</h2>
+<p data-en="Hints and explanations stay separate from the transcript. You decide what to accept.">Las pistas y explicaciones quedan fuera de la transcripción. Tú decides qué aceptar.</p>
+<div id="rounds" aria-live="polite"></div>
+<label class="group" for="hint" data-en="Optional hint about the handwriting">Pista opcional sobre el trazo</label>
+<textarea rows="2" autocomplete="off" id="hint"></textarea>
+<button id="interpret"></button>
+</aside>
+</section>
+</div>
+<footer><p data-en="Each decision is saved locally. Reopen this review to resume. Save edits and send hints before leaving.">Cada decisión se guarda en local. Vuelve a abrir la revisión para continuar. Antes de salir, guarda la lectura o envía tu pista.</p></footer>
+</div>
+<section id="end" hidden>
+<h1 id="title" tabindex="-1"></h1><p id="summary"></p>
+<p><a href="document" target="_blank" rel="noopener noreferrer" data-en="Check the complete digital document">Comprobar el documento digital completo</a></p>
+<button id="finish" class="primary" data-en="Close review">Cerrar revisión</button>
+</section>
+</main>
+<dialog id="zoom">
+<div class="row"><div><button id="less" aria-label="Reducir / Zoom out">−</button> <button id="more" aria-label="Ampliar / Zoom in">+</button></div><button id="back" data-en="Back to review">Volver a la revisión</button></div>
+<div id="viewport"><img id="large" alt=""></div>
+</dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let state, en = false, busy = false, timer, scale, requestID = 0;
+const t = (es, english) => en ? english : es;
+const put = (id, value) => { $(id).textContent = value; };
+function issue(message) {
+  $('error').hidden = false;
+  put('message', message);
+}
+function controls(){
+  for(const id of ['accept','illegible','interpret','defer','finish','retry']) $(id).disabled = busy;
+  $('accept').disabled = busy || !$('literal').value.trim();
+  document.querySelectorAll('.choices button').forEach(button => {
+    button.disabled = busy;
+    button.setAttribute('aria-pressed',String(button.textContent === $('literal').value));
+  });
+  $('literal').readOnly = $('hint').readOnly = busy;
+}
+function choices(parent, options){
+  for(const value of options){
+    const button = document.createElement('button');
+    button.textContent = value;
+    button.onclick = () => {
+      $('literal').value = value;
+      controls();
+      $('literal').focus();
+    };
+    parent.append(button);
+  }
+}
+function rounds(items){
+  $('rounds').replaceChildren();
+  items.forEach((item,index)=>{
+    const row = document.createElement('article');
+    const heading = document.createElement('h3');
+    heading.textContent = t('Ronda ','Round ') + (index + 1);
+    row.append(heading);
+    const note = (text,cls='')=>{
+      const p = document.createElement('p');
+      p.textContent = text;
+      p.className = cls;
+      row.append(p);
+    };
+    if(item.hint) note(t('Tu pista · ','Your hint · ') + item.hint);
+    if(item.reason) note(item.reason);
+    if(item.options.length){
+      const buttons = document.createElement('div');
+      buttons.className = 'choices';
+      choices(buttons, item.options);
+      row.append(buttons);
+    }else if(index === items.length - 1){
+      note(t('Vuelve al chat del agente y escribe «Interpreta la solicitud pendiente». La propuesta aparecerá aquí.','Return to the agent chat and type “Interpret the pending request”. The suggestion will appear here.'),'pending');
+    }
+    $('rounds').append(row);
+  });
+  put('interpret',items.length ? t('Replantear la misma duda','Revisit this item') : t('Interpretar con IA','Interpret with AI'));
+}
+function imageURL(path){
+  const u = new URL(path,location.href);
+  if(u.origin !== location.origin) throw new Error(t('Ruta de imagen no válida.','Invalid image path.'));
+  return u.href;
+}
+function display(s){
+  const c = s.current;
+  const same = c && state?.current && state.current.id === c.id;
+  en = s.language === 'en';
+  document.documentElement.lang = en ? 'en':'es';
+  if(en){
+    document.querySelectorAll('[data-en]').forEach(n => n.textContent = n.dataset.en);
+    document.querySelectorAll('[data-alt]').forEach(n => n.alt = n.dataset.alt);
+  }
+  document.title = document.querySelector('.brand span').textContent;
+  put('count',s.done + t(' de ',' of ') + s.total + t(' resueltas',' resolved'));
+  $('progress').max = s.total || 1;
+  $('progress').value = s.total ? s.done : 1;
+  $('review').hidden = !c || s.closed;
+  $('end').hidden = !$('review').hidden;
+  if(s.closed || !c){
+    $('zoom').close();
+    put('title',s.closed ? t('Revisión cerrada','Review closed') : t('Sin dudas pendientes','No remaining items'));
+    put('summary',s.closed
+      ? t('La transcripción está lista. Si deseas evaluar, inicia esa tarea por separado en el chat.','The transcript is ready. Start a separate task in chat if you want to assess it.')
+      : t('Comprueba que has terminado. El cierre finaliza la transcripción sin calificar.','Check that you have finished. Closing finalises the transcript without grading.'));
+    $('finish').hidden = s.closed;
+    $('title').focus();
+  }else{
+    put('page',t('Página ','Page ')+c.page+' · '+c.id);
+    put('pass',t('Vuelta ','Pass ')+s.pass);
+    put('later',s.pass === 1 ? t('Las dudas aplazadas volverán en una segunda vuelta.','Deferred items will return on a second pass.') : t('Revisa las dudas aplazadas antes de cerrar.','Review deferred items before closing.'));
+    if(!same){
+      $('zoom').close();
+      for(const id of ['crop','context']){
+        $(id).onerror = () => issue(t('No se pudo cargar una imagen. Comprueba el archivo antes de decidir.','Image unavailable. Check the file before deciding.'));
+        $(id).src = imageURL(c[id]);
+      }
+      for(const id of ['before','text','after']) put(id,c[id]);
+      $('literal').value = c.text;
+      $('hint').value = '';
+      $('choices').replaceChildren();
+      $('candidates').hidden = !c.choices.length;
+      choices($('choices'),c.choices);
+      $('page').focus({preventScroll:true});
+    }
+    rounds(c.rounds);
+  }
+  state = s;
+}
+async function request(action, text=''){
+  if(busy) return;
+  const ticket = ++requestID;
+  clearTimeout(timer);
+  if(action) busy = true;
+  controls();
+  try{
+    const options = action ? {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({revision:state.revision,action,text})
+    } : {cache:'no-store'};
+    const response = await fetch(action ? 'action':'state', options);
+    const result = await response.json();
+    if(ticket !== requestID) return;
+    if(!response.ok) throw new Error(result.error);
+    $('error').hidden = true;
+    if(action === 'interpret') $('hint').value = '';
+    if(!state || result.revision !== state.revision) display(result);
+  }catch(error){
+    if(ticket === requestID) issue(error.message || t('No se pudo conectar.','Connection failed.'));
+  }finally{
+    if(ticket === requestID){
+      busy = false;
+      controls();
+      const latest = state?.current?.rounds.at(-1);
+      if(latest && !latest.options.length && !state.closed)
+        timer = setTimeout(()=>request(),2000);
+    }
+  }
+}
+$('literal').oninput = controls;
+$('accept').onclick = () => request('accept',$('literal').value);
+$('defer').onclick = () => request('defer');
+$('illegible').onclick = () => request('illegible');
+$('interpret').onclick = () => request('interpret',$('hint').value);
+$('finish').onclick = () => request('close');
+$('retry').onclick = () => request();
+for(const id of ['crop','context']){
+  $(id).parentNode.onclick = () => {
+    scale = 100;
+    $('large').src = $(id).src;
+    $('large').alt = $(id).alt;
+    $('large').style.width = '100%';
+    $('zoom').showModal();
+    $('viewport').scrollTo(0,0);
+  };
+}
+for(const [id,delta] of [['more',50],['less',-50]]){
+  $(id).onclick = ()=>{
+    scale = Math.max(50,Math.min(scale+delta,500));
+    $('large').style.width = scale+'%';
+  };
+}
+$('back').onclick = () => $('zoom').close();
+request();
+</script>
+</body>
+</html>

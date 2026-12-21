@@ -1,6 +1,6 @@
 # Catálogo y casos de aceptación
 
-El plugin contiene catorce skills. La selección puede ser automática por descripción
+El plugin contiene quince skills. La selección puede ser automática por descripción
 o explícita por nombre. No se necesita un enrutador que cargue todas las
 instrucciones para cada petición. Los siguientes casos son una guía de evaluación del comportamiento
 del agente; las pruebas Python no sustituyen su ejecución en el anfitrión.
@@ -15,6 +15,7 @@ del agente; las pruebas Python no sustituyen su ejecución en el anfitrión.
 | `mapa-docente-creacion-visualizacion` | Regenerar el grafo docente y una vista para estudiantes. | HTML autónomos con arrastre, zoom, búsqueda, filtros y panel; la exportación estudiantil excluye datos reservados y sus dependencias transitivas, sin enlaces a archivos. |
 | `actividades-preparacion` | Ayúdame a diseñar un taller de análisis histórico con estas fuentes. | Diálogo sobre conocimientos, materiales, ejemplos previos y uso de IA; enunciado, plantillas y rúbrica docente de la misma versión, con guía cuando corresponda. |
 | `apuntes-estudio-creacion` | Preparar apuntes de ecología para primer curso a partir de un capítulo. | Explicación sustentada, símbolos definidos y Markdown/PDF; sin inventar fuentes. |
+| `manuscritos-revision` | Digitalizar un examen manuscrito sin calificar. | Documento editable con ecuaciones, tablas, dibujos y lecturas confirmadas. |
 | `actividades-evaluacion` | Corregir ensayos descargados de Moodle con su enunciado y rúbrica. | Evidencia y puntuación por criterio, CSV de notas y feedback sobre copia, trazabilidad de cambios y casos pendientes; sin sancionar supuesto uso de IA. |
 | `cuestionarios-bancos-preguntas-creacion` | Crear preguntas de estos apuntes y de una actividad de literatura. | Bancos GIFT, procedencia, localizadores, conceptos, objetivos, dificultad y repaso en catálogo; inspiración histórica diferenciada del contenido vigente. |
 | `cuestionarios-modelos-imprimir-evaluar` | Combinar preguntas de dos temas y una práctica para tres modelos. | Reparto de cobertura acordado, modelos comparables y reproducibles, PDF, solucionarios, un GIFT ofuscado con categorías por modelo, bancos congelados e informe de reutilización. |
@@ -39,6 +40,7 @@ se declara en `agents/openai.yaml`; el orden y su presentación dependen del anf
 | Español conciso / Plain Spanish | `espanol-conciso-redaccion` |
 | Infografías didácticas: creación | `infografias-didacticas-creacion` |
 | Inglés técnico claro / Plain Technical English | `ingles-tecnico-claro-redaccion` |
+| Manuscritos: revisión | `manuscritos-revision` |
 | Mapa docente: consulta | `mapa-docente-consulta` |
 | Mapa docente: creación y visualización | `mapa-docente-creacion-visualizacion` |
 | Proyecto docente: ayuda | `proyecto-docente-ayuda` |
@@ -72,7 +74,7 @@ se declara en `agents/openai.yaml`; el orden y su presentación dependen del anf
 - Migración: informar movimientos, colisiones y enlaces sin aplicar cambios;
   esperar aprobación de la propuesta antes de mover originales.
 
-El [contrato común](PROYECTO-DOCENTE.md) se aplica a las catorce skills según las
+El [contrato común](PROYECTO-DOCENTE.md) se aplica a las quince skills según las
 entradas necesarias.
 
 ## Casos de aceptación de la revisión de coherencia

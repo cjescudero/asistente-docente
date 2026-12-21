@@ -6,7 +6,7 @@
 
 [English — Installation and first course](README.en.md) · Español
 
-Catorce skills para organizar fuentes, crear materiales, evaluar y devolver feedback en
+Quince skills para organizar fuentes, crear materiales, evaluar y devolver feedback en
 cualquier asignatura. Puedes usar las mismas skills en **ChatGPT Work**,
 **Codex**, **Claude Cowork**, **Claude Code** y **OpenCode 2.x**.
 El proyecto se distribuye bajo [MIT](LICENSE).
@@ -105,6 +105,10 @@ y abre una sesión nueva.
 
 Escanea el QR para abrir el repositorio. [Descargar el QR en PNG](assets/qr-repositorio.png)
 para usarlo en presentaciones.
+
+## Revisar manuscritos
+
+Pide «Digitaliza este examen completo y muéstrame las dudas una a una». Recibirás los enunciados y las respuestas con ecuaciones editables, tablas y dibujos en Markdown, HTML y, si está disponible, PDF. La [aplicación local de revisión](docs/MANUSCRITOS.md) permite comparar cada fragmento con el escaneo, pedir otra lectura, aplazarlo y reanudar después. El profesor confirma el texto antes de cualquier evaluación.
 
 ## Qué incluye
 

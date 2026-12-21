@@ -2,7 +2,7 @@
 
 ## Alcance
 
-Este proyecto contiene catorce skills docentes y utilidades portables para ChatGPT
+Este proyecto contiene quince skills docentes y utilidades portables para ChatGPT
 Work, Codex, Claude Cowork, Claude Code y OpenCode. Por decisión explícita del usuario, carpeta, identificador
 y paquetes se llaman `asistente-docente`, sin prefijo `plugin-`. Las skills
 usan nombres sin prefijo `skill-` y se agrupan por categoría. La organización
@@ -64,6 +64,12 @@ vigente se documenta en `docs/PROYECTO-DOCENTE.md`.
 - El Mapa docente usa raíces elegidas por el usuario y enlaces Markdown relativos.
   El grafo es un derivado: la vista estudiantil excluye los datos reservados,
   incluidas sus dependencias, antes de serializar; un filtro visual no basta.
+
+## Digitalización de manuscritos
+
+- Usar [manuscritos-revision](skills/manuscritos-revision/SKILL.md) para digitalizar el documento completo. Conservar enunciados, respuestas, ecuaciones editables, tablas, dibujos significativos y referencias de página. Respetar los errores y los espacios en blanco del original.
+- Seguir la [guía de revisión local](docs/MANUSCRITOS.md). Trabajar con copias desidentificadas fuera del plugin y del mapa. Mantener pistas y propuestas separadas del texto confirmado. Contrastar ambas imágenes en cada ronda sin inferir la respuesta a partir del solucionario. Solo el docente decide y cierra la revisión. Evaluar por separado cuando se solicite.
+- Tras cambiar el revisor, ejecutar `python tests/check_manuscripts_browser.py` con los datos ficticios. Verificar también la exportación del documento y la ausencia de datos de trabajo en los paquetes.
 
 ## Proyectos docentes
 

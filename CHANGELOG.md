@@ -1,5 +1,18 @@
 # Historial
 
+## 0.26.0
+
+- La nueva skill `manuscritos-revision` digitaliza exámenes completos con enunciados, respuestas, ecuaciones editables, tablas, dibujos y referencias a las páginas originales.
+- La aplicación local muestra una duda cada vez. Permite comparar el recorte con el escaneo, pedir otra interpretación al agente con pistas, editar, aplazar y reanudar. Las propuestas requieren confirmación del profesor.
+- Tras el cierre explícito se puede exportar a Markdown, HTML autónomo y PDF si está disponible. Las pistas y propuestas quedan fuera del documento. La evaluación se solicita por separado.
+- [Guía y ejemplo ficticio](https://github.com/cjescudero/asistente-docente/blob/v0.26.0/docs/MANUSCRITOS.md).
+
+### English
+
+- The new handwriting review skill digitises complete exams with questions, responses, editable equations, tables, drawings and original page references.
+- The local reviewer shows one uncertainty at a time. Compare both images, request a new interpretation from the agent with hints, edit, defer and resume. Only the teacher confirms readings.
+- Explicitly close the review before exporting to Markdown, standalone HTML and optional PDF. Hints and proposals stay private. Grading is a separate task.
+
 ## 0.25.0
 
 - Al empezar en una carpeta vacía se crea el árbol numerado completo, incluidas las subcarpetas vacías. La inicialización crea automáticamente `AGENTS.md` si falta, conserva instrucciones existentes y mantiene la aprobación previa de traslados.

@@ -64,6 +64,10 @@ y la regla docente para repartir la calificación. Examinar solo el lote solicit
 
 Si no existe rúbrica suficiente, proponer criterios antes de asignar calificaciones definitivas. Se puede avanzar con un análisis cualitativo explícitamente provisional. Usar la [referencia de evaluación](references/evaluacion.md) para extracción, evidencias y casos ambiguos.
 
+## Escaneos manuscritos
+
+Si hace falta transcribir o hay lecturas dudosas, separar primero la [revisión de manuscritos](../manuscritos-revision/SKILL.md). No enviarle criterios ni soluciones. Retomar la evaluación solicitada tras el cierre explícito, con la transcripción confirmada, sus páginas y dibujos. Contrastar el original autorizado si hace falta. No usar propuestas, pistas ni comentarios privados como respuesta. Dejar los ilegibles pendientes de aclaración sin penalización automática.
+
 ## Defensa escrita de prácticas
 
 Al corregir un examen abierto sobre una entrega, aplicar la

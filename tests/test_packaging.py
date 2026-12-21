@@ -50,6 +50,10 @@ class PackagingTests(unittest.TestCase):
                 self.assertEqual({n.split("/")[1] for n in names if n.startswith("skills/") and n.endswith("/SKILL.md")}, set(DISPLAY_NAMES))
                 self.assertIn("skills/proyecto-docente-inicializacion-adaptacion/SKILL.md", names)
                 self.assertIn("skills/proyecto-docente-ayuda/SKILL.md", names)
+                for required in ("assets/manuscritos.html", "scripts/manuscritos.py", "docs/MANUSCRITOS.md",
+                                 "docencia/manuscripts.py", "docencia/manuscript_document.py",
+                                 "examples/manuscritos/demo.py"):
+                    self.assertIn(required, names)
                 self.assertIn("skills/proyecto-docente-revision-coherencia/SKILL.md", names)
                 self.assertIn("docs/COHERENCIA.md", names)
                 self.assertIn("docs/CONVOCATORIAS.md", names)

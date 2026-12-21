@@ -1,5 +1,7 @@
 # Defensa escrita de prácticas
 
+Si la defensa está manuscrita, [revisa primero la transcripción](MANUSCRITOS.md). Conserva las referencias de página y los dibujos. Separa el cierre de lectura de la valoración académica.
+
 Una defensa escrita permite comprobar cómo interpreta cada estudiante el trabajo
 que entregó, qué decisiones puede justificar y cómo aplicaría lo aprendido a una
 situación nueva. El profesor y el asistente usan el mismo enunciado, la misma
