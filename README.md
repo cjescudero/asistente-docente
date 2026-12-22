@@ -110,6 +110,8 @@ para usarlo en presentaciones.
 
 Pide «Digitaliza este examen completo y muéstrame las dudas una a una». Recibirás los enunciados y las respuestas con ecuaciones editables, tablas y dibujos en Markdown, HTML y, si está disponible, PDF. La [aplicación local de revisión](docs/MANUSCRITOS.md) permite comparar cada fragmento con el escaneo, pedir otra lectura, aplazarlo y reanudar después. El profesor confirma el texto antes de cualquier evaluación.
 
+En una evaluación ya realizada, pide «Anota los escaneos sin recalificar». El [visor de corrección](docs/ANOTACIONES.md) permite revisar las marcas rojas por criterio, editar notas al margen y generar un PDF privado por examen.
+
 ## Qué incluye
 
 Orientación contextual mediante «¿Qué puedo hacer ahora?». Puesta en marcha

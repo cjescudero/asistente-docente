@@ -1,0 +1,69 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;color:#25394f;font:14px Arial,sans-serif}
+article{width:210mm;height:296mm;break-after:page;padding:9mm;display:flex;flex-direction:column;gap:12px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:10px;border-block:1px solid #bacbd7}
+header{font-weight:bold;font-size:16px;border-top:4px solid #243b55}
+footer{font-size:13px;border-bottom:none;white-space:pre-wrap;overflow-wrap:anywhere}
+main{display:flex;gap:12px;flex:1;min-height:0}
+figure{margin:0;position:relative;align-self:flex-start;flex:none}
+img{display:block;width:100%;height:100%}
+svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+aside{flex:1;min-width:0;border-left:1px dashed #cdb3b3;padding-left:9px}
+section{padding:7px 2px 9px;border-bottom:1px solid #edd8d6;overflow-wrap:anywhere}
+b{font: bold 13px Arial;color:#ac1824}
+em{display:block;font:italic 16px/1.26 'Bradley Hand','Segoe Print','Comic Sans MS',cursive;color:#bb1022;transform:rotate(-1deg);padding:3px}
+</style>
+<script>
+const node=(tag,parent,value='')=>{
+ const n=document.createElement(tag); n.textContent=value;parent.append(n);return n
+}
+async function render(data){
+ const en=data.language==='en', status=(en?{pending:'Pending',approved:'Approved',provisional:'Provisional'}:
+ {pending:'Pendiente',approved:'Aprobado',provisional:'Provisional'})[data.state]
+ for(const p of data.pages){
+  let start=0,part=0
+  do{
+   const paper=node('article',document.body), head=node('header',paper)
+   node('span',head,(en?'Private · Page ':'Reservado · Página ')+p.number+(part?' · '+(en?'Notes ':'Notas ')+(part+1):''))
+   node('span',head,status+'   |   Total '+data.total)
+   const main=node('main',paper), frame=node('figure',main),img=node('img',frame)
+   const rail=node('aside',main)
+   node('footer',paper,(en?'Full exercise · ':'Ejercicio completo · ')+p.subtotals)
+   img.src=p.image;await img.decode()
+   const factor=Math.min(main.clientWidth*.695/img.naturalWidth,(main.clientHeight-12)/img.naturalHeight)
+   if(factor<=0)throw Error('Layout')
+   frame.style.width=img.naturalWidth*factor+'px';frame.style.height=img.naturalHeight*factor+'px'
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+   frame.append(svg)
+   let i=start
+   for(;i<p.marks.length;i++){
+    const m=p.marks[i],card=node('section',rail)
+    const sign={correct:'✓',error:'×',partial:'±',pending:'?'}[m.kind]
+    node('b',card,m.number+'  '+sign+'  '+m.codes+'  ·  '+m.score)
+    node('em',card,m.note)
+    if(card.getBoundingClientRect().bottom>rail.getBoundingClientRect().bottom-3){
+     card.remove();if(i===start)throw Error('Note too long / Nota demasiado larga');break
+    }
+    if(!m.box)continue
+    const [x,y,w,h]=m.box, W=frame.clientWidth,H=frame.clientHeight
+    const a=x*W, b=(x+w)*W, c=(y+h)*H
+    const line=document.createElementNS(svg.namespaceURI,'path')
+    line.setAttribute('d',`M${a} ${c} Q${(a+b)/2} ${c+2} ${b} ${c-.5}`)
+    line.setAttribute('stroke','#c31523');line.setAttribute('stroke-width','1.6');line.setAttribute('fill','none')
+    const label=document.createElementNS(svg.namespaceURI,'text')
+    const reverse=b>W*.8 && a>=35
+    label.setAttribute('text-anchor',reverse?'end':'start')
+    label.setAttribute('x',reverse?a-2:Math.min(b+2,W-34));label.setAttribute('y',c-1)
+    label.setAttribute('fill','#c31523');label.setAttribute('font-size','12');label.setAttribute('font-weight','bold')
+    label.textContent=m.number+sign
+    svg.append(line,label)
+   }
+   if(paper.scrollHeight>paper.clientHeight+1)throw Error('Layout')
+   start=i;part++
+  }while(start<p.marks.length)
+ }
+}
+</script><body></body>

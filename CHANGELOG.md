@@ -1,5 +1,10 @@
 # Historial
 
+## 0.28.0
+
+- Evaluación de actividades permite revisar escaneos con marcas por indicador y exportar un PDF reservado por examen sin recalificar. Las notas del margen son independientes de las decisiones docentes y del LMS.
+- Review annotated scans by rubric indicator and export a private PDF per exam. Margin edits leave grades, approvals and LMS feedback unchanged.
+
 ## 0.27.0
 
 - Evaluación de actividades incorpora la calibración transversal de lotes por indicador antes de la revisión individual. El informe privado muestra respuestas, referencias justificadas, ajustes docentes y pendientes sin alterar la rúbrica.

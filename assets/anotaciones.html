@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisión</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.45 system-ui,sans-serif;color:#142f40;background:#eef2f4;--ink:#b3182b;--green:#00635e}
+body{margin:0}
+header,.bar,.group,.row{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+header{background:#12384b;color:white;padding:1rem 2vw;justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font-size:1.23rem}
+h2{font-size:1.1rem}
+main{margin:1rem auto;width:96%;max-width:1550px}
+.bar{justify-content:space-between;margin-bottom:.8rem}
+button,select,textarea{font:inherit;background:white;color:inherit;border:1px solid #abbec6;border-radius:.5rem;padding:.45rem .65rem;min-height:44px;min-width:44px;max-width:100%}
+button,select{cursor:pointer}
+button:hover:enabled{border-color:var(--green)}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true],#save{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #db851a;outline-offset:3px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,30vw,415px);gap:1rem;align-items:start}
+#viewport{overflow:auto;max-height:73vh;background:#ccd8dc;border:1px solid #bbcad0}
+#paper{position:relative;width:100%;margin:auto}
+img{display:block;width:100%}
+#marks{position:absolute;inset:0}
+.mark{position:absolute;border:0;border-bottom:2px solid currentColor;color:var(--ink);border-radius:0;padding:0;min-height:0;min-width:0;background:transparent}
+.mark:hover:enabled,.mark[aria-current=true]{border-bottom-color:var(--ink);background:#edb80030;z-index:1}
+.mark span{position:absolute;left:100%;bottom:-.7em;font:bold 16px/1.25 system-ui;white-space:nowrap;color:var(--ink);text-shadow:0 0 2px white}
+.mark.reverse span{left:auto;right:100%}
+#subtotals{background:white;padding:.7rem 1rem;font-weight:600;white-space:pre-line}
+aside{display:grid;gap:.7rem;max-height:79vh;overflow:auto;padding:4px}
+#detail,#entries{padding:1rem;background:white;border-radius:.6rem;display:grid;gap:.55rem;min-width:0}
+[hidden]{display:none!important}
+.entry{border:0;border-left:3px solid transparent;border-radius:0;color:var(--ink);text-align:left;background:#fff9f6;overflow-wrap:anywhere;width:100%}
+.entry[aria-current=true]{background:#ffe9e5;border-color:var(--ink)}
+.entry span{display:block;font:italic 1.15rem/1.35 "Segoe Print","Bradley Hand",cursive}
+#criterion{width:100%;min-width:0}
+#comment,#locator,#status,#summary,#detail,#subtotals{overflow-wrap:anywhere;white-space:pre-wrap}
+small,#locator{color:#466074;font-size:.88rem}
+textarea{width:100%;resize:vertical}
+.row{justify-content:space-between}
+#status{color:var(--green);font-weight:600}
+#status.error{color:var(--ink)}
+#draft{background:#ffefd0;color:#663c00;padding:.65rem 1rem;margin-bottom:.75rem;font-weight:600}
+footer{margin-top:1rem;font-size:.9rem;color:#405663}
+@media(max-width:850px){
+.workspace{grid-template-columns:minmax(0,1fr)}
+aside{max-height:none;overflow:visible}
+#viewport{max-height:60vh}
+header{padding:.75rem}
+.bar{justify-content:center}
+}
+</style>
+</head>
+<body>
+<header><h1 id="heading"></h1><strong id="summary"></strong></header>
+<main>
+<p id="draft" hidden></p>
+<div class="bar">
+<div class="group"><button id="prev">←</button><select id="page"></select><button id="next">→</button></div>
+<div class="group"><button id="original"></button><button id="annotated"></button></div>
+<div class="group"><button id="zoomOut">−</button><button id="zoom">100%</button><button id="zoomIn">+</button></div>
+</div>
+<div class="workspace">
+<section>
+<div id="viewport" tabindex="0">
+<div id="paper"><img id="scan" alt=""><div id="marks"></div></div>
+</div>
+<div id="subtotals"></div>
+</section>
+<aside>
+<label for="criterion" id="criteriaLabel"></label>
+<select id="criterion"></select>
+<div id="detail">
+<h2 id="selected"></h2>
+<p id="locator"></p>
+<p id="comment"></p>
+<label for="note" id="noteLabel"></label>
+<textarea id="note" rows="2" maxlength="80" spellcheck="false"></textarea>
+<small id="hint"></small>
+<div class="row"><button id="save"></button><button id="locate"></button></div>
+</div>
+<p id="status" role="status"></p>
+<div id="entries"></div>
+</aside>
+</div>
+<footer id="privacy"></footer>
+</main>
+<script>
+'use strict';
+window.DATA = /*DATA*/null;
+const el = id => document.getElementById(id);
+const tr = (es,en) => DATA.language==='en' ? en : es;
+document.documentElement.lang = DATA.language;
+document.title = tr('Revisión privada de la corrección','Private grading review');
+const labels = {
+  heading:document.title, original:tr('Original','Original'), annotated:tr('Con marcas','Annotated'),
+  criteriaLabel:tr('Abrir criterio','Open criterion'), noteLabel:tr('Nota al margen · 80 caracteres','Margin note · 80 characters'),
+  hint:tr('Editar solo cambia la nota al margen. No modifica la calificación, la aprobación ni los comentarios del campus.',
+          'Editing only updates the margin note. It leaves grades, approval and LMS feedback unchanged.'),
+  save:tr('Guardar nota','Save note'), locate:tr('Ver página','Show page'),
+  privacy:tr('Uso docente reservado. El manuscrito puede contener datos personales.',
+             'For teachers only. The manuscript may contain personal data.')
+};
+for(const [id,value] of Object.entries(labels)) el(id).textContent=value;
+if(DATA.draft){
+  el('draft').hidden=false;
+  el('draft').textContent=tr('Borrador · revisa posiciones y notas antes de confirmar',
+                             'Draft · review positions and notes before confirming');
+  el('note').readOnly=true;
+}
+const controls = {
+  prev:tr('Página anterior','Previous page'), next:tr('Página siguiente','Next page'),
+  page:tr('Página','Page'), zoomOut:tr('Reducir','Zoom out'), zoomIn:tr('Ampliar','Zoom in'),
+  zoom:tr('Ajustar al ancho','Fit width'), viewport:tr('Escaneo','Scan')
+};
+for(const [id,value] of Object.entries(controls)){
+  el(id).title=value;
+  el(id).setAttribute('aria-label',value);
+}
+const states={pending:tr('Pendiente','Pending'),provisional:tr('Provisional','Provisional'),approved:tr('Aprobado','Approved')};
+const signs={correct:'✓',partial:'±',error:'×',pending:'?'};
+const pageName=p=>controls.page+' '+p.number;
+const title=m=>signs[m.kind]+' '+m.number+' · '+m.codes+' · '+m.score;
+let index=0, selected=null, annotated=true, zoom=100, busy=false, stale=false;
+const current=()=>DATA.pages[index];
+const dirty=()=>!!selected && el('note').value!==selected.note;
+const narrow=()=>window.matchMedia('(max-width:850px)').matches;
+function notify(msg,error=false){
+  el('status').textContent=msg;
+  el('status').classList.toggle('error',error);
+}
+function canLeave(){
+  return !busy && (!dirty() || confirm(tr('¿Descartar la nota sin guardar?','Discard the unsaved note?')));
+}
+window.addEventListener('beforeunload',event=>{
+  if(dirty()){event.preventDefault();event.returnValue=''}
+});
+function updateSave(){
+  el('save').disabled=DATA.draft || busy || stale || !dirty() || !el('note').value.trim();
+}
+function choose(m,focus){
+  selected=m;
+  el('detail').hidden=!m;
+  el('criterion').value=m ? m.id : '';
+  if(!stale) notify('');
+  for(const node of document.querySelectorAll('[data-id]')){
+    node.setAttribute('aria-current',String(!!m && node.dataset.id===String(m.id)));
+  }
+  if(!m) return;
+  el('selected').textContent=title(m);
+  el('locator').textContent=m.locator;
+  el('comment').textContent=m.comment;
+  el('note').value=m.note;
+  updateSave();
+  if(focus){
+    if(narrow()) el('detail').scrollIntoView({block:'nearest'});
+    else document.querySelector('aside').scrollTop=0;
+  }
+}
+function locate(){
+  const target=selected && selected.box && annotated ? el('marks').querySelector('[aria-current=true]') : null;
+  if(target) target.scrollIntoView({block:'center',inline:'center'});
+  else el('viewport').scrollIntoView({block:'nearest'});
+}
+function toggle(show){
+  annotated=show;
+  el('marks').hidden=!show;
+  el('entries').hidden=!show || !current().marks.length;
+  el('original').setAttribute('aria-pressed',String(!show));
+  el('annotated').setAttribute('aria-pressed',String(show));
+}
+function draw(i,mark,reset=true){
+  index=i;
+  const p=current();
+  el('summary').textContent=states[DATA.state]+' · '+DATA.total;
+  el('page').value=i;
+  el('prev').disabled=i===0;
+  el('next').disabled=i===DATA.pages.length-1;
+  el('subtotals').textContent=p.subtotals;
+  el('subtotals').hidden=!p.subtotals;
+  el('scan').alt=pageName(p);
+  if(reset){
+    el('scan').onload=null;
+    el('scan').src=p.image;
+    el('viewport').scrollTo(0,0);
+    document.querySelector('aside').scrollTop=0;
+  }
+  el('marks').replaceChildren();
+  el('entries').replaceChildren();
+  for(const m of p.marks){
+    const button=kind=>{
+      const b=document.createElement('button');
+      b.className=kind;
+      b.dataset.id=m.id;
+      b.onclick=()=>{
+        if(m!==selected && !canLeave()) return;
+        if(m!==selected) choose(m,true);
+        else el('detail').scrollIntoView({block:'nearest'});
+        if(kind==='entry' && !narrow()) locate();
+      };
+      return b;
+    };
+    const entry=button('entry');
+    const ink=document.createElement('span');
+    ink.textContent=m.note;
+    entry.append(title(m),ink);
+    el('entries').append(entry);
+    if(!m.box) continue;
+    const b=button('mark');
+    const [x,y,w,h]=m.box;
+    Object.assign(b.style,{left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%'});
+    if(x+w>.8 && x>.1) b.classList.add('reverse');
+    const label=document.createElement('span');
+    label.textContent=signs[m.kind]+m.number;
+    b.append(label);
+    b.title=title(m);
+    b.setAttribute('aria-label',b.title);
+    el('marks').append(b);
+  }
+  toggle(annotated);
+  choose(mark || p.marks[0],false);
+}
+function go(i){
+  if(canLeave()) draw(i);
+  else el('page').value=index;
+}
+el('criterion').add(new Option(tr('Elegir criterio','Choose criterion'),''));
+el('criterion').options[0].disabled=true;
+DATA.pages.forEach((p,i)=>{
+  el('page').add(new Option(pageName(p),i));
+  for(const m of p.marks) el('criterion').add(new Option(pageName(p)+' · '+title(m),m.id));
+});
+el('criterion').onchange=()=>{
+  if(!canLeave()){
+    el('criterion').value=selected ? selected.id : '';
+    return;
+  }
+  const id=el('criterion').value;
+  const i=DATA.pages.findIndex(p=>p.marks.some(m=>String(m.id)===id));
+  if(i<0) return;
+  annotated=true;
+  draw(i,DATA.pages[i].marks.find(m=>String(m.id)===id));
+  if(el('scan').complete) locate();
+  else el('scan').onload=locate;
+};
+el('prev').onclick=()=>go(index-1);
+el('next').onclick=()=>go(index+1);
+el('page').onchange=()=>go(Number(el('page').value));
+el('original').onclick=()=>toggle(false);
+el('annotated').onclick=()=>toggle(true);
+function resize(value){
+  zoom=value;
+  el('paper').style.width=zoom+'%';
+  el('zoom').textContent=zoom+'%';
+  el('zoomOut').disabled=zoom<=100;
+  el('zoomIn').disabled=zoom>=400;
+  if(selected && annotated && selected.box) locate();
+}
+el('zoomOut').onclick=()=>resize(zoom-25);
+el('zoomIn').onclick=()=>resize(zoom+25);
+el('zoom').onclick=()=>resize(100);
+el('locate').onclick=()=>{toggle(true);locate()};
+el('note').oninput=()=>{if(!stale) notify('');updateSave()};
+el('save').onclick=async()=>{
+  if(DATA.draft || !selected || busy || stale) return;
+  busy=true;
+  el('note').readOnly=true;
+  updateSave();
+  notify(tr('Guardando…','Saving…'));
+  try{
+    const id=selected.id;
+    const response=await fetch('note',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({revision:DATA.revision,id,note:el('note').value})
+    });
+    if(response.status===409){
+      stale=true;
+      notify(tr('La revisión ha cambiado. Copia tu nota y vuelve a abrir la corrección antes de guardar.',
+                'Review changed. Copy your note and reopen the review before saving.'),true);
+      return;
+    }
+    if(!response.ok) throw Error();
+    const updated=await response.json();
+    const mark=updated.pages[index].marks.find(m=>m.id===id);
+    if(!mark) throw Error();
+    window.DATA=updated;
+    draw(index,mark,false);
+    notify(tr('Nota guardada','Note saved'));
+  }catch{
+    notify(tr('No se pudo confirmar el guardado. Comprueba la revisión local.',
+              'Could not confirm the save. Check the local review.'),true);
+  }finally{
+    busy=false;
+    el('note').readOnly=stale;
+    updateSave();
+  }
+};
+resize(100);
+draw(0);
+</script>
+</body>
+</html>

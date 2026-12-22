@@ -1,6 +1,6 @@
 ---
 name: actividades-evaluacion
-description: "Corregir defensas escritas de prácticas, exámenes abiertos sobre entregas, trabajos, informes o notebooks con su enunciado, rúbrica y resolución disponibles. Calibrar lotes por indicador antes de la revisión individual. Justificar puntuaciones y preparar feedback en CSV cuando el destino sea Moodle. No usar para crear materiales, procesar cuestionarios ofuscados ni atribuir uso de IA sin pruebas. Calibrate batches against each rubric indicator. Grade written project defenses and evaluate submissions against the assignment brief and rubric and prepare Moodle grades and individual feedback. E.g. “Grade these submissions.”"
+description: "Corregir defensas escritas de prácticas, exámenes abiertos sobre entregas, trabajos, informes o notebooks con su enunciado, rúbrica y resolución disponibles. Anotar escaneos según la evaluación vigente sin recalificar. Calibrar lotes por indicador antes de la revisión individual. Justificar puntuaciones y preparar feedback en CSV cuando el destino sea Moodle. No usar para crear materiales, procesar cuestionarios ofuscados ni atribuir uso de IA sin pruebas. Annotate graded scans without regrading. Calibrate batches against each rubric indicator. Grade written project defenses and evaluate submissions against the assignment brief and rubric and prepare Moodle grades and individual feedback. E.g. “Grade these submissions.”"
 ---
 
 # Actividades: evaluación
@@ -14,6 +14,8 @@ Si el destino es [otro LMS](../../docs/OTROS-LMS.md#devolver-notas-y-comentarios
 Si el docente pide expresamente [español conciso](../espanol-conciso-redaccion/SKILL.md) o [inglés técnico claro](../ingles-tecnico-claro-redaccion/SKILL.md), invocar la skill elegida y aplicarla al texto indicado dentro de este encargo. Una preferencia expresa para el curso rige en el idioma correspondiente.
 
 ## Contexto del proyecto
+
+Para una petición de anotar o revisar marcas de una evaluación existente, ir directamente a [Escaneos anotados](#escaneos-anotados) y verificar la convocatoria sin iniciar una corrección nueva.
 
 Antes de corregir, invocar la [revisión de coherencia](../proyecto-docente-revision-coherencia/SKILL.md) y comprobar la [versión de la convocatoria](../../docs/CONVOCATORIAS.md). Evaluar desde cero con el enunciado y los criterios que regían en esa entrega. Si difieren de los actuales, usar la versión histórica verificada o consultar cuál se aplicó. No incluir entregas ni resultados en el catálogo, las síntesis o el informe de coherencia.
 
@@ -67,6 +69,12 @@ Si no existe rúbrica suficiente, proponer criterios antes de asignar calificaci
 ## Escaneos manuscritos
 
 Si hace falta transcribir o hay lecturas dudosas, separar primero la [revisión de manuscritos](../manuscritos-revision/SKILL.md). No enviarle criterios ni soluciones. Retomar la evaluación solicitada tras el cierre explícito, con la transcripción confirmada, sus páginas y dibujos. Contrastar el original autorizado si hace falta. No usar propuestas, pistas ni comentarios privados como respuesta. Dejar los ilegibles pendientes de aclaración sin penalización automática.
+
+## Escaneos anotados
+
+Cuando se solicite, aplicar el [procedimiento de anotación privada](../../docs/ANOTACIONES.md) tras cerrar la transcripción y valorar por rúbrica, incluida la calibración del lote si procede. Reutilizar la evaluación vigente y sus ajustes docentes cuando ya existe. No recalificar, aprobar ni modificar el feedback del LMS al anotar.
+
+Verificar cada pasaje y su posición real, también en continuaciones. Reservar las omisiones al margen. Ofrecer el visor de corrección separado de las dudas de transcripción y generar una copia PDF por examen. Revisar de nuevo las marcas y notas afectadas si cambian las fuentes o decisiones. Advertir que el escaneo puede contener datos personales.
 
 ## Defensa escrita de prácticas
 
