@@ -1,6 +1,6 @@
 ---
 name: actividades-evaluacion
-description: "Corregir defensas escritas de prácticas, exámenes abiertos sobre entregas, trabajos, informes o notebooks con su enunciado, rúbrica y resolución disponibles. Anotar escaneos según la evaluación vigente sin recalificar. Calibrar lotes por indicador antes de la revisión individual. Justificar puntuaciones y preparar feedback en CSV cuando el destino sea Moodle. No usar para crear materiales, procesar cuestionarios ofuscados ni atribuir uso de IA sin pruebas. Annotate graded scans without regrading. Calibrate batches against each rubric indicator. Grade written project defenses and evaluate submissions against the assignment brief and rubric and prepare Moodle grades and individual feedback. E.g. “Grade these submissions.”"
+description: "Corregir defensas escritas de prácticas, exámenes abiertos sobre entregas, trabajos, informes o notebooks con su enunciado, rúbrica y resolución disponibles. Anotar escaneos según la evaluación vigente sin recalificar. Abrir el resumen interactivo privado de calificaciones sin recalificar. Calibrar lotes por indicador antes de la revisión individual. Justificar puntuaciones y preparar feedback en CSV cuando el destino sea Moodle. No usar para crear materiales, procesar cuestionarios ofuscados ni atribuir uso de IA sin pruebas. Annotate graded scans without regrading. Show a private interactive grade overview without regrading. Calibrate batches against each rubric indicator. Grade written project defenses and evaluate submissions against the assignment brief and rubric and prepare Moodle grades and individual feedback. E.g. “Grade these submissions.”"
 ---
 
 # Actividades: evaluación
@@ -15,7 +15,7 @@ Si el docente pide expresamente [español conciso](../espanol-conciso-redaccion/
 
 ## Contexto del proyecto
 
-Para una petición de anotar o revisar marcas de una evaluación existente, ir directamente a [Escaneos anotados](#escaneos-anotados) y verificar la convocatoria sin iniciar una corrección nueva.
+Para consultar notas o estadísticas existentes, ir a [Resumen del lote](#resumen-del-lote) y no iniciar una nueva corrección. Para una petición de anotar o revisar marcas de una evaluación existente, ir directamente a [Escaneos anotados](#escaneos-anotados) y verificar la convocatoria sin iniciar una corrección nueva.
 
 Antes de corregir, invocar la [revisión de coherencia](../proyecto-docente-revision-coherencia/SKILL.md) y comprobar la [versión de la convocatoria](../../docs/CONVOCATORIAS.md). Evaluar desde cero con el enunciado y los criterios que regían en esa entrega. Si difieren de los actuales, usar la versión histórica verificada o consultar cuál se aplicó. No incluir entregas ni resultados en el catálogo, las síntesis o el informe de coherencia.
 
@@ -110,6 +110,12 @@ sobre hojas, perfiles, columnas y CSV en ese caso.
 6. Guardar la evaluación estructurada con evidencias por criterio y preparar el perfil de columnas según [Calificaciones de actividades](../../docs/CALIFICACIONES.md). El agente y el profesor valoran las evidencias; la utilidad comprueba cálculos, correspondencias y exportación, sin corregir los trabajos por sí misma.
 7. Generar la copia CSV con nota y comentario de los casos evaluados, preservando filas, identificadores y columnas ajenas. En Moodle, mantener un párrafo y numerar las observaciones con «1)», «2)», etc. cuando haya varias, incluso dentro de un ejercicio. Comprobar que cada explicación se entiende sin abrir el informe. En el CSV, escribir los comentarios nuevos en una sola línea sin recortar el contenido y verificar que el archivo se relee con la codificación y el separador indicados. Registrar la valoración vigente y su justificación. No registrar versiones anteriores de la corrección salvo petición expresa. Los datos obligatorios inconsistentes o correspondencias ambiguas bloquean la exportación; conservar el análisis cualitativo para resolverlas. No transformar entregas ausentes, ilegibles o pendientes en cero.
 8. Entregar evaluación por criterio, CSV, auditoría vigente e incidencias para revisión docente. Indicar qué codificación y separador usar. En el libro, explicar los dos desplegables de identificación y el destino de cada par de columnas. Si se usa correo, elegir la columna «Dirección de correo» en «Mapa desde» y el campo «Dirección de correo» en «Mapa a». Vincular «(Real)» con la actividad existente y «(Retroalimentación)» con «Retroalimentación para» esa misma actividad. Seguir la [guía de importación](../../docs/MOODLE.md#importar-notas-y-comentarios-en-el-libro) para revisar los valores por defecto, la vista previa y el resultado. Si se usa la hoja sin conexión, comprobar las restricciones de calificación avanzada descritas en la [guía Moodle](../../docs/MOODLE.md#entregas-de-actividades).
+
+## Resumen del lote
+
+Desde la revisión docente, ofrecer el [resumen interactivo privado](../../docs/RESUMEN.md) del lote vigente. Si se solicita, abrirlo con la matriz de calibración desidentificada y la estructura real de ejercicios y apartados. Respetar máximos, pesos, ajustes docentes y aprobación expresa. Excluir pendientes solo de los cálculos afectados y conservar ceros comprobados. No imponer curvas ni interpretar el 50 % como aprobado. Permitir consultar desde cada celda el detalle disponible y volver al resumen.
+
+Mantener los códigos neutros. Habilitar la opción de nombres únicamente con autorización y correspondencia oficial verificada por código y convocatoria. No incorporar los nombres al informe ni al HTML inicial. No escribir en la valoración, el feedback ni el LMS.
 
 ## Cierre
 

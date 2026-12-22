@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163249;--accent:#006a65;--muted:#496477;--line:#d8e3e7;--fill:#e3f3ef}
+body{margin:0;background:#f2f6f7;color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(96%,1240px);margin:auto}
+header{background:#11354b;color:white;padding:1.3rem 0;border-bottom:4px solid #34bea5}
+.row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+h1,h2,p,h3{margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(1.45rem,3vw,2rem);letter-spacing:-.03em}
+h2{font-size:1.13rem}h3{font-size:1rem}
+header small{color:#8fe8d8;text-transform:uppercase;letter-spacing:.11em;font-weight:650}
+a{color:inherit;text-underline-offset:.2em}
+button,select{cursor:pointer;min-height:42px;font:inherit;color:var(--accent);border:1px solid var(--line);border-radius:.5rem;background:white;padding:.5rem .7rem;max-width:100%;overflow-wrap:anywhere}
+button:hover:enabled,select:hover{background:var(--fill)}
+:focus-visible{outline:3px solid #d78019;outline-offset:-2px}
+button:disabled{cursor:default;color:var(--muted)}
+main{padding-bottom:2rem}
+main>div,section{margin-top:1rem}
+section,dialog{background:white;padding:1rem;border-radius:.9rem;border:1px solid var(--line);min-width:0}
+#progress{color:var(--muted)}
+progress{width:7rem;accent-color:var(--accent);vertical-align:middle;margin-left:.5rem}
+#scope{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;max-width:100%}
+label{color:var(--muted);font-size:.92rem}
+select{font-weight:600;max-width:min(100%,21rem)}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem}
+.grid section{margin:0}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);margin:1rem 0;gap:1rem .5rem}
+#stats strong{font-size:1.2rem;display:block}
+small,.hint{font-size:.87rem;color:var(--muted)}
+#histogram{display:flex;gap:.4rem;margin:.75rem 0}
+#histogram button{padding:.35rem 0;flex:1;min-width:0;font-size:.89rem}
+#histogram [aria-pressed=true]{background:var(--fill);border-color:var(--accent);font-weight:bold}
+.track{display:flex;align-items:end;height:4.7rem;margin:.2rem .4rem}
+.bar{background:var(--accent);border-radius:.2rem;display:block;width:100%}
+#comparison{margin-top:.7rem;max-height:17rem;overflow:auto}
+#comparison button{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);width:100%;gap:.6rem;align-items:center;text-align:left;border:none}
+#comparison span:last-child{text-align:right;font-size:.87rem;color:var(--ink)}
+#comparison .track{height:.55rem;border-radius:1rem;margin:0;background:#e6edef}
+#comparison .bar{height:100%}
+#comparison [aria-pressed=true]{background:var(--fill)}
+#scroll{margin-top:.75rem;overflow:auto;max-height:65vh}
+table{width:100%;border-spacing:0;text-align:right}
+td,th{background:white;border-bottom:1px solid var(--line);padding:.3rem;min-width:7rem}
+th:first-child{text-align:left;position:sticky;left:0;z-index:1;max-width:12rem;overflow-wrap:anywhere}
+thead th{position:sticky;top:0;background:#ecf2f5;z-index:2;vertical-align:bottom}
+thead th:first-child{z-index:3}
+table button{background:transparent;width:100%;text-align:inherit;border:none}
+thead button{font-weight:600;color:var(--ink)}
+tbody tr:hover>*{background:#f3f9f8}
+td button{font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.pending{color:#8d4a0b}.approved{color:var(--accent)}
+.identity{display:block;font-weight:400}
+#notice{color:#94251b}
+dialog{width:min(38rem,94%);max-height:88dvh;color:inherit;padding:0}
+dialog::backdrop{background:#162e45a8}
+dialog>.row{padding:.8rem 1rem;position:sticky;top:0;background:#eff6f5}
+article{padding:1rem;border-top:1px solid var(--line);overflow-wrap:anywhere}
+article p{white-space:pre-wrap;margin-top:.4rem}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+@media(max-width:560px){
+ body{font-size:15px}main,header>div{width:94%}section{padding:.75rem}
+ #stats{grid-template-columns:1fr 1fr;gap:.5rem}
+ #comparison button{grid-template-columns:1fr 1fr;padding:.4rem}
+ #comparison .track{display:none}
+ #histogram{gap:.15rem}#histogram button{font-size:.78rem}
+ td,th{min-width:6.3rem;padding:.1rem}
+ th:first-child{max-width:7.5rem}
+ select{max-width:100%}
+}
+@media print{body{display:none}}
+</style>
+</head>
+<body>
+<header><div class="row"><div><small id="private"></small><h1></h1></div><a id="review" href="review"></a></div></header>
+<main>
+<div class="row"><div id="progress"></div><button hidden id="names"></button></div>
+<p id="notice" role="alert"></p>
+<div class="row"><div id="scope"><button id="up"></button><h2 id="path"></h2></div>
+<label id="metricLabel" for="metric"></label><select id="metric"></select></div>
+<div class="grid">
+<section><h2 id="scale"></h2><div id="stats"></div><p class="hint" id="description"></p></section>
+<section><div class="row"><h2 id="distribution"></h2><button id="clear"></button></div>
+<div id="histogram"></div><p id="legend" class="hint"></p></section>
+</div>
+<section><h2 id="compareTitle"></h2><div id="comparison"></div></section>
+<section><div class="row"><h2 id="count" aria-live="polite"></h2><p id="help" class="hint"></p></div>
+<div id="scroll"><table id="table"></table></div></section>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle"><div class="row"><button id="back"></button><h2 id="detailTitle"></h2></div><div id="items"></div></dialog>
+<script>
+'use strict';
+window.DATA = /*DATA*/null;
+const {tree,rows,revision,language}=window.DATA;
+const $=id=>document.getElementById(id);
+const tr=(es,en)=>language==='en'?en:es;
+const format=new Intl.NumberFormat(language,{maximumFractionDigits:4});
+const num=v=>v==null?'—':format.format(v);
+const percent=v=>v==null?'—':num(v*100)+' %';
+function add(parent,tag,value){
+  const element=document.createElement(tag);
+  if(value!==undefined)element.textContent=value;
+  parent.append(element);
+  return element;
+}
+const states={pending:tr('Pendiente','Pending'),provisional:tr('Propuesta','Provisional'),approved:tr('Validada','Validated')};
+const heading=tr('Resumen de calificaciones','Grade overview');
+document.title=document.querySelector('h1').textContent=heading;
+document.documentElement.lang=language;
+const labels={
+ private:tr('Uso docente reservado','Private · Teacher only'),
+ review:tr('Revisión por indicador →','Review by indicator →'),
+ up:tr('← Subir','← Up'),back:tr('← Volver al resumen','← Back to overview'),
+ metricLabel:tr('Analizar','Analyse'),distribution:tr('Distribución del lote','Batch distribution'),
+ clear:tr('Quitar filtro','Clear filter'),
+ description:tr('Solo valores disponibles. El 50 % es una referencia descriptiva, sin efecto en la aprobación.','Available scores only. The 50% reference does not define a pass mark.'),
+ legend:tr('Pulsa una barra para filtrar por porcentaje del máximo. Cada intervalo incluye su inicio. El último incluye el 100 %.','Filter by percentage of maximum. Bins include their lower bound. The last includes 100%.'),
+ help:tr('Pulsa una nota para ver el detalle. * Ajuste docente.','Select a score for details. * Teacher adjustment.')
+};
+for(const [id,value] of Object.entries(labels))$(id).textContent=value;
+const approved=rows.filter(r=>r.status==='approved').length;
+const pending=rows.filter(r=>r.status==='pending').length;
+$('progress').textContent=approved+' / '+rows.length+tr(' validadas · ',' validated · ')+(rows.length-approved-pending)+tr(' en propuesta · ',' provisional · ')+pending+tr(' sin completar',' pending');
+const progress=add($('progress'),'progress');
+progress.max=rows.length||1;
+progress.value=approved;
+progress.setAttribute('aria-label',states.approved);
+
+let path=[tree],metric=tree,filter=null,sort='id',direction=1,identities=null;
+const current=()=>path[path.length-1];
+function columns(){
+  return [...new Set([tree,current(),...(current().children||[])])];
+}
+function summary(data,node){
+  const values=data.map(r=>r.cells[node.id].value).filter(v=>v!=null).sort((a,b)=>a-b);
+  const n=values.length;
+  if(!n)return {n};
+  const mean=values.reduce((sum,v)=>sum+v,0)/n;
+  const median=(values[Math.floor((n-1)/2)]+values[Math.floor(n/2)])/2;
+  const sd=Math.sqrt(values.reduce((sum,v)=>sum+(v-mean)**2,0)/n);
+  const half=values.filter(v=>v>=node.max/2).length/n;
+  return {n,mean,median,min:values[0],max:values[n-1],sd,percent:mean/node.max,half};
+}
+function stats(data){
+  const result=summary(data,metric);
+  $('scale').textContent=metric.label+' · '+tr('Máximo','Maximum')+' '+num(metric.max);
+  $('stats').replaceChildren();
+  const names={n:tr('Muestra válida','Valid scores'),mean:tr('Media','Mean'),median:tr('Mediana','Median'),
+    min:tr('Mínimo','Minimum'),max:tr('Máximo observado','Highest score'),sd:tr('Desv. típica poblacional','Population std. dev.'),
+    percent:tr('Media / máximo','Mean / maximum'),half:tr('Proporción ≥ 50 %','Share ≥ 50%')};
+  for(const [key,label] of Object.entries(names)){
+    const cell=add($('stats'),'div');
+    add(cell,'small',label);
+    add(cell,'strong',['percent','half'].includes(key)?percent(result[key]):num(result[key])).dataset.stat=key;
+  }
+}
+function bin(row){
+  const score=row.cells[metric.id].value;
+  return score==null?null:Math.min(4,Math.floor(5*score/metric.max));
+}
+function histogram(){
+  const counts=[0,0,0,0,0];
+  for(const row of rows)if(bin(row)!=null)counts[bin(row)]++;
+  $('histogram').replaceChildren();
+  $('clear').disabled=filter===null;
+  counts.forEach((value,i)=>{
+    const button=add($('histogram'),'button');
+    button.dataset.bin=i;
+    button.disabled=value===0;
+    button.setAttribute('aria-pressed',String(i===filter));
+    add(button,'strong',value);
+    const track=add(button,'span');
+    track.className='track';
+    const bar=add(track,'span');
+    bar.className='bar';
+    bar.style.height=(100*value/Math.max(1,...counts))+'%';
+    add(button,'span',(20*i)+'–'+(20*i+20)+'%');
+    button.onclick=()=>{filter=i===filter?null:i;draw()};
+  });
+}
+function compare(data){
+  $('compareTitle').textContent=tr('Comparar medias · elige un elemento para explorar','Compare means · select an item to explore');
+  $('comparison').replaceChildren();
+  const nodes=current().children||[];
+  $('comparison').parentElement.hidden=!nodes.length;
+  for(const node of nodes){
+    const s=summary(data,node);
+    const button=add($('comparison'),'button');
+    button.dataset.open=node.id;
+    button.setAttribute('aria-pressed',String(metric===node));
+    add(button,'span',node.label+(node.children?.length?' →':''));
+    const track=add(button,'span');
+    track.className='track';
+    const bar=add(track,'span');
+    bar.className='bar';
+    bar.style.width=(s.percent||0)*100+'%';
+    add(button,'span',num(s.mean)+' / '+num(node.max)+' · '+percent(s.percent)+' · n='+s.n);
+    button.onclick=()=>{if(node.children?.length)path.push(node);navigate(node)};
+  }
+}
+function table(data){
+  $('count').textContent=tr('Exámenes','Exams')+' · '+data.length+' / '+rows.length;
+  const table=$('table');
+  table.replaceChildren();
+  const head=add(add(table,'thead'),'tr');
+  function header(key,label){
+    const cell=add(head,'th');
+    cell.scope='col';
+    if(key===sort)cell.setAttribute('aria-sort',direction===1?'ascending':'descending');
+    const button=add(cell,'button',label+(sort!==key?' ↕':direction===1?' ↑':' ↓'));
+    button.dataset.sort=key;
+    button.onclick=()=>{direction=key===sort?-direction:1;sort=key;draw()};
+  }
+  header('id',tr('Examen','Exam'));
+  const cols=columns();
+  for(const node of cols)header(node.id,node.label+' / '+num(node.max));
+  const body=add(table,'tbody');
+  data.sort((a,b)=>{
+    if(sort==='id')return direction*a.id.localeCompare(b.id,language,{numeric:true});
+    const x=a.cells[sort].value,y=b.cells[sort].value;
+    if(x==null||y==null)return Number(x==null)-Number(y==null);
+    return direction*(x-y);
+  });
+  for(const row of data){
+    const line=add(body,'tr');
+    line.dataset.id=row.id;
+    const label=add(line,'th',row.id);
+    label.scope='row';
+    if(identities && Object.hasOwn(identities,row.id))add(label,'span',identities[row.id]).className='identity';
+    add(label,'div',states[row.status]).className='hint '+row.status;
+    for(const node of cols){
+      const cell=row.cells[node.id];
+      const button=add(add(line,'td'),'button',cell.value==null?states.pending:num(cell.value)+(cell.adjusted?' *':''));
+      button.dataset.node=node.id;
+      if(cell.value==null)button.className='pending';
+      button.onclick=()=>detail(row,node);
+    }
+  }
+}
+function draw(){
+  const data=rows.filter(row=>filter===null||bin(row)===filter);
+  stats(data);histogram();compare(data);table(data);
+}
+function navigate(node){
+  metric=node;filter=null;sort='id';direction=1;
+  $('up').hidden=path.length===1;
+  $('path').textContent=path.map(n=>n.label).join(' / ');
+  $('metric').replaceChildren(...columns().map(n=>new Option(n.label,n.id)));
+  $('metric').value=node.id;
+  draw();
+}
+$('metric').onchange=()=>{metric=columns().find(n=>n.id===$('metric').value);filter=null;draw()};
+$('up').onclick=()=>{path.pop();navigate(current())};
+$('clear').onclick=()=>{filter=null;draw()};
+
+async function post(route,params){
+  const response=await fetch(route,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({revision,...params}),cache:'no-store'});
+  if(!response.ok){
+    if(response.status===409)hideNames();
+    throw Error(tr('Comprueba la valoración vigente y recarga el resumen.','Check the current assessment and reload the overview.'));
+  }
+  return response.json();
+}
+let detailRequest=0;
+async function detail(row,node){
+  const serial=++detailRequest;
+  const cell=row.cells[node.id];
+  $('detailTitle').textContent=row.id+' · '+node.label+' · '+(cell.value==null?states.pending:num(cell.value))+' / '+num(node.max);
+  $('items').textContent=tr('Cargando…','Loading…');
+  $('detail').showModal();
+  $('detail').scrollTop=0;
+  try{
+    const data=await post('detail',{id:row.id,node:node.id});
+    if(serial!==detailRequest)return;
+    $('items').replaceChildren();
+    for(const item of data.items){
+      const block=add($('items'),'article');
+      add(block,'h3',item.label+' · '+(item.value==null?states.pending:num(item.value))+' / '+num(item.max));
+      if(item.status==='blank')add(block,'p',tr('Blanco comprobado','Verified blank'));
+      if(item.proposal!=null)add(block,'p',tr('Propuesta','Proposal')+' · '+num(item.proposal));
+      if(item.reason)add(block,'p',item.reason);
+      if(item.evidence)add(block,'p',item.evidence).className='hint';
+      if(item.adjustment)add(block,'p',tr('Ajuste docente','Teacher adjustment')+' · '+item.adjustment);
+    }
+  }catch(error){if(serial===detailRequest)$('items').textContent=error.message}
+}
+$('back').onclick=()=>$('detail').close();
+$('detail').onclose=()=>{detailRequest++;$('items').replaceChildren()};
+let nameRequest=0;
+function hideNames(){
+  nameRequest++;
+  identities=null;
+  document.querySelectorAll('.identity').forEach(el=>el.remove());
+  if($('names')){
+    $('names').textContent=tr('Mostrar nombres','Show names');
+    $('names').disabled=false;
+  }
+}
+if(!window.DATA.names)$('names').remove();
+else{
+  hideNames();
+  $('names').hidden=false;
+  $('names').onclick=async()=>{
+    if(identities){hideNames();return}
+    const serial=++nameRequest;
+    $('names').disabled=true;
+    $('notice').textContent='';
+    try{
+      const names=await post('names',{});
+      if(serial!==nameRequest)return;
+      identities=names;
+      $('names').textContent=tr('Ocultar nombres','Hide names');
+      draw();
+    }catch(error){$('notice').textContent=error.message}
+    finally{if(serial===nameRequest)$('names').disabled=false}
+  };
+}
+window.addEventListener('pagehide',()=>{hideNames();$('detail').close()});
+window.addEventListener('beforeprint',hideNames);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hideNames()});
+$('review').onclick=hideNames;
+navigate(tree);
+</script>
+</body>
+</html>

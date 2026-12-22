@@ -12,6 +12,10 @@ Aplicar al corregir un lote. Para una sola entrega, conservar la misma exigencia
 6. Reaplicar el umbral a **todo** el grupo, incluidos los primeros casos y los que resolvió otro agente. Justificar diferencias entre casos próximos. Recalcular propuestas con los niveles, pesos y escala vigentes sin redondear hasta la salida acordada. No reescalar pendientes. Revisar cada comentario desde la respuesta propia. Si cambia un original, una transcripción, la rúbrica o el grupo comparable, avisar antes de reutilizar resultados, identificar los indicadores afectados y recalibrarlos para todo el grupo. Verificar de nuevo las referencias y las propuestas dependientes.
 7. Presentar primero el informe transversal, luego la revisión individual. Registrar aparte cada ajuste expreso del profesor y el motivo. Si cambia el umbral general, revisar también los casos equivalentes. Sincronizar la valoración revisada y el feedback individual antes de preparar cualquier exportación solicitada. No aprobar ni enviar al LMS. Nunca incluir códigos ajenos, posiciones, referencias comparativas ni umbrales derivados del lote en los comentarios individuales.
 
+## Consulta posterior
+
+Conservar la jerarquía real y las aprobaciones expresas de la valoración vigente. Ofrecer al profesor el [resumen interactivo](../../../docs/RESUMEN.md). La revisión local por indicador y el resumen se enlazan en ambos sentidos. La consulta no repite la calibración ni altera el informe estático.
+
 ## Informe reservado
 
 Guardar en el espacio de corrección fuera del mapa, separado del CSV. Incluir resumen de propuestas, ajustes y pendientes motivados, seguido de una sección por indicador con requisito, umbral, códigos de referencia, evidencia, justificación y **todas** las respuestas con sus localizadores. Conservar fórmulas y referencias a figuras en la fuente privada. Para textos largos, enlazar el ejercicio íntegro desde la ficha privada y reproducir los fragmentos relevantes. Para una escala cualitativa o reglas no aditivas, usar esta misma estructura en Markdown respetando los niveles sin convertirlos a puntos.

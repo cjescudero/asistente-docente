@@ -72,6 +72,8 @@ Ask “Digitise the complete exam and show me one uncertain reading at a time.�
 
 Ask “Annotate the scans without regrading.” The [grading viewer](docs/ANOTACIONES.md#english-quick-start) lets you compare the original with red marks, edit margin notes and export one private PDF per exam.
 
+Ask “Show the [grade overview](docs/RESUMEN.md#english-quick-start) without regrading.” Compare exercises, filter the distribution and inspect the evidence behind each score.
+
 ## Images in Codex
 
 With ChatGPT sign-in, the built-in generator depends on your plan, model and settings. With an API key it may be unavailable even when Codex works. Setup checks the session without generating a paid test. Ask “Which image tools can I use here?” You can use an approved compatible account, authorise a separate billable API request, or take the prompt to another generator. Never paste a key into chat. [Troubleshooting](docs/INSTALACION.md#si-no-se-puede-generar-una-imagen)

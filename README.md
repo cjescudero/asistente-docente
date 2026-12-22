@@ -112,6 +112,8 @@ Pide «Digitaliza este examen completo y muéstrame las dudas una a una». Recib
 
 En una evaluación ya realizada, pide «Anota los escaneos sin recalificar». El [visor de corrección](docs/ANOTACIONES.md) permite revisar las marcas rojas por criterio, editar notas al margen y generar un PDF privado por examen.
 
+Para explorar una corrección ya realizada, pide «Abre el [resumen de calificaciones](docs/RESUMEN.md) sin recalificar». Compara ejercicios, filtra la distribución y abre el detalle de cada nota.
+
 ## Qué incluye
 
 Orientación contextual mediante «¿Qué puedo hacer ahora?». Puesta en marcha
