@@ -231,12 +231,13 @@ precede a cualquier exportación autorizada.
    alternativas justificadas, analizar discrepancias y evitar descontar dos
    veces el mismo error.
 3. Distinguir lo **acreditado**, lo **no acreditado** y lo **pendiente de
-   revisión**. Una respuesta en blanco comprobada en una página íntegra puede
+   revisión**. Un blanco comprobado en el ejercicio completo y sus continuaciones puede
    recibir cero según la rúbrica. Una página ausente, una cifra ilegible o
    una entrega inaccesible dejan pendientes los indicadores que dependan de
    ellas. Identificar el dato necesario y corregir el resto. Si la identidad
    es ambigua, no atribuir resultados.
-4. Sumar los puntos acreditados y mostrar los máximos pendientes por separado.
+4. Aplicar la [calibración transversal](../skills/actividades-evaluacion/references/calibracion.md) por indicador a todas las defensas comparables antes de la revisión individual. Reservar las comparaciones al profesor.
+5. Sumar los puntos acreditados y mostrar los máximos pendientes por separado.
    Con dudas que afecten a la puntuación, dejar abierta la nota final sin
    convertirlas en ceros ni reescalar. Revisar máximos, descuentos y casos
    comparables. Presentar la propuesta y las incidencias al profesor para su

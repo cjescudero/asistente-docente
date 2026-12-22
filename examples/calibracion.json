@@ -1,0 +1,31 @@
+{
+  "basis": "Lote ficticio · Prueba de caudal · Enunciado 2 · Rúbrica R3 · Transcripciones cerradas y registros v1",
+  "codes": ["A", "B", "C", "D"],
+  "grade_max": 10,
+  "indicators": {
+    "I1 · Caudal": {
+      "weight": 60, "max_score": 3, "levels": [0, 1, 3],
+      "threshold": "Calcular el caudal y expresar la unidad. Se admite una conversión equivalente.",
+      "references": ["A", "B"],
+      "rationale": "Ambas vías acreditan el cociente y la unidad. Omitir el nombre de la variable es menor.",
+      "rows": {
+        "A": {"status":"evidence","answer":"Q = 6 L / 3 s = 2 L/s","evidence":"p. 1, cálculo","score":3,"reason":"Cociente y unidad correctos."},
+        "B": {"status":"evidence","answer":"6000 / 3 = 2000 mL/s","evidence":"p. 2, continuación en el dibujo de I2, sin encabezado","score":3,"reason":"Conversión equivalente y unidad explícita."},
+        "C": {"status":"blank","evidence":"Ejercicio 1 íntegro, páginas 1–2 y reverso comprobados.","score":0,"reason":"No hay respuesta en el ejercicio ni en sus continuaciones."},
+        "D": {"status":"evidence","answer":"6 / 3 = 2","evidence":"p. 1, margen","score":1,"reason":"Calcula el cociente sin indicar la unidad."}
+      }
+    },
+    "I2 · Contraste": {
+      "weight": 40, "max_score": 2, "levels": [0,1,2], "check_original": true,
+      "threshold": "Contrastar la medida con el registro propio y justificar la desviación.",
+      "references": ["B"],
+      "rationale": "B cuantifica la diferencia pero falta explicar su causa. Es un requisito esencial.",
+      "rows": {
+        "A": {"status":"evidence","answer":"Coinciden","evidence":"p. 2","original":"Tabla 3, 1 L/s","score":0,"reason":"La tabla contradice la coincidencia."},
+        "B": {"status":"evidence","answer":"Diferencia de 1 L/s","evidence":"p. 2, anotación del dibujo","original":"Tabla 1, 1 L/s","score":1,"reason":"Cuantifica la desviación sin explicar por qué ocurre."},
+        "C": {"status":"evidence","answer":"No consulté el registro","evidence":"p. 3","original":"Tabla 2, 2 L/s","score":0,"reason":"No realiza el contraste."},
+        "D": {"status":"pending","answer":"Medí menos","evidence":"p. 2","reason":"Falta el registro original necesario para cotejar la lectura."}
+      }
+    }
+  }
+}

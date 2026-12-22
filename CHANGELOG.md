@@ -1,5 +1,10 @@
 # Historial
 
+## 0.27.0
+
+- Evaluación de actividades incorpora la calibración transversal de lotes por indicador antes de la revisión individual. El informe privado muestra respuestas, referencias justificadas, ajustes docentes y pendientes sin alterar la rúbrica.
+- Activity grading now compares responses by rubric indicator before individual review. A private report separates proposals, teacher adjustments and unresolved evidence.
+
 ## 0.26.0
 
 - La nueva skill `manuscritos-revision` digitaliza exámenes completos con enunciados, respuestas, ecuaciones editables, tablas, dibujos y referencias a las páginas originales.
