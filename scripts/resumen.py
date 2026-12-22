@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.calibracion import unique, number, report, require
+from scripts.calibracion import interpretation, unique, number, report, require
 
 UI = Path(__file__).resolve().parents[1] / "assets/resumen.html"
 
@@ -78,7 +78,11 @@ def aggregate(data, language, revision, names=False):
                 if "levels" in item:
                     require({proposal, actual} <= set(map(number, item["levels"])), "levels")
                 ratios[k] = (proposal * weights[k] / limit, actual * weights[k] / limit)
-            details[alias][k] = dict(label=k, status=raw["status"], reason=raw["reason"], evidence=raw["evidence"],
+            reason = raw["reason"]
+            reading = interpretation(raw, limit, language)
+            if reading:
+                reason += "\n" + reading
+            details[alias][k] = dict(label=k, status=raw["status"], reason=reason, evidence=raw["evidence"],
                 proposal=None if proposal is None else float(proposal),
                 value=None if actual is None else float(actual), max=float(limit),
                 adjustment=change["reason"] if change is not None else "")

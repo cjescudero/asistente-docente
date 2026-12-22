@@ -1,5 +1,10 @@
 # Historial
 
+## 0.30.0
+
+- Evaluación de actividades revisa las interpretaciones admisibles del enunciado antes de puntuar y calibrar. El registro privado distingue alternativas válidas, requisitos incumplidos, conflictos y subsanaciones.
+- Activity grading now checks reasonable interpretations before scoring and batch calibration. Private records distinguish valid alternatives, unmet requirements, conflicting rules and later corrections.
+
 ## 0.29.0
 
 - El resumen interactivo privado permite explorar las calificaciones por ejercicio, apartado e indicador, filtrar el histograma y revisar las evidencias sin recalificar. Distingue pendientes, ajustes y validaciones docentes.

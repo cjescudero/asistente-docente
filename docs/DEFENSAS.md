@@ -170,7 +170,7 @@ alternativas válidas y aproximaciones aceptables. Comprobar que todos los
 indicadores responden a lo pedido y que sus máximos cuadran por pregunta,
 práctica, dimensión y total.
 
-Admitir una rectificación razonada. Si el estudiante localiza un error propio,
+Distinguir cumplimiento inicial y subsanación posterior. Respetar las excepciones expresas del docente dentro de su alcance, sin aplicar descuentos genéricos. Admitir una rectificación razonada. Si el estudiante localiza un error propio,
 explica su causa y justifica cómo lo corregiría, puede alcanzar el máximo de
 los indicadores que demuestre. Distinguir una prueba propuesta de una realizada.
 La dificultad previa no añade puntos ni descuentos. Si el docente solicita
@@ -236,8 +236,9 @@ precede a cualquier exportación autorizada.
    una entrega inaccesible dejan pendientes los indicadores que dependan de
    ellas. Identificar el dato necesario y corregir el resto. Si la identidad
    es ambigua, no atribuir resultados.
-4. Aplicar la [calibración transversal](../skills/actividades-evaluacion/references/calibracion.md) por indicador a todas las defensas comparables antes de la revisión individual. Reservar las comparaciones al profesor.
-5. Sumar los puntos acreditados y mostrar los máximos pendientes por separado.
+4. Revisar las [interpretaciones admisibles del enunciado](../skills/actividades-evaluacion/references/interpretaciones.md), incluso en una defensa individual. Distinguir requisitos obligatorios y ejemplos orientativos.
+5. Aplicar la [calibración transversal](../skills/actividades-evaluacion/references/calibracion.md) por indicador a todas las defensas comparables antes de la revisión individual. Reservar las comparaciones al profesor.
+6. Sumar los puntos acreditados y mostrar los máximos pendientes por separado.
    Con dudas que afecten a la puntuación, dejar abierta la nota final sin
    convertirlas en ceros ni reescalar. Revisar máximos, descuentos y casos
    comparables. Presentar la propuesta y las incidencias al profesor para su

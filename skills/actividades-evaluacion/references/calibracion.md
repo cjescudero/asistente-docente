@@ -1,6 +1,6 @@
 # Calibración transversal antes de la revisión individual
 
-Aplicar al corregir un lote. Para una sola entrega, conservar la misma exigencia y documentar la evidencia sin inventar comparaciones. Una edición de comentarios conserva las notas.
+Antes de comparar, revisar y registrar las [interpretaciones admisibles](interpretaciones.md) del enunciado para cada indicador. La frecuencia de una respuesta no determina su validez. Aplicar al corregir un lote. Para una sola entrega, conservar la misma exigencia y documentar la evidencia sin inventar comparaciones. Una edición de comentarios conserva las notas.
 
 ## Leer una vez y comparar por indicador
 

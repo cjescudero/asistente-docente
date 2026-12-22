@@ -30,6 +30,48 @@ def number(value):
     return Fraction(value)
 
 
+def interpretation(row, maximum, language):
+    """Check the recorded decision, never infer an interpretation or a grade."""
+    if "interpretation" not in row:
+        return ""
+    record = row["interpretation"]
+    require(isinstance(record, dict), "interpretation")
+    labels = {
+        "prompt": ("Enunciado", "Prompt"), "reading": ("Lectura", "Reading"),
+        "requirement": ("Exigencia", "Requirement"), "initial": ("Cumplimiento inicial", "Initial work"),
+        "remedy": ("Subsanación", "Later correction"), "exception": ("Excepción docente", "Teacher exception"),
+        "scope": ("Alcance", "Scope"),
+    }
+    decisions = {
+        "essential": ("Esencial acreditado", "Essential requirements met"),
+        "unmet": ("Requisito incumplido", "Unmet requirement"),
+        "conflict": ("Conflicto obligatorio", "Conflicting rules"),
+        "unresolved": ("Evidencia pendiente", "Missing evidence"),
+    }
+    decision = record.get("decision")
+    require(decision in decisions and record.keys() <= set(labels) | {"decision"}, "decision")
+    require("prompt" in record and "reading" in record, "prompt/reading")
+    for a, b in (("initial", "remedy"), ("exception", "scope")):
+        require((a in record) == (b in record), a + "/" + b)
+    if decision in ("conflict", "unmet"):
+        require("requirement" in record, "requirement")
+    if decision in ("conflict", "unresolved"):
+        require(row["status"] == "pending" and row.get("score") is None
+                and "adjustment" not in row, "pending")
+    else:
+        require(row["status"] != "pending", "decision")
+        score = number(row.get("adjustment", row)["score"])
+        require(score == maximum if decision == "essential" else score < maximum, "decision/score")
+    lang = int(language == "en")
+    fields = [decisions[decision][lang]]
+    for key, label in labels.items():
+        if key in record:
+            value = record[key]
+            require(isinstance(value, str) and value.strip(), key)
+            fields.append(f"{label[lang]} · {value}")
+    return "\n".join(fields)
+
+
 def report(data, language="es"):
     def tr(es, en):
         return en if language == "en" else es
@@ -64,6 +106,9 @@ def report(data, language="es"):
             answer = text(row["answer"]) if status == "evidence" else "—"
             evidence = text(row["evidence"])
             reason = text(row["reason"])
+            reading = interpretation(row, limit, language)
+            if reading:
+                reason += "<br>" + text(reading)
             adjustment = proposal = "—"
             if status == "pending":
                 require(row.get("score") is None and "adjustment" not in row, code)

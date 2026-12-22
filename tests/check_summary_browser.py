@@ -17,6 +17,9 @@ from scripts.resumen import Batch, server
 
 def check(browser, root, lang, width):
     batch = fixture()
+    first = next(iter(batch["indicators"].values()))
+    first["rows"]["B"]["interpretation"] = dict(prompt="Calcula el caudal.",
+        reading="mL/s = 0,001 L/s", decision="essential")
     path = root/"batch.json"
     path.write_text(json.dumps(batch))
     original = path.read_bytes()
@@ -59,6 +62,11 @@ def check(browser, root, lang, width):
         assert "Ajuste ficticio" in page.inner_text("#items")
         page.click("#back")
         assert stat("n")==4
+        page.locator('tr[data-id="E002"] button').last.click()
+        page.wait_for_selector("#items article")
+        assert "mL/s = 0,001 L/s" in page.inner_text("#items")
+        assert ("Esencial acreditado" if lang=="es" else "Essential requirements met") in page.inner_text("#items")
+        page.click("#back")
         page.click("#up")
         if roster:
             page.click("#names")
