@@ -1,5 +1,10 @@
 # Historial
 
+## 0.31.0
+
+- Evaluación de actividades permite revisar evidencias complementarias entre ejercicios relacionados. Las valoraciones vinculadas a apartados modificados o ausentes quedan pendientes de revalidación, sin recalificar ni perder decisiones docentes.
+- Activity grading now tracks supporting evidence across related exercises. Changed or missing transcript sections invalidate dependent decisions until review, preserving teacher adjustments without regrading.
+
 ## 0.30.0
 
 - Evaluación de actividades revisa las interpretaciones admisibles del enunciado antes de puntuar y calibrar. El registro privado distingue alternativas válidas, requisitos incumplidos, conflictos y subsanaciones.

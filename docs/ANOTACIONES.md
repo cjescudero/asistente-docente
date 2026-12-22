@@ -6,6 +6,8 @@ El [visor de evaluación](../skills/actividades-evaluacion/SKILL.md) abre una co
 
 El PDF contiene las páginas seleccionadas y las observaciones breves. **El propio manuscrito puede identificar a su autor.** Revisa imágenes, márgenes y destinatarios antes de cualquier uso. Mantén todo el lote fuera del mapa, del alumnado y de carpetas públicas. No enviar al LMS.
 
+Al trabajar con [transcripciones vinculadas](../skills/actividades-evaluacion/references/evidencias.md), comprobar también las citas de otros ejercicios antes de reutilizar las marcas.
+
 ## Procedimiento para el agente
 
 1. Trabajar por código y convocatoria en la carpeta privada de corrección. Identificar con certeza el examen y la versión de su [transcripción cerrada](MANUSCRITOS.md). Si hay dudas de lectura, resolverlas por separado. Terminar la valoración por rúbrica y la [calibración transversal](../skills/actividades-evaluacion/references/calibracion.md) cuando proceda. Para anotar una evaluación existente, usar exclusivamente sus decisiones vigentes. No recalificar ni regenerar el CSV.

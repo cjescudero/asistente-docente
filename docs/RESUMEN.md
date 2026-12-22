@@ -4,6 +4,8 @@
 
 El agente abre una vista local privada a partir de la valoración vigente. En **Revisión por indicador** puedes contrastar el lote completo y volver con **Resumen interactivo**. Los informes estáticos anteriores siguen funcionando por separado. El resumen no modifica notas, textos de feedback, archivos originales ni el campus.
 
+En matrices con [evidencias vinculadas](../skills/actividades-evaluacion/references/evidencias.md), el detalle muestra el origen y la relación de cada cita. Si cambia un apartado, recarga para revisar los indicadores afectados.
+
 ## Cómo explorar el lote
 
 - Pulsa el encabezado del examen, el total o una columna para ordenar. Los pendientes quedan al final. En pantallas estrechas desliza la tabla en horizontal.

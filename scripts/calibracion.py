@@ -4,6 +4,10 @@ import json
 from fractions import Fraction
 from html import escape
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from docencia.evidence_links import project
 
 
 def unique(pairs):
@@ -76,6 +80,7 @@ def report(data, language="es"):
     def tr(es, en):
         return en if language == "en" else es
 
+    require("transcripts" not in data, "Verify evidence first / Verifica primero las evidencias")
     codes = data["codes"]
     require(isinstance(codes, list) and codes and len(set(codes)) == len(codes), "codes")
     maximum = number(data["grade_max"])
@@ -139,12 +144,16 @@ def report(data, language="es"):
                         f"<td>{evidence}</td><td>{proposal} / {limit}<br>{reason}</td><td>{adjustment}</td></tr>")
         refs = item["references"]
         require(isinstance(refs, list) and len(set(refs)) == len(refs), key)
-        if len(scores) >= 2:
+        if item.get("comparison_pending"):
+            require(not refs, key)
+        elif len(scores) >= 2:
             best = max(scores.values())
             require(refs and all(scores.get(c) == best for c in refs), key)
         else:
             require(not refs, key)
         anchors = ", ".join(map(text, refs)) or tr("Sin comparación", "No comparison")
+        if item.get("comparison_pending"):
+            anchors = tr("Comparación pendiente", "Comparison pending")
         sections.append(f'<h2>{text(key)} · {weight}%</h2><p>{text(item["threshold"])}</p>'
                         f'<p>{tr("Referencias", "References")} · {anchors} · {text(item["rationale"])}</p><table><tr><th>'
                         + headers.replace("|", "</th><th>") + "</th></tr>" + "".join(body) + "</table>")
@@ -180,6 +189,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         batch = json.loads(args.input.read_text(encoding="utf-8"), object_pairs_hook=unique, parse_float=str)
+        project(batch, args.input, args.language)
         html = report(batch, args.language)
         with args.output.open("x", encoding="utf-8") as target:
             target.write(html)

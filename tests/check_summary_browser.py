@@ -12,6 +12,8 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from examples.resumen import fixture
+from examples.evidencias import create, write
+from docencia.evidence_links import bind
 from scripts.resumen import Batch, server
 
 
@@ -95,8 +97,42 @@ def check(browser, root, lang, width):
         http.server_close()
 
 
+def linked(browser, root):
+    data=create(root)
+    file=root/"matrix.json"
+    bind(data,file)
+    write(file,data)
+    http,url=server(Batch(file))
+    threading.Thread(target=http.serve_forever,daemon=True).start()
+    page=browser.new_page()
+    page.set_default_timeout(5000)
+    try:
+        page.goto(url)
+        page.locator('tr[data-id="E002"] button').first.click()
+        page.wait_for_selector("#items article")
+        assert "Complementaria" in page.inner_text("#items")
+        page.click("#back")
+        page.click("#review")
+        assert "Complementaria" in page.inner_text("body")
+        (root/"doc-B.json").unlink()
+        page.evaluate("window.dispatchEvent(new Event('focus'))")
+        page.wait_for_function("document.body.innerText.includes('Revisa fuentes')")
+        page.goto(url)
+        assert page.inner_text('[data-stat="n"]')=="2"
+        assert "Pendiente" in page.inner_text('tr[data-id="E002"]')
+        assert "6000 / 3" not in page.content()
+        page.locator('tr[data-id="E002"] button').first.click()
+        page.wait_for_selector("#items article")
+        assert "Revalidar" in page.inner_text("#items")
+    finally:
+        page.close()
+        http.shutdown()
+        http.server_close()
+
+
 with sync_playwright() as pw,tempfile.TemporaryDirectory() as tmp:
     browser=pw.chromium.launch(executable_path=os.getenv("ASISTENTE_DOCENTE_CHROMIUM"))
     for lang,width in [("es",1280),("en",390)]:
         check(browser,Path(tmp),lang,width)
+    linked(browser, Path(tmp)/"linked")
     browser.close()

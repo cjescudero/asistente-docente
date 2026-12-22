@@ -10,6 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from docencia.evidence_links import project
 from scripts.calibracion import interpretation, unique, number, report, require
 
 UI = Path(__file__).resolve().parents[1] / "assets/resumen.html"
@@ -21,6 +22,7 @@ def read(path):
 
 def aggregate(data, language, revision, names=False):
     """Use exact weighted points up to the browser boundary. Never derive grades from text."""
+    require("transcripts" not in data, "Verify evidence first / Verifica primero las evidencias")
     items = data["indicators"]
     codes = data["codes"]
     approvals = data.get("approved", {})
@@ -117,7 +119,10 @@ class Batch:
                 name = official["names"][code]
                 require(isinstance(name, str) and name.strip(), "name")
                 names[f"E{i:03d}"] = name
-        revision = hashlib.blake2b(raw + json.dumps(names).encode(), key=self.secret, digest_size=16).hexdigest()
+        tracked = "transcripts" in data
+        invalid = project(data, self.path, self.language)
+        revision = hashlib.blake2b(raw + json.dumps([names, sorted(invalid)]).encode(),
+                                   key=self.secret, digest_size=16).hexdigest()
         require(isinstance(data["codes"], list) and all(isinstance(code,str) and code.strip()
                 for code in data["codes"]) and len(set(data["codes"])) == len(data["codes"]), "codes")
         aliases = {code: f"E{i:03d}" for i, code in enumerate(data["codes"], 1)}
@@ -128,12 +133,16 @@ class Batch:
             item["rows"] = {aliases[c]: r for c, r in item["rows"].items()}
             item["references"] = [aliases[c] for c in item["references"]]
         summary, groups, details = aggregate(data, self.language, revision, bool(names))
+        summary["tracked"] = tracked
+        summary["invalid"] = len(invalid)
         return summary, groups, details, data, names
 
     def serve(self, route, request=None):
         summary, groups, details, data, names = self.snapshot()
         if request is not None:
             require(request["revision"] == summary["revision"], "stale")
+            if route == "current":
+                return b"{}"
             if route == "names":
                 require(names, "names")
                 return json.dumps(names).encode()
@@ -143,6 +152,18 @@ class Batch:
         elif route == "review":
             label = "Resumen interactivo" if self.language == "es" else "Interactive summary"
             response = report(data, self.language).replace("<h1>", f'<a href="./">← {label}</a><h1>', 1)
+            if summary["tracked"]:
+                response = response.replace("</html>", f"""<script>
+                async function verify(){{
+                  if(document.hidden)return;
+                  try{{
+                    const result=await fetch('current',{{method:'POST',headers:{{'Content-Type':'application/json'}},
+                      body:JSON.stringify({{revision:'{summary["revision"]}'}})}});
+                    if(!result.ok)throw Error();
+                  }}catch{{document.body.textContent='Review sources and reload / Revisa fuentes y recarga'}}
+                }}
+                window.addEventListener('focus',verify);setInterval(verify,30000)
+                </script></html>""")
         else:
             require(route == "", "route")
             response = UI.read_text(encoding="utf-8").replace("/*DATA*/null", json.dumps(summary, ensure_ascii=False).replace("<", "\\u003c"))
@@ -169,7 +190,7 @@ def server(batch):
             try:
                 request = None
                 if self.command == "POST":
-                    require(route in ("names", "detail") and self.headers.get("Origin") == "http://" + host
+                    require(route in ("names", "detail", "current") and self.headers.get("Origin") == "http://" + host
                             and self.headers.get_content_type() == "application/json", "origin")
                     size = int(self.headers.get("Content-Length", "0"))
                     require(0 < size <= 4096, "size")

@@ -301,6 +301,23 @@ el('save').onclick=async()=>{
 };
 resize(100);
 draw(0);
+if(DATA.tracked){
+  async function checkSources(){
+    if(document.hidden||busy)return;
+    const before=DATA.revision;
+    try{
+      const response=await fetch('current',{cache:'no-store'});
+      if(!response.ok || (await response.json()).revision!==before)throw Error();
+    }catch{
+      if(!busy && DATA.revision===before){
+        stale=true;
+        document.body.textContent=tr('Revisa las fuentes y recarga la corrección.','Check sources and reload the review.');
+      }
+    }
+  }
+  window.addEventListener('focus',checkSources);
+  setInterval(checkSources,30000);
+}
 </script>
 </body>
 </html>

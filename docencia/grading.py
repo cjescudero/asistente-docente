@@ -14,6 +14,7 @@ import re
 from decimal import Decimal, ROUND_DOWN, ROUND_HALF_EVEN, ROUND_HALF_UP
 from pathlib import Path, PureWindowsPath
 
+from .evidence_links import check_export, unique
 from .grading_text import message
 from .language_context import use_language
 from .feedback import _PACKAGE_ROOT, _number, _read_csv
@@ -294,9 +295,11 @@ def _export_grades(evaluation_path, input_path, config_path, output_dir, *, temp
             Path(path).expanduser().resolve() for path in (evaluation_path, input_path, config_path)]
         for label, path in (("evaluation", evaluation_file), ("moodle", input_file), ("config", config_file)):
             report["input_sha256"][label] = hashlib.sha256(path.read_bytes()).hexdigest()
-        evaluation = json.loads(evaluation_file.read_text(encoding="utf-8-sig"))
-        report["evaluation"] = evaluation
+        evaluation = json.loads(evaluation_file.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
+        linked = "evidence_matrix" in evaluation
         config = json.loads(config_file.read_text(encoding="utf-8-sig"))
+        check_export(evaluation, evaluation_file, grade_max=config.get("grade_max"))
+        report["evaluation"] = evaluation
         _validate_config(config)
         rubric = _rubric(evaluation)
         if any(evaluation[name] != config[name] for name in ("activity_id", "attempt_id")):
@@ -324,7 +327,7 @@ def _export_grades(evaluation_path, input_path, config_path, output_dir, *, temp
         report["rows"] = len(rows)
         if not rows:
             raise ValueError(message("El CSV no contiene filas de participantes."))
-    except (OSError, ValueError, TypeError, KeyError, AttributeError, UnicodeError, csv.Error) as exc:
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, UnicodeError, ArithmeticError, csv.Error) as exc:
         incident("INVALID_INPUT", str(exc))
         return finish()
 
@@ -393,6 +396,16 @@ def _export_grades(evaluation_path, input_path, config_path, output_dir, *, temp
         incident("OUTPUT_IS_INPUT", message("La salida coincide con una entrada; no se modifica."))
     if blocked():
         return finish()
+    if linked:
+        try:
+            latest = evaluation_file.read_bytes()
+            if hashlib.sha256(latest).hexdigest() != report["input_sha256"]["evaluation"]:
+                raise ValueError("Revalidate / Revalidar")
+            check_export(json.loads(latest, object_pairs_hook=unique), evaluation_file, grade_max=config["grade_max"])
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, ArithmeticError) as exc:
+            incident("STALE_EVIDENCE", str(exc))
+            report["evaluation"], report["audit"] = None, []
+            return finish()
     created = False
     try:
         with target.open("x", encoding="utf-8-sig", newline="") as stream:

@@ -12,6 +12,7 @@ from fractions import Fraction
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from .evidence_links import project
 from .manuscripts import PLUGIN, image, literal, require
 
 STALE = "Review sources, positions and notes / Revisa fuentes, posiciones y notas"
@@ -76,6 +77,8 @@ class Exam:
         evaluation = self.load("evaluation.json")
         code = plan["code"]
         require(isinstance(evaluation["codes"], list) and evaluation["codes"].count(code) == 1)
+        invalid = project(evaluation, self.root / "evaluation.json", lang)
+        require(not any(owner == code for owner, _ in invalid), STALE)
         criteria = evaluation["indicators"]
         scale = points(evaluation["grade_max"])
         require(scale > 0 and criteria and sum(points(i["weight"]) for i in criteria.values()) == 100)
@@ -186,7 +189,8 @@ class Exam:
         for page in data["pages"]:
             for mark in page["marks"]:
                 mark["note"] = edits.get(mark["id"], mark["note"])
-        return dict(data, revision=digest([token, edits]), draft=draft, token=token)
+        return dict(data, revision=digest([token, edits]), draft=draft, token=token,
+                    tracked="transcripts" in self.load("evaluation.json"))
 
 
 def server(exam, draft=False):
@@ -210,10 +214,15 @@ def server(exam, draft=False):
                     body = json.dumps(exam.state(change=json.loads(self.rfile.read(size))))
                     mime = "application/json"
                 else:
-                    require(self.path == prefix)
-                    data = json.dumps(exam.state(draft=draft)).replace("<", "\\u003c")
-                    body = (PLUGIN/"assets/anotaciones.html").read_text(encoding="utf-8").replace("/*DATA*/null", data)
-                    mime = "text/html; charset=utf-8"
+                    if self.path == prefix+"current":
+                        state = exam.state(draft=draft)
+                        body = json.dumps({"revision": state["revision"]})
+                        mime = "application/json"
+                    else:
+                        require(self.path == prefix)
+                        data = json.dumps(exam.state(draft=draft)).replace("<", "\\u003c")
+                        body = (PLUGIN/"assets/anotaciones.html").read_text(encoding="utf-8").replace("/*DATA*/null", data)
+                        mime = "text/html; charset=utf-8"
             except (KeyError, TypeError, ValueError, OSError, ArithmeticError, sqlite3.Error):
                 return self.send_error(409, "Check revision / Revisa la version")
             payload = body.encode()

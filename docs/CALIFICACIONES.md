@@ -1,5 +1,7 @@
 # Corrección de actividades y feedback para Moodle
 
+Si hay transcripciones, usar el [control de evidencias y exportación vinculada](../skills/actividades-evaluacion/references/evidencias.md) para evitar importar comentarios obsoletos.
+
 El agente valora las entregas con el enunciado, los entregables pedidos, la
 rúbrica docente y la resolución disponible. Las utilidades comprueban los
 cálculos y las correspondencias y preparan archivos para importar manualmente.

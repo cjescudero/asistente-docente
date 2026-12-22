@@ -326,6 +326,27 @@ window.addEventListener('beforeprint',hideNames);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hideNames()});
 $('review').onclick=hideNames;
 navigate(tree);
+if(DATA.invalid){
+  const alert=add($('progress'),'p',tr('Indicadores para revalidar por cambios en las fuentes: ',
+     'Indicators requiring source revalidation: ')+DATA.invalid);
+  alert.setAttribute('role','alert');
+}
+if(DATA.tracked){
+  let checking=false;
+  async function checkSources(){
+    if(checking || document.hidden)return;
+    checking=true;
+    try{await post('current',{});checking=false}
+    catch{
+      hideNames();
+      document.body.replaceChildren();
+      add(document.body,'p',tr('La valoración o sus fuentes han cambiado o no se pueden comprobar. Recarga el resumen.',
+         'The assessment or its sources changed or cannot be checked. Reload the overview.'));
+    }
+  }
+  window.addEventListener('focus',checkSources);
+  setInterval(checkSources,30000);
+}
 </script>
 </body>
 </html>
