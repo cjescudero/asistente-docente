@@ -1,5 +1,10 @@
 # Historial
 
+## 0.33.0
+
+- El portal docente reúne las correcciones del curso y permite consultar cada actividad desde su carpeta. La consulta viaja con el proyecto completo. La edición se abre desde Codex o desde Finder en macOS.
+- The course portal links to each activity and supports offline review when the whole project travels together. Start editing from Codex or from Finder on macOS.
+
 ## 0.31.0
 
 - Evaluación de actividades permite revisar evidencias complementarias entre ejercicios relacionados. Las valoraciones vinculadas a apartados modificados o ausentes quedan pendientes de revalidación, sin recalificar ni perder decisiones docentes.

@@ -82,6 +82,12 @@ Si ya eligió o el curso está configurado, respetar lo acordado sin repetir la 
 - Seguir el [procedimiento para originales sin asignar](../../docs/PORTABLE.md#adaptar-una-carpeta-con-materiales). En cursos configurados usar los procedimientos de organización o migración de abajo. Verificar integridad y enlaces. No ampliar la selección del mapa por un traslado.
 - Para una carpeta vacía ejecutar `python scripts/docencia.py init-project RUTA --language es`. La opción `--dry-run` solo previsualiza. Con materiales y sin configuración, usar `init-project --portable --spaces` con las asignaciones acordadas. En ambas utilidades adaptar `--language` a la conversación, `--layout-language` al árbol nuevo y `--output-language` a la preferencia persistente de materiales si se indicó. Sin Python operativo seguir la [preparación mediante archivos](../../docs/PORTABLE.md#iniciar-con-herramientas-de-archivos).
 
+### Acceso a las correcciones / Grade review
+
+Al crear el árbol numerado en una carpeta vacía, comprueba los [accesos a las correcciones](../../docs/PORTAL.md) en la raíz de evaluaciones. Explica cuál abre la consulta y cuál permite editar. Para incorporar el portal a un curso existente con estructura compatible, ejecuta `python scripts/portal.py preparar RUTA --lang es` al solicitarlo el docente. Respeta las rutas acordadas. En una previsualización, deja todo sin cambios. Si falta Python, conserva el árbol creado mediante archivos e indica que la preparación del portal sigue pendiente.
+
+For a new numbered course, check the review links in the assessments folder. Use `--lang en` for the English interface. Keep folder names independent of the interface language. Respect previews, private records and custom layouts.
+
 ## Añadir un cuaderno docente a petición
 
 Para ideas de clase, propuestas de examen o planificación personal, explicar la opción «Notas del curso». Usa `05-anotaciones/` o `05-course-notes/` si ya está incluida en el árbol. Si no existe un espacio de notas en un curso personalizado, añadirlo solo a petición. Reutilizar el nombre y la carpeta que indique o usar `Notas del curso/` si prefiere una carpeta nueva con el nombre recomendado. En un curso configurado conservar los tres espacios existentes y la selección de fuentes. Aplicar las opciones del [contrato del curso](../../docs/PROYECTO-DOCENTE.md#guardar-ideas-y-borradores-del-profesor).

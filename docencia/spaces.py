@@ -5,6 +5,7 @@ import copy
 import json
 import os
 import stat
+import sys
 import unicodedata
 from functools import lru_cache
 from pathlib import PurePosixPath
@@ -510,6 +511,7 @@ def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, lang
     proposal = p._proposal(agents.read_text(encoding="utf-8"), block, language=language) if agents.exists() else None
     preferred_management = p.ENGLISH_MANAGEMENT_DIR if english and previous is None else p.MANAGEMENT_DIR
     dirs = list(p.project_directories(config))
+    prepare_portal = False
     if config.get("naming"):
         from .portable import empty_course, layout, standard_roles
         portable_paths = layout(config["naming"]["language"])
@@ -518,6 +520,8 @@ def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, lang
         if previous is None and config["spaces"] == standard_roles(portable_paths) and empty_course(root):
             # Validate the entire numbered tree before writing any file. Management is added below.
             dirs = portable_paths[:-1]
+            # Existing courses opt in separately. Never scan pre-existing submissions during setup.
+            prepare_portal = proposal is None
         elif portable and spaces is not None and assessments in config["spaces"]["submissions"]:
             dirs.extend(path for path in portable_paths if path.startswith(assessments + "/"))
     management = p.management_dir(root, preferred=preferred_management)
@@ -539,6 +543,14 @@ def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, lang
     if persist and not managed.exists():
         new.append(config_path)
     update = [config_path] if managed.is_file() and config != previous else []
+    if prepare_portal:
+        spanish_layout = config["naming"]["language"] == "es"
+        viewer = "consultar-correcciones.html" if spanish_layout else "review-grades.html"
+        new.extend([f"{management}/evaluaciones/", f"{management}/evaluaciones/registro-portal.json",
+                    f"{management}/evaluaciones/consulta.html", f"{assessments}/{viewer}"])
+        if sys.platform == "darwin":
+            editor = "Editar correcciones.app" if spanish_layout else "Edit grades.app"
+            new.append(f"{assessments}/{editor}/")
     if not dry_run:
         for d in dirs:
             if d in p.MANAGEMENT_NAMES:
@@ -550,6 +562,9 @@ def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, lang
             p._write_new(agents, heading + "\n\n" + block + "\n")
         if config_path in new or update:
             p._replace_config(managed, json.dumps(config, ensure_ascii=False, indent=2) + "\n")
+        if prepare_portal:
+            from scripts.portal import preparar
+            preparar(root, lang=language)
     return {"status": "dry_run" if dry_run else "pending_approval" if proposal else "ok",
             "root": str(root), "config": config, "created": [] if dry_run else new,
             "updated": [] if dry_run else update, "would_create": new if dry_run else [],

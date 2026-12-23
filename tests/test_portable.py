@@ -1,3 +1,4 @@
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -58,6 +59,31 @@ class PortableTests(unittest.TestCase):
                 self.assertEqual(setup(root, conversation, apply=True, **options)["created"], [])
                 self.assertEqual(load_project(root), config)
 
+    def test_portal_follows_layout_and_does_not_change_on_repeat(self):
+        for conversation, folders, viewer, editor in (
+            ("es", "en", "review-grades.html", "Edit grades.app"),
+            ("en", "es", "consultar-correcciones.html", "Editar correcciones.app"),
+        ):
+            with self.subTest(layout=folders), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp) / "Curso de física"
+                assessment = layout(folders)[3]
+                preview = setup(root, conversation, layout_language=folders)
+                self.assertIn(f"{assessment}/{viewer}", preview["would_create"])
+                self.assertFalse(root.exists())
+                result = setup(root, conversation, layout_language=folders, apply=True)
+                self.assertEqual(preview["would_create"], result["created"])
+                for name in result["created"]:
+                    self.assertTrue((root / name).exists(), name)
+                index = root / assessment / viewer
+                self.assertIn(f'lang="{conversation}"', index.read_text(encoding="utf-8"))
+                self.assertTrue(index.is_file())
+                if sys.platform == "darwin":
+                    self.assertTrue((root / assessment / editor).is_dir())
+                contents = index.read_bytes()
+                self.assertTrue(contents.strip())
+                setup(root, conversation, layout_language=folders, apply=True)
+                self.assertEqual(index.read_bytes(), contents)
+
     def test_repeat_restores_missing_instructions_only_on_apply(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -79,4 +105,5 @@ class PortableTests(unittest.TestCase):
             (root / "original").unlink()
             (root / "AGENTS.md").write_text("teacher")
             self.assertTrue(setup(root, "en", apply=True)["proposals"])
+            self.assertFalse((root / layout("en")[3] / "review-grades.html").exists())
             self.assertEqual((root / "AGENTS.md").read_text(encoding="utf-8"), "teacher")

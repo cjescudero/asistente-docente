@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Correcciones</title>
+<style>
+:root{color-scheme:light;--ink:#163c39;--green:#00695d;--tint:#e5f3ed;--line:#cfded9;--muted:#4b6a65;--serif:Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f4f7f5;font:16px/1.53 system-ui,sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a,button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--green);text-underline-offset:.2em}
+button,.button,input,textarea,select{border:1px solid #afc8c0;background:white;min-height:42px;padding:8px 13px;border-radius:8px}
+button,.button{font-weight:600;cursor:pointer;font-size:14px;text-decoration:none}
+button:disabled{opacity:.48;cursor:default}
+button:not(:disabled):hover,.button:hover{border-color:var(--green);background:var(--tint);color:var(--ink)}
+button.primary,button.primary:hover{color:white;background:var(--green)}
+:focus-visible{outline:3px solid #d69221;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(1190px,93%);margin:auto}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.between{justify-content:space-between}
+header{background:#113d3a;color:white}
+header .wrap{padding:18px 0}
+#course{font:21px/1.25 var(--serif);flex:1;min-width:170px}
+.mode{display:flex;gap:9px;align-items:center;border:1px solid #709a90;border-radius:24px;padding:5px 12px;color:#edfff8;font-size:13px;font-weight:600}
+.mode::before{content:"";width:8px;height:8px;border-radius:50%;background:#a7e7c7}
+.mode.edit::before{background:#ffcf80}
+main{padding:34px 0 42px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:400 24px/1.22 var(--serif);text-wrap:balance}
+h1{font-size:clamp(29px,3.8vw,46px);margin:7px 0 10px;letter-spacing:-.02em}
+small,.small{font-size:14px;color:var(--muted)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--green)}
+nav{margin:28px 0 18px}
+nav button{background:transparent;border-color:transparent;border-radius:30px}
+nav button[aria-pressed=true]{background:var(--ink);color:white}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px}
+.panel,.card{border:1px solid var(--line);border-radius:14px;background:white;min-width:0}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px;min-height:210px;color:var(--ink);text-decoration:none;text-align:left;font-size:16px;font-weight:400}
+.card:hover{box-shadow:0 6px 18px #103d3810;border-color:var(--green)}
+.card .label{font:24px/1.25 var(--serif)}
+.card .foot{width:100%;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.arrow{font-size:21px;line-height:1;color:var(--green)}
+.meta,.resources{margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0;padding:19px 0}
+.stats div{padding:0 23px;border-left:1px solid var(--line)}
+.stats div:first-child{border:0}
+.stats b{display:block;font:28px/1.35 var(--serif)}
+.review{display:grid;grid-template-columns:minmax(260px,29%) minmax(0,1fr);gap:20px;align-items:start}
+aside{padding:16px;position:sticky;top:10px}
+aside .row{gap:7px;margin-bottom:12px}
+#list{max-height:62vh;overflow:auto;scrollbar-gutter:stable;position:relative}
+#list button{display:flex;gap:6px;align-items:center;justify-content:space-between;width:100%;text-align:left;border-color:transparent}
+#list button[aria-current=true]{background:var(--tint);color:var(--green);border-color:#b4d7c8}
+#list button span:last-child{white-space:nowrap}
+#mobile-list{display:none}
+article{padding:24px}
+.summary{background:#f2f7f4;padding:18px;border-radius:9px;margin:18px 0}
+.grade{font-size:22px;font-weight:650;color:var(--green)}
+.pending{color:#894619}
+.box{padding:18px 0;border-top:1px solid var(--line)}
+.box h3{margin-bottom:12px;font-size:22px}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{width:100%;resize:vertical;display:block;margin-top:8px}
+.score{max-width:7.5em;padding:8px}
+.criteria{padding:14px 0}
+.criteria+.criteria{border-top:1px dashed var(--line)}
+.criteria .text{margin-top:8px}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--green);font-weight:600;font-size:14px}
+details .text{padding:12px 15px;border-left:3px solid #8bb9a9;background:#f4f8f6}
+#notice:not(:empty){border-radius:7px;background:var(--tint);padding:11px 15px;margin-top:12px}
+#notice.warn:not(:empty){background:#fff0d9;color:#783b14}
+footer{padding:18px 0 30px;border-top:1px solid var(--line)}
+@media(max-width:820px){
+ main{padding-top:22px}
+ .review{grid-template-columns:minmax(0,1fr);gap:12px}
+ aside{position:static;padding:13px}
+ aside .row{margin-bottom:0}
+ #list{display:none}
+ #mobile-list{display:block;max-width:100%;width:100%;margin-top:10px}
+ article{padding:16px}
+ .stats{grid-template-columns:1fr 1fr;row-gap:16px;margin:16px 0}
+ .stats div{padding:0 14px}
+ .stats div:nth-child(odd){border:0}
+ .stats b{font-size:24px}
+ nav{margin-top:20px}
+ nav.row{gap:5px}
+ nav button{padding:7px 10px}
+ .cards{gap:12px}
+ .card{min-height:160px;padding:18px}
+ .card .label{font-size:22px}
+}
+@media print{
+ button,aside,.mode,nav,.button,.identity,.resources{display:none!important}
+ header{color:var(--ink)}
+ body{background:white}
+ .review{display:block}
+ article{border:0}
+}
+</style>
+<body>
+<header><div class="wrap row between">
+  <svg aria-hidden="true" width="25" height="28" viewBox="0 0 25 28" fill="none" stroke="#bce3d6" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="2" width="21" height="24" rx="3"/><path d="M7 8h11M7 13h6m-6 5 3 3 7-7"/></svg>
+  <span id="course"></span><span id="mode" class="mode"></span>
+</div></header>
+<main id="main" class="wrap"></main>
+<footer class="wrap small" id="foot"></footer>
+<script>
+'use strict';
+const portal=__PORTAL_DATA__;
+const en=portal.lang==='en';
+const tr=(es,english)=>en?english:es;
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function local(value){
+  const url=String(value??'').trim();
+  if(!url||url.startsWith('//')||/[\\\u0000-\u001f]/.test(url))return '#';
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(url))return esc(url);
+  if(portal.edit&&/^http:\/\/127\.0\.0\.1:\d+\//.test(url))return esc(url);
+  return '#';
+}
+const fmt=x=>Number.isFinite(x)?x.toLocaleString(en?'en':'es',{maximumFractionDigits:8}):'—';
+function stamp(value){
+  if(!value)return '';
+  const d=new Date(value);
+  return tr('Actualizado el ','Updated ')+esc(isNaN(d)?value:d.toLocaleString(en?'en':'es',{dateStyle:'medium',timeStyle:'short'}));
+}
+const category=k=>({practicas:tr('Prácticas','Practical work'),trabajos:tr('Trabajos','Assignments'),examenes:tr('Exámenes','Exams')})[k]||tr('Actividades','Activities');
+const title=tr('Correcciones','Grading');
+document.documentElement.lang=en?'en':'es';
+document.title=title+' · '+portal.course;
+$('course').textContent=portal.course;
+$('mode').textContent=portal.edit?tr('Edición','Editing'):tr('Solo lectura','Read only');
+$('mode').classList.toggle('edit',!!portal.edit);
+$('foot').textContent=tr('Uso docente reservado. El proyecto contiene datos de evaluación privados.','Staff only. The project contains private assessment data.');
+const all=portal.activities;
+const direct=all.length===1&&!all[0].href&&Array.isArray(all[0].rows);
+let activity=null,index=0,names=false,dirty=false,saving=false,filter='';
+function panel(){
+  activity=null;names=false;
+  const kinds=['practicas','trabajos','examenes'].filter(k=>all.some(a=>a.kind===k));
+  const buttons=['',...kinds].map(k=>'<button data-kind="'+k+'" aria-pressed="'+(k===filter)+'">'+(k?category(k):tr('Todas','All'))+' · '+all.filter(a=>!k||a.kind===k).length+'</button>');
+  const cards=all.map((a,i)=>{
+    if(filter&&a.kind!==filter)return '';
+    const n=a.count??a.rows?.length;
+    const label=n===1?tr('1 registro','1 record'):n!=null?fmt(n)+tr(' registros',' records'):tr('Abrir actividad','Open activity');
+    return (a.href?'<a class="card" href="'+local(a.href)+'">':'<button class="card" data-open="'+i+'">')+
+     '<span class="kicker">'+esc(category(a.kind))+'</span><span class="label">'+esc(a.title)+'</span>'+
+     '<span class="small">'+stamp(a.updated)+'</span><span class="row between foot"><b>'+label+'</b><span class="arrow" aria-hidden="true">→</span></span>'+(a.href?'</a>':'</button>');
+  }).join('');
+  $('main').innerHTML='<div class="kicker">'+tr('Panel del curso','Course overview')+'</div><h1>'+title+'</h1><p class="small">'+stamp(portal.updated)+'</p>'+
+   '<nav class="row" aria-label="'+tr('Tipo de actividad','Activity type')+'">'+buttons.join('')+'</nav><div class="cards">'+(cards||'<p>'+tr('Aún no hay correcciones disponibles.','There are no assessments available yet.')+'</p>')+'</div>';
+}
+const pending=()=>'<span class="pending">'+tr('Pendiente','Pending')+'</span>';
+function points(score,max){
+  return score==null?pending():fmt(score)+(Number.isFinite(max)?' / '+fmt(max):'');
+}
+function statistics(){
+  const rows=activity.rows, graded=rows.filter(r=>Number.isFinite(r.score));
+  const common=graded.every(r=>r.max===graded[0].max);
+  const values=graded.map(r=>common?r.score:100*r.score/r.max).sort((a,b)=>a-b);
+  const n=values.length;
+  const avg=values.reduce((sum,v)=>sum+v,0)/n;
+  const median=(values[Math.floor((n-1)/2)]+values[Math.floor(n/2)])/2;
+  const value=x=>n?fmt(Math.round(x*1000)/1000)+(common?'':' %'):'—';
+  return [[tr('Con nota','Graded'),n+' / '+rows.length],[tr('Pendientes','Pending'),rows.length-n],[tr('Media','Mean'),value(avg)],[tr('Mediana','Median'),value(median)]].map(([label,v])=>'<div><small>'+label+'</small><b>'+v+'</b></div>').join('');
+}
+function detail(){
+  const a=activity;
+  const back=tr('‹ Todas las actividades','‹ All activities');
+  const home=direct?(portal.home?'<a href="'+local(portal.home)+'">'+back+'</a>':''):'<button data-action="panel">'+back+'</button>';
+  const links=(a.resources||[]).map(r=>'<a class="button" rel="noopener noreferrer" target="_blank" href="'+local(r.href)+'">'+esc(r.label)+' ↗</a>').join('');
+  $('main').innerHTML='<div class="row between">'+home+'<small id="date">'+stamp(a.updated||portal.updated)+'</small></div><div class="meta"><div class="kicker">'+esc(category(a.kind))+'</div><h1>'+esc(a.title)+'</h1></div>'+
+   (links?'<div class="row resources">'+links+'</div>':'')+
+   (a.rows?.length?'<div class="panel stats" id="stats"></div><div class="review"><aside class="panel"><div class="row between"><b>'+tr('Estudiantes','Students')+'</b><button id="names" data-action="names"></button></div><div id="list"></div><select id="mobile-list" aria-label="'+tr('Seleccionar estudiante','Select student')+'"></select></aside><article class="panel"><div id="record"></div><p role="status" id="notice"></p></article></div>':
+    '<p class="small">'+tr('No hay calificaciones individuales disponibles.','No individual grades are available.')+'</p>');
+  if(a.rows?.length)showRow();
+}
+function identities(){
+  const rows=activity.rows;
+  const name=r=>names&&r.name?' · <span class="identity">'+esc(r.name)+'</span>':'';
+  $('names').hidden=!rows.some(r=>r.name);
+  $('names').textContent=names?tr('Ocultar nombres','Hide names'):tr('Mostrar nombres','Show names');
+  $('names').setAttribute('aria-pressed',String(names));
+  const list=$('list'),top=list.scrollTop;
+  list.innerHTML=rows.map((r,i)=>'<button data-row="'+i+'" aria-current="'+(i===index)+'"><span>'+esc(r.code)+name(r)+'</span><span>'+points(r.score,r.max)+'</span></button>').join('');
+  list.scrollTop=top;
+  const current=list.children[index];
+  if(current.offsetTop+current.offsetHeight>top+list.clientHeight||current.offsetTop<top)list.scrollTop=current.offsetTop;
+  $('mobile-list').innerHTML=rows.map((r,i)=>'<option value="'+i+'" '+(index===i?'selected':'')+'>'+esc(r.code)+(names&&r.name?' · '+esc(r.name):'')+' · '+fmt(r.score)+'</option>').join('');
+  $('identity').innerHTML=name(rows[index]);
+}
+function note(text='',warning=false){
+ $('notice').textContent=text;
+ $('notice').classList.toggle('warn',warning);
+}
+function input(r,label){
+ return '<label><input class="score" inputmode="decimal" aria-label="'+esc(label)+'" value="'+esc(String(r.score??'').replace('.',en?'.':','))+'"> / '+fmt(r.max)+'</label>';
+}
+function showRow(){
+ const rows=activity.rows,r=rows[index],cs=r.criteria||[];
+ const grade=tr('Calificación','Grade'),feedback=tr('Comentario','Feedback');
+ const rubric=cs.map(c=>'<div class="criteria"><div class="row between"><b>'+esc(c.id)+'</b>'+
+   (portal.edit?input(c,grade+' '+c.id):'<b>'+points(c.score,c.max)+'</b>')+'</div>'+
+   (portal.edit?'<label class="small">'+tr('Justificación','Rationale')+'<textarea class="reason" rows="3" aria-label="'+tr('Justificación de ','Rationale for ')+esc(c.id)+'">'+esc(c.reason)+'</textarea></label>':(c.reason?'<p class="text">'+esc(c.reason)+'</p>':''))+
+   (c.evidence?'<details><summary>'+tr('Ver evidencia','View evidence')+'</summary><div class="text">'+esc(c.evidence)+'</div></details>':'')+'</div>').join('');
+ $('stats').innerHTML=statistics();
+ $('record').innerHTML='<div class="row between"><small>'+tr('Estudiante ','Student ')+(index+1)+' / '+rows.length+'</small><div class="row">'+
+  '<button data-row="'+(index-1)+'" '+(index===0?'disabled':'')+'>‹ '+tr('Anterior','Previous')+'</button>'+
+  '<button data-row="'+(index+1)+'" '+(index===rows.length-1?'disabled':'')+'>'+tr('Siguiente','Next')+' ›</button></div></div>'+
+  '<div class="summary row between"><h2>'+esc(r.code)+'<span id="identity"></span></h2>'+
+  '<div class="row"><small>'+grade+'</small>'+(portal.edit&&!cs.length?input(r,grade):'<span class="grade" id="grade">'+points(r.score,r.max)+'</span>')+'</div></div>'+
+  (rubric?'<div class="box"><h3>'+tr('Rúbrica','Rubric')+'</h3>'+rubric+'</div>':'')+
+  (portal.edit||r.feedback?'<div class="box"><h3 id="comment">'+feedback+'</h3>'+(portal.edit?'<textarea aria-labelledby="comment" id="feedback" rows="6">'+esc(r.feedback)+'</textarea>':'<p class="text">'+esc(r.feedback)+'</p>')+'</div>':'')+
+  (portal.edit?'<div class="row"><button id="save" class="primary" data-action="save" disabled>'+tr('Guardar cambios','Save changes')+'</button><button id="reset" data-action="reset" disabled>'+tr('Descartar','Discard')+'</button><small>'+tr('Los cambios se guardan en la revisión privada. Los informes y los CSV conservan sus versiones originales.','Your edits are saved in the private review. The reports and CSV files keep their original content.')+'</small></div>':'');
+ dirty=false;
+ note();
+ identities();
+}
+function draft(){
+ const row=activity.rows[index],cs=row.criteria||[];
+ const scores=Array.from(document.querySelectorAll('.score'),(field,i)=>{
+  const raw=field.value.trim().replace(',','.');
+  if(!raw)return null;
+  const value=Number(raw);
+  if(!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw)||!Number.isFinite(value)||value<0||value>(cs[i]||row).max)throw Error(tr('Comprueba el valor y el máximo de cada nota.','Check each score and its maximum.'));
+  return value;
+ });
+ const data={id:activity.id,revision:activity.revision,code:row.code,score:scores[0],feedback:$('feedback').value};
+ if(cs.length){
+   if(scores.includes(null))throw Error(tr('Falta puntuar algún criterio.','Enter a score for every criterion.'));
+   const reasons=document.querySelectorAll('.reason');
+   data.criteria=cs.map((c,i)=>({...c,score:scores[i],reason:reasons[i].value}));
+   // Editing a comment alone must preserve the exact stored grade, even if it was rounded.
+   if(cs.every((c,i)=>c.score===scores[i]))data.score=row.score;
+   else{
+     const total=row.max*scores.reduce((a,b)=>a+b,0)/cs.reduce((a,b)=>a+b.max,0);
+     const precision=Number.isInteger(row.decimals)?row.decimals:10;
+     const scale=10**precision;
+     data.score=Math.min(row.max,Math.round((total+Number.EPSILON*total)*scale)/scale);
+   }
+ }
+ return data;
+}
+function changed(){
+ if(!portal.edit||!activity)return;
+ dirty=true;
+ $('reset').disabled=false;
+ try{
+  const data=draft();
+  if($('grade'))$('grade').innerHTML=points(data.score,activity.rows[index].max);
+  $('save').disabled=false;
+  note(tr('Cambios sin guardar.','Unsaved changes.'),true);
+ }catch(e){
+  if($('grade'))$('grade').textContent='—';
+  $('save').disabled=true;
+  note(e.message,true);
+ }
+}
+async function save(){
+ if(!dirty||saving||!portal.edit)return;
+ saving=true;
+ const fields=document.querySelectorAll('#record input,#record textarea,#save,#reset,#mobile-list');
+ fields.forEach(x=>x.disabled=true);
+ try{
+  const data=draft();
+  const response=await fetch('/guardar',{method:'POST',headers:{'Content-Type':'application/json','X-Session':portal.token},body:JSON.stringify(data)});
+  const result=await response.json();
+  if(!response.ok||!result.revision)throw Error(result.message||tr('No se pudo confirmar el guardado.','Could not confirm the save.'));
+  const r=activity.rows[index];
+  r.score=data.score;r.feedback=data.feedback;
+  if(data.criteria)r.criteria=data.criteria;
+  activity.revision=result.revision;
+  activity.updated=result.updated||new Date().toISOString();
+  $('date').innerHTML=stamp(activity.updated);
+  showRow();
+  note(result.warning||tr('Cambios guardados.','Changes saved.'),!!result.warning);
+ }catch(e){note(e.message+' '+tr('Se conserva el borrador en esta pestaña.','Your draft is still in this tab.'),true)}
+ finally{saving=false;fields.forEach(x=>x.disabled=false)}
+}
+function leave(){
+ return !saving&&(!dirty||confirm(tr('¿Descartar los cambios sin guardar?','Discard unsaved changes?')));
+}
+function pick(i){
+ if(i===index||!leave()){$('mobile-list').value=String(index);return}
+ index=i;showRow();
+ $('record').scrollIntoView({block:'nearest'});
+}
+$('main').addEventListener('click',e=>{
+ const button=e.target.closest('button');
+ if(!button||button.disabled||saving)return;
+ const x=button.dataset;
+ if(x.kind!==undefined){filter=x.kind;panel();return}
+ if(x.open!==undefined){activity=all[+x.open];index=0;detail();window.scrollTo(0,0);return}
+ if(x.row!==undefined){pick(+x.row);return}
+ if(x.action==='panel'&&leave()){dirty=false;panel();window.scrollTo(0,0)}
+ if(x.action==='names'){names=!names;identities()}
+ if(x.action==='save')save();
+ if(x.action==='reset'&&leave())showRow();
+});
+$('main').addEventListener('input',e=>{if(e.target.matches('input,textarea'))changed()});
+$('main').addEventListener('change',e=>{if(e.target.id==='mobile-list')pick(+e.target.value)});
+function hideNames(){if(names){names=false;identities()}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideNames()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hideNames()});
+window.addEventListener('beforeunload',e=>{if(dirty||saving){e.preventDefault();e.returnValue=''}});
+if(direct){activity=all[0];detail()}else panel();
+</script>
+</body></html>

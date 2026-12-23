@@ -125,6 +125,14 @@ Desde la revisión docente, ofrecer el [resumen interactivo privado](../../docs/
 
 Mantener los códigos neutros. Habilitar la opción de nombres únicamente con autorización y correspondencia oficial verificada por código y convocatoria. No incorporar los nombres al informe ni al HTML inicial. No escribir en la valoración, el feedback ni el LMS.
 
+## Portal docente / Grade review
+
+Al terminar una corrección autorizada en el esquema numerado, sigue la [guía del portal](../../docs/PORTAL.md). Conserva los resultados legibles en la carpeta de la actividad. Guarda los datos técnicos de revisión en gestión, fuera del mapa y del catálogo. Respeta los ajustes y las aprobaciones. Actualiza el panel y el acceso de la actividad con `python scripts/portal.py preparar CURSO --lang es` y verifica la coincidencia de notas, comentarios y evidencias. Si falta información, muestra solo lo comprobado. No conviertas una regeneración del visor en una nueva evaluación.
+
+Para abrir la edición desde Codex usa `python scripts/portal.py editar CURSO --actividad MODALIDAD/ID`. Reutiliza la sesión del curso y la vía de guardado del servidor. No copies programas a las carpetas de correcciones ni publiques calificaciones en el LMS.
+
+For English, regenerate the private course and activity views with `--lang en` after a grading update. Use the existing activity ID and the same editing session. Verify the results against the current records. Keep the public teaching catalogue free of private assessment data.
+
 ## Cierre
 
 Entregar una tabla de evaluación por criterio o el formato pedido, comentarios individuales y un resumen de dificultades del grupo sin exponer datos innecesarios. Distinguir notas calculadas, casos pendientes y comprobaciones no realizadas. Para informes extensos, entregar Markdown y PDF cuando el entorno permita verificarlo.
