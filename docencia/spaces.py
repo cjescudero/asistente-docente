@@ -547,7 +547,8 @@ def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, lang
         spanish_layout = config["naming"]["language"] == "es"
         viewer = "consultar-correcciones.html" if spanish_layout else "review-grades.html"
         new.extend([f"{management}/evaluaciones/", f"{management}/evaluaciones/registro-portal.json",
-                    f"{management}/evaluaciones/consulta.html", f"{assessments}/{viewer}"])
+                    f"{management}/evaluaciones/consulta.html", f"{management}/evaluaciones/panel.html",
+                    f"{management}/evaluaciones/nombres.js", f"{assessments}/{viewer}"])
         if sys.platform == "darwin":
             editor = "Editar correcciones.app" if spanish_layout else "Edit grades.app"
             new.append(f"{assessments}/{editor}/")

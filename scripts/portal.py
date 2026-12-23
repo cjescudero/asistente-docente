@@ -65,15 +65,23 @@ def stamp():
     return datetime.now().astimezone().isoformat(timespec="seconds")
 
 
+def display_names(data):
+    return {r["pid"]:r["name"] for a in data["activities"] for r in a.get("rows",[]) if r.get("name")}
+
+
 def render(data):
+    for a in data["activities"]:
+        for r in a.get("rows",[]):
+            r.pop("name",None)
+            r.pop("person",None)
     template=(PLUGIN/"assets/portal.html").read_text("utf-8")
     if template.count("__PORTAL_DATA__")!=1:
         raise ValueError("portal.html")
     return MARK+"\n"+template.replace("__PORTAL_DATA__",dump(data).replace("<",r"\u003c"))
 
 
-def shortcut(path,target,lang):
-    url=html.escape(rel(path.parent,target),quote=True)
+def shortcut(path,target,lang,suffix=""):
+    url=html.escape(rel(path.parent,target)+suffix,quote=True)
     label="Open" if lang=="en" else "Abrir"
     write(path,MARK+f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><title>{label}</title>'
           f'<meta http-equiv="refresh" content="0;url={url}"><a href="{url}">{label}</a></html>',True)
@@ -87,6 +95,10 @@ def validate(rows):
     if not isinstance(rows,list) or len({r["code"] for r in rows})!=len(rows):
         raise ValueError("Códigos / Codes")
     for row in rows:
+        if "shareable" in row and type(row["shareable"]) is not bool:
+            raise ValueError("Permisos / Permissions")
+        if "person" in row and (not isinstance(row["person"],str) or not row["person"].strip()):
+            raise ValueError("Identidad / Identity")
         point,limit=row["score"],row["max"]
         if not number(limit) or limit<=0 or (point is not None and
             (not number(point) or not 0<=point<=limit)):
@@ -119,6 +131,33 @@ def legacy_csv(folder,limit):
     return validate([dict(code=f"{i:02}",max=limit,score=None if line[-2] in ("","-")
                           else float(line[-2].replace(",",".")),feedback=line[-1])
                      for i,line in enumerate(rows,1) if len(line)==len(head)]) if all(len(l)==len(head) for l in rows) else []
+
+
+def individuals(data):
+    """Build a separate, allow-listed document. Never copy the classroom model."""
+    result={}
+    for card in data["activities"]:
+        for row in card.get("rows",[]):
+            if row.get("shareable") is not True:
+                continue
+            pid=row["pid"]
+            person=result.setdefault(pid,dict(lang=data["lang"],isolated=True,edit=False,
+                updated=data["updated"],activities=[]))
+            public={k:row[k] for k in ("code","score","max","feedback","executive","comments","scan","stale","approved") if k in row}
+            if public.get("scan") and not data["edit"]:
+                public["scan"]="../"+public["scan"]
+            public["criteria"]=[]
+            for c in row.get("criteria",[]):
+                item={k:c[k] for k in ("id","label","score","max","section","page","sheet") if k in c}
+                if not c.get("issue"):
+                    item.update({k:c[k] for k in ("reason","reference","evidence") if k in c})
+                else:
+                    item["pending"]=True
+                public["criteria"].append(item)
+            person["activities"].append(dict(id=card["id"],title=card["title"],kind=card["kind"],
+                                             provisional=card["provisional"],rows=[public]))
+    return result
+
 
 
 class Course:
@@ -193,21 +232,86 @@ class Course:
             card["href"]=href
         return card
 
-    def page(self,edit=False,key=None,token=""):
+    def model(self,edit=False,start=None,location=None):
+        """Read the same revision for the class, the detail and the isolated view."""
         self.updated=self.old.get("updated",stamp()) if edit else self.updated
-        data=dict(lang=self.lang,edit=edit,token=token,course=self.root.name,updated=self.updated,
-                  activities=[self.card(key,edit,True)] if key else [self.card(k,edit) for k in self.folders])
-        if key:
-            data["home"]="../" if edit else rel(self.folders[key][1],self.home)
-        if edit and key:
-            for r in data["activities"][0]["resources"]:
-                r["href"]="../"+r["href"]
+        cards=[]
+        names={}
+        for key,(folder,base) in self.folders.items():
+            data,version=self.get(key)
+            card=self.card(key,edit,True)
+            ext=(base/SCRIPT).is_file()
+            if ext and not version:
+                card["href"]="adapter/"+quote(key,safe="") if edit else rel(location,base/"consulta.html")
+                cards.append(card)
+                continue
+            rows=data.get("rows",card.get("rows",[]))
+            blocked=False
+            for file,digest in data.get("sources",{}).items():
+                if Path(file).is_absolute() or ".." in Path(file).parts:
+                    raise ValueError("Source")
+                path=safe(self.root,base/file)
+                if not path.is_relative_to(base) or not path.is_file() or sha(path.read_bytes())!=digest:
+                    blocked=True
+            card.update(rows=[] if blocked else rows,revision=version,blocked=blocked,
+                        executive="" if blocked else data.get("executive",""),external=ext,
+                        provisional=data.get("provisional",False),stale=data.get("stale",False))
+            card.pop("href",None)
+            if ext:
+                card["original"]="adapter/"+quote(key,safe="") if edit else rel(location,base/"consulta.html")
+            if blocked:
+                card["resources"]=[]
+                if not edit:card.pop("original",None)
+            else:
+                listed=data.get("resources")
+                resources=[]
+                for r in card["resources"]:
+                    name=r["label"]
+                    if name in ("informe-general.md","informe-general.pdf"):
+                        index=safe(self.root,base/"informes-portal.json")
+                        if not index.exists() or json.loads(index.read_bytes()).get(name)!=[version,sha((folder/name).read_bytes())]:
+                            continue
+                    elif listed is not None and name not in listed:
+                        continue
+                    if not edit:
+                        r["href"]=rel(location,folder/name)
+                    resources.append(r)
+                card["resources"]=resources
+            seen=set()
+            for row in card["rows"]:
+                # An ordinal in a CSV is not a course identity.
+                identity=row.get("person")
+                pid=sha(dump(["verified",identity] if identity else [key,row["code"]]).encode())[:32]
+                if pid in seen or names.setdefault(pid,row.get("name"))!=row.get("name"):
+                    raise ValueError("Identidad ambigua / Identity conflict")
+                seen.add(pid)
+                row["pid"]=pid
+                row["reviewFile"]=("student/"+pid if edit else rel(location,self.base/"individual"/(pid+".html")))
+                if row.get("scan"):
+                    f=row["scan"]
+                    if not isinstance(f,str) or not f.endswith(".pdf") or f!=Path(f).name:
+                        raise ValueError("PDF")
+                    path=safe(self.root,base/"individual"/f)
+                    row["scan"]=("scan/"+pid+"/"+quote(key,safe="") if edit else rel(location,path)) if path.is_file() else ""
+            cards.append(card)
+        return dict(lang=self.lang,edit=edit,names="names" if edit else rel(location,self.base/"nombres.js"),course=self.root.name,updated=self.updated,
+                    start=start,activities=cards)
+
+    def page(self,edit=False,key=None,token=""):
+        data=self.model(edit,key,self.base)
+        if edit:
+            data.update(token=token,prefix="../" if key else "./")
+            for card in data["activities"]:
+                for row in card.get("rows",[]):
+                    pid=row["pid"]
+                    row["reviewFile"]="/individual/"+sha((token+pid).encode())[:32]+"/"+pid+"/"
+                    if row.get("scan"):
+                        row["scan"]=data["prefix"]+row["scan"]
         return render(data)
 
     def build(self):
         self.updated=stamp()
-        # Detect collisions before replacing any of the generated views.
-        outputs=[self.home,self.base/"consulta.html"]
+        outputs=[self.home,self.base/"consulta.html",self.base/"panel.html"]
         for folder,base in self.folders.values():
             outputs.append(folder/self.link)
             if not (base/SCRIPT).is_file():
@@ -217,20 +321,42 @@ class Course:
             if path.exists() and MARK not in path.read_text("utf-8")[:180]:
                 raise FileExistsError(path)
         for key,(folder,base) in self.folders.items():
-            dest=base/"consulta.html"
-            if not (base/SCRIPT).is_file():
+            if not (base/SCRIPT).is_file() and not self.jsonpath(key).exists():
                 data=self.card(key,False,True)
-                if data["rows"] and not data["revision"]:
+                if data["rows"]:
                     write(self.jsonpath(key),dump(dict(title=data["title"],rows=data["rows"])))
-                write(dest,self.page(False,key),True)
-            shortcut(folder/self.link,dest,self.lang)
-        write(self.base/"consulta.html",self.page(),True)
-        shortcut(self.home,self.base/"consulta.html",self.lang)
+        data=self.model(location=self.base)
+        private=safe(self.root,self.base/"individual")
+        people=individuals(data)
+        for pid,single in people.items():
+            write(safe(self.root,private/(pid+".html")),render(single),True)
+        # Withdraw only our own derived pages if a review is reopened or a student disappears.
+        for path in private.glob("*.html"):
+            if path.stem not in people and len(path.stem)==32 and not path.is_symlink() and path.read_text("utf-8").startswith(MARK):
+                write(path,MARK+"<meta charset=utf-8>Revisión pendiente / Pending review",True)
+        name_file=safe(self.root,self.base/"nombres.js")
+        prefix="// asistente-docente:identities-v1\n"
+        if name_file.exists() and not name_file.read_text("utf-8").startswith(prefix):
+            raise FileExistsError(name_file)
+        write(name_file,prefix+"window.reviewNames="+dump(display_names(data)).replace("<",r"\u003c")+";")
+        panel=self.base/"panel.html"
+        write(panel,render(data),True)
+        shortcut(self.base/"consulta.html",panel,self.lang)
+        for key,(folder,base) in self.folders.items():
+            if not (base/SCRIPT).is_file():
+                if len(data["activities"])==1:
+                    write(base/"consulta.html",render(self.model(start=key,location=base)),True)
+                else:
+                    shortcut(base/"consulta.html",panel,self.lang,"#activity="+quote(key,safe=""))
+            shortcut(folder/self.link,panel,self.lang,"#activity="+quote(key,safe=""))
+        shortcut(self.home,panel,self.lang)
         write(self.index,dump(dict(lang=self.lang,updated=self.updated,activities=list(self.folders))))
         self.old=json.loads(self.index.read_bytes())
 
     def save(self,body):
         key=body["id"]
+        if (self.folders[key][1]/SCRIPT).is_file():
+            raise ValueError("Adapter")
         data,version=self.get(key)
         if not version or version!=body["revision"]:
             raise ValueError("La revisión ha cambiado / Review changed")
@@ -242,8 +368,15 @@ class Course:
         for a,b in zip(before,after):
             a["score"]=b["score"]
             a["reason"]=b.get("reason",a.get("reason",""))
+        if not isinstance(body["feedback"],str) or any(not isinstance(c.get("reason",""),str) for c in after):
+            raise ValueError("Text")
         row.update(score=body["score"],feedback=body["feedback"])
+        if "approved" in row:
+            row["approved"]=False
         validate(data["rows"])
+        data.pop("executive",None)
+        row.pop("executive",None)
+        data["stale"]=row["stale"]=True
         data["updated"]=stamp()
         raw=dump(data)
         write(self.jsonpath(key),raw)
@@ -314,6 +447,9 @@ def preparar(root,lang="es"):
 
 def handler(course,token,origin):
     lock=threading.RLock()
+    def ticket(pid):
+        return hashlib.sha256((token+pid).encode()).hexdigest()[:32]
+
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):
             pass
@@ -336,8 +472,20 @@ def handler(course,token,origin):
             return self.headers.get("Host")==origin[7:] and self.path.startswith("/"+token+"/")
 
         def do_GET(self):
-            if not self.allowed():return self.send({},403)
-            route=self.path[len(token)+2:]
+            if self.headers.get("Host")==origin[7:] and self.path.startswith("/individual/"):
+                try:
+                    _,_,proof,pid,tail=self.path.split("/",4)
+                    if proof!=ticket(pid):raise ValueError()
+                    with lock:
+                        data=Course(course.root).model(True)
+                        single=individuals(data)[pid]
+                        if not tail:return self.send(render(single).encode(),mime="text/html; charset=utf-8")
+                        if not any(a["rows"][0].get("scan")==tail for a in single["activities"]):raise ValueError()
+                    route=tail
+                except (KeyError,ValueError,OSError):return self.send({},403)
+            elif not self.allowed():return self.send({},403)
+            else:
+                route=self.path[len(token)+2:]
             try:
                 if route=="ping":return self.send({"ok":True})
                 if route=="stop":
@@ -349,6 +497,20 @@ def handler(course,token,origin):
                     if not route or route.startswith("review/"):
                         key=unquote(route[7:]) if route else None
                         return self.send(Course(course.root).page(True,key,token).encode(),mime="text/html; charset=utf-8")
+                    if route=="names":
+                        return self.send(display_names(Course(course.root).model(True)))
+                    if route=="versions":
+                        fresh=Course(course.root)
+                        return self.send({k:fresh.get(k)[1] for k in fresh.folders})
+                    if route.startswith("scan/"):
+                        _,pid,key=route.split("/")
+                        key=unquote(key)
+                        data=Course(course.root).model(True)
+                        a=next(a for a in data["activities"] if a["id"]==key)
+                        idx=next(i for i,r in enumerate(a["rows"]) if r["pid"]==pid and r.get("scan"))
+                        db,_=course.get(key)
+                        path=safe(course.root,course.folders[key][1]/"individual"/db["rows"][idx]["scan"])
+                        return self.send(path.read_bytes(),mime="application/pdf")
                     if route.startswith("adapter/"):
                         url=course.adapter(unquote(route[8:]))
                         return self.send({},303,target=url)
@@ -360,7 +522,7 @@ def handler(course,token,origin):
                         mime={".md":"text/plain; charset=utf-8",".pdf":"application/pdf",".csv":"text/csv; charset=utf-8",
                               ".docx":"application/octet-stream",".xlsx":"application/octet-stream"}[f.suffix.lower()]
                         return self.send(f.read_bytes(),mime=mime)
-            except (OSError,ValueError,TypeError,KeyError,subprocess.SubprocessError,IndexError):
+            except (OSError,StopIteration,ValueError,TypeError,KeyError,subprocess.SubprocessError,IndexError):
                 return self.send("Revisa la actividad desde Codex. / Check this activity in Codex.",409,"text/plain; charset=utf-8")
             self.send({},404)
 
@@ -474,7 +636,7 @@ def main():
         else:
             active(c,True)
         return
-    if key and (c.folders[key][1]/SCRIPT).is_file():
+    if key and (c.folders[key][1]/SCRIPT).is_file() and (args.command=="escaneos" or not c.jsonpath(key).exists()):
         url=c.adapter(key,args.command)
     else:
         if args.command=="escaneos":parser.error("--actividad")

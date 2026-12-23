@@ -1,5 +1,10 @@
 # Historial
 
+## 0.34.0
+
+- Consulta por actividad o estudiante, con una cabecera común. Cada evaluación incluye resúmenes ejecutivos, comparación de criterios y una vista de revisión que solo carga datos de una persona. Informes generales en Markdown y PDF y fichas individuales descargables sin conexión.
+- Review by activity or student with shared navigation, executive summaries, criterion comparisons and an isolated student view. Generate class reports in Markdown and PDF and download individual PDFs offline.
+
 ## 0.33.0
 
 - El portal docente reúne las correcciones del curso y permite consultar cada actividad desde su carpeta. La consulta viaja con el proyecto completo. La edición se abre desde Codex o desde Finder en macOS.

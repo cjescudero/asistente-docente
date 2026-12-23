@@ -84,9 +84,9 @@ Si ya eligió o el curso está configurado, respetar lo acordado sin repetir la 
 
 ### Acceso a las correcciones / Grade review
 
-Al crear el árbol numerado en una carpeta vacía, comprueba los [accesos a las correcciones](../../docs/PORTAL.md) en la raíz de evaluaciones. Explica cuál abre la consulta y cuál permite editar. Para incorporar el portal a un curso existente con estructura compatible, ejecuta `python scripts/portal.py preparar RUTA --lang es` al solicitarlo el docente. Respeta las rutas acordadas. En una previsualización, deja todo sin cambios. Si falta Python, conserva el árbol creado mediante archivos e indica que la preparación del portal sigue pendiente.
+Al crear el árbol numerado en una carpeta vacía, comprueba los [accesos a las correcciones](../../docs/PORTAL.md) en la raíz de evaluaciones. Explica cuál abre la consulta y cuál permite editar. Comprueba la navegación por actividad y estudiante, la cabecera común y la separación de informes y datos técnicos. Usa una actividad ficticia fuera del proyecto para probar ambas vistas si aún no hay correcciones. Para incorporar el portal a un curso existente con estructura compatible, ejecuta `python scripts/portal.py preparar RUTA --lang es` al solicitarlo el docente. Respeta las rutas acordadas. En una previsualización, deja todo sin cambios. Si falta Python, conserva el árbol creado mediante archivos e indica que la preparación del portal sigue pendiente.
 
-For a new numbered course, check the review links in the assessments folder. Use `--lang en` for the English interface. Keep folder names independent of the interface language. Respect previews, private records and custom layouts.
+Check shared navigation and separate activity and student views with synthetic data outside the course. For a new numbered course, check the review links in the assessments folder. Use `--lang en` for the English interface. Keep folder names independent of the interface language. Respect previews, private records and custom layouts.
 
 ## Añadir un cuaderno docente a petición
 

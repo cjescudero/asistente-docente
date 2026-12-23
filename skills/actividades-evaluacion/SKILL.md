@@ -127,6 +127,12 @@ Mantener los códigos neutros. Habilitar la opción de nombres únicamente con a
 
 ## Portal docente / Grade review
 
+Para toda actividad, prepara dos tipos de resumen ejecutivo basados en la rúbrica y la evidencia. En el general, explica los resultados, fortalezas, dificultades e incidencias con datos del grupo. En cada ficha, explica el desempeño, lo que determinó la puntuación y el siguiente paso. Revisa las justificaciones de todos los criterios con el original y un localizador concreto. Señala discrepancias al docente sin racionalizar una nota injustificada. Conserva los comentarios previos cuando se solicite solo una revisión.
+
+Vincula las fichas globales únicamente por identidad verificada. Comprueba los campos aptos para revisión y excluye notas privadas, documentos colectivos y datos de terceros. Genera el informe general en Markdown y PDF con la [guía del portal](../../docs/PORTAL.md). Comprueba las dos entradas de la web y la descarga de la ficha individual. Si cambian las decisiones, revisa las síntesis y regenera los informes antes de usarlos.
+
+For every activity, write an evidence-based class summary and an individual executive summary for each student. Verify every rationale against the rubric and submission. Report conflicts privately. Link students only by verified identity. Audit shared fields, downloads and attachments before enabling student review. Regenerate summaries and both class reports after edits.
+
 Al terminar una corrección autorizada en el esquema numerado, sigue la [guía del portal](../../docs/PORTAL.md). Conserva los resultados legibles en la carpeta de la actividad. Guarda los datos técnicos de revisión en gestión, fuera del mapa y del catálogo. Respeta los ajustes y las aprobaciones. Actualiza el panel y el acceso de la actividad con `python scripts/portal.py preparar CURSO --lang es` y verifica la coincidencia de notas, comentarios y evidencias. Si falta información, muestra solo lo comprobado. No conviertas una regeneración del visor en una nueva evaluación.
 
 Para abrir la edición desde Codex usa `python scripts/portal.py editar CURSO --actividad MODALIDAD/ID`. Reutiliza la sesión del curso y la vía de guardado del servidor. No copies programas a las carpetas de correcciones ni publiques calificaciones en el LMS.

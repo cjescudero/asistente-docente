@@ -26,7 +26,24 @@ python scripts/portal.py editar COURSE --actividad labs/lab-04-antennas
 python scripts/portal.py editar COURSE --detener
 ```
 
+## Resúmenes y revisión individual / Summaries and student review
+
+En «Actividades» se abre la tabla del grupo. Selecciona una puntuación para comprobar su justificación. «Volver» recupera la fila y los filtros. En «Estudiantes», abre la ficha global y elige una actividad. «Mostrar nombres» opera solo en la sesión docente. En «Revisión con estudiante» se abre una pestaña aparte con los datos autorizados de esa persona. Muestra solo esa pestaña durante la tutoría. La carpeta del curso contiene información privada.
+
+Para preparar las dos versiones del informe general, usa el entorno PDF del plugin con Chromium. El informe se guarda en la carpeta de la actividad. «Descargar PDF» genera localmente la ficha o resumen global seleccionado. El escaneo anotado se abre como PDF aparte. Los cambios invalidan las síntesis afectadas. Reescribe los campos `executive`, retira el indicador `stale` tras comprobarlos y vuelve a generar los informes. Los documentos ya descargados conservan su versión anterior.
+
+Open a score in Activities or a profile in Students. Back restores filters and position. Share only the separate Student review tab. The course folder remains private. Use the plugin PDF environment and Chromium to produce Markdown and PDF class reports. Download individual records and profiles offline, with approved scans in a separate file. After edits, update affected summaries, clear `stale` once verified and regenerate the reports. Previously downloaded files retain their version.
+
+```sh
+python scripts/portal.py preparar CURSO
+python scripts/portal_reports.py CURSO
+```
+
 ## Datos para la revisión / Review records
+
+Usa `person` como identificador opaco estable solo tras verificar el correo único del listado oficial. Sin este campo, cada fila queda aislada. Marca `shareable` como verdadero solo después de comprobar el contenido de la ficha, los comentarios, las evidencias y los adjuntos. Con `issue` en un criterio, su explicación y evidencia quedan pendientes en esa vista. Guarda el PDF individual autorizado en la subcarpeta técnica `individual` de la actividad e indica su nombre en `scan`. Usa `section` y `sheet` para el apartado y la página de esa copia. El campo `resources` permite limitar los nombres de documentos vigentes. Contrasta los duplicados por cabeceras, identidad y contenido, sin deducir su vigencia del nombre.
+
+Use a stable opaque `person` only after a unique official identity match. Otherwise the row stays separate. Set `shareable` to true only after checking all fields and attachments. A criterion with an `issue` withholds the explanation and evidence. Put the approved individual PDF under the activity management subfolder `individual` and set `scan` to its filename. Use `section` and `sheet` for the item and page. List current filenames under `resources`. Resolve duplicate versions using identities, headers and content.
 
 Mantén los informes y archivos de resultados en la carpeta de la actividad. Guarda los datos de revisión estructurados en gestión. Por ejemplo, `gestion-del-proyecto/evaluaciones/actividades/practicas/practica-04-antenas/revision-portal.json`. Usa un código único por estudiante y conserva la escala original. No inventes máximos, puntuaciones ni criterios a partir de un CSV parcial.
 
@@ -35,11 +52,13 @@ Keep reports and activity results in the activity folder. Store structured revie
 ```json
 {
   "title": "Óptica",
+  "executive": "El trazado es correcto. Queda por explicar la convención del signo.",
   "rows": [{
-    "code": "E01", "max": 8, "score": 6,
+    "code": "E01", "person": "verified-a", "shareable": true,
+    "executive": "Has trazado el rayo correctamente. Explica desde qué eje mides el ángulo.", "max": 8, "score": 6,
     "feedback": "Justifica el signo del ángulo.",
     "criteria": [{
-      "id": "A", "max": 8, "score": 6,
+      "id": "A", "label": "Trazado y signo", "reference": "p. 2", "max": 8, "score": 6,
       "reason": "Falta justificar el sentido del giro.",
       "evidence": "Figura 1, página 2"
     }]
