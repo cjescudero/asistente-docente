@@ -29,6 +29,31 @@ class CalibrationTest(unittest.TestCase):
         self.assertIn("I2 · Contraste (4) · Falta el registro", page)
         self.assertNotIn("A, B ·", page.split("<h2>I2")[1])
 
+    def test_tied_answers_pending_and_teacher_adjustment(self):
+        self.first["references"] = ["A"]
+        self.first["rows"]["B"]["adjustment"] = {"score": 1, "reason": "Override"}
+        page = report(self.data)
+        self.assertIn("Con máximo (1)", page)
+        self.assertIn("Mejor puntuación 3 / 3 · A, B", page)
+        self.assertIn("Revisión pendiente (1)", page)
+        self.assertNotIn("Sin máximo (", page)
+
+    def test_no_forced_maximum(self):
+        self.second["rows"]["D"] = dict(self.second["rows"]["B"])
+        self.second["rows"]["B"]["adjustment"] = {"score": 2, "reason": "Exception"}
+        page = report(self.data, "en")
+        self.assertIn("Below full marks (1)", page)
+        self.assertIn("Highest score 1 / 2 · B, D", page)
+        self.assertIn('href="#criterion-2"', page)
+        self.assertIn('id="criterion-2"', page)
+        self.assertEqual(self.second["rows"]["B"]["score"], 1)
+
+    def test_blanks_are_not_references(self):
+        self.first["references"] = []
+        for code in ("A", "B", "D"):
+            self.first["rows"][code] = self.first["rows"]["C"].copy()
+        self.assertIn("Menos de dos respuestas valorables (1)", report(self.data))
+
     def test_no_curve_single_response(self):
         self.data["codes"] = ["D"]
         for item in (self.first, self.second):

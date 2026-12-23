@@ -38,6 +38,7 @@ En Markdown, incluir petición literal, lectura examinada, evidencia y localizad
 | `requirement` | Obligatorio para una carencia o conflicto. Identificar la exigencia incumplida o las dos reglas incompatibles y sus fuentes. |
 | `initial`, `remedy` | Si se comparan fases, documentar ambas, incluida cualquier subsanación no acreditada. |
 | `exception`, `scope` | Si existe una excepción docente, anotar juntos la decisión expresa y su alcance. |
+| `decision_basis` | Opcional. Usar `"proposal"` solo si la lectura describe la propuesta previa a un ajuste docente individual. Requiere `adjustment` en la fila y `exception` y `scope` en la interpretación. Sin este campo, se comprueba la puntuación vigente. |
 
 La utilidad comprueba la coherencia del registro con los puntos vigentes. La decisión pedagógica corresponde al agente y al profesor. Para filas sin este objeto, mantener el motivo y la evidencia ya registrados. En una corrección nueva documentar la lectura incluso si no se utiliza JSON.
 

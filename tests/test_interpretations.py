@@ -81,6 +81,21 @@ class Interpretations(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"remedy"):
             report(self.data)
 
+    def test_exception_can_preserve_a_lower_proposal(self):
+        row = self.one["rows"]["D"]
+        row["interpretation"] = dict(self.record, decision="unmet", requirement="Unidad",
+            reading="Falta la unidad.", exception="Se admite el resultado sin unidad.",
+            scope="Solo D en este indicador.", decision_basis="proposal")
+        row["adjustment"] = dict(score=3, reason="Decisión individual")
+        page = report(self.data)
+        self.assertIn("Propuesta antes de la excepción", page)
+        self.assertIn("Mejor puntuación 3 / 3 · A, B</strong>", page)
+        _, _, details = aggregate(self.data, "en", "v")
+        self.assertIn("Proposal before exception", details["E004"]["I1 · Caudal"]["reason"])
+        del row["interpretation"]["scope"]
+        with self.assertRaisesRegex(ValueError, "decision_basis"):
+            report(self.data)
+
     def test_order_and_grade_preservation(self):
         root=Path(__file__).resolve().parents[1]
         flow=(root/"skills/actividades-evaluacion/SKILL.md").read_text(encoding="utf-8").split("## Flujo")[1]

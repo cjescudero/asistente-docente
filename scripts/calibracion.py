@@ -53,7 +53,11 @@ def interpretation(row, maximum, language):
         "unresolved": ("Evidencia pendiente", "Missing evidence"),
     }
     decision = record.get("decision")
-    require(decision in decisions and record.keys() <= set(labels) | {"decision"}, "decision")
+    require(decision in decisions and record.keys() <= set(labels) | {"decision", "decision_basis"}, "decision")
+    on_proposal = "decision_basis" in record
+    if on_proposal:
+        require(record["decision_basis"] == "proposal" and "adjustment" in row
+                and "exception" in record and "scope" in record, "decision_basis")
     require("prompt" in record and "reading" in record, "prompt/reading")
     for a, b in (("initial", "remedy"), ("exception", "scope")):
         require((a in record) == (b in record), a + "/" + b)
@@ -64,10 +68,13 @@ def interpretation(row, maximum, language):
                 and "adjustment" not in row, "pending")
     else:
         require(row["status"] != "pending", "decision")
-        score = number(row.get("adjustment", row)["score"])
+        basis = row if on_proposal else row.get("adjustment", row)
+        score = number(basis["score"])
         require(score == maximum if decision == "essential" else score < maximum, "decision/score")
     lang = int(language == "en")
     fields = [decisions[decision][lang]]
+    if on_proposal:
+        fields.insert(0, ("Propuesta antes de la excepción", "Proposal before exception")[lang])
     for key, label in labels.items():
         if key in record:
             value = record[key]
@@ -90,6 +97,13 @@ def report(data, language="es"):
     totals = dict.fromkeys(codes, Fraction())
     adjusted = totals.copy()
     missing = {c: [] for c in codes}
+    groups = {
+        "full": tr("Con máximo", "Full marks"),
+        "below": tr("Sin máximo", "Below full marks"),
+        "pending": tr("Revisión pendiente", "Review pending"),
+        "few": tr("Menos de dos respuestas valorables", "Fewer than two assessed answers"),
+    }
+    by_group = {name: [] for name in groups}
     sections = []
     statuses = {"evidence": tr("Evidencia", "Evidence"), "blank": tr("Blanco confirmado", "Verified blank"),
                 "pending": tr("Pendiente", "Pending")}
@@ -142,19 +156,34 @@ def report(data, language="es"):
                 adjusted[code] += final * factor
             body.append(f"<tr><th>{text(code)}</th><td>{statuses[status]}<br>{answer}</td>"
                         f"<td>{evidence}</td><td>{proposal} / {limit}<br>{reason}</td><td>{adjustment}</td></tr>")
+        best = max(scores.values(), default=None)
         refs = item["references"]
         require(isinstance(refs, list) and len(set(refs)) == len(refs), key)
         if item.get("comparison_pending"):
             require(not refs, key)
         elif len(scores) >= 2:
-            best = max(scores.values())
             require(refs and all(scores.get(c) == best for c in refs), key)
         else:
             require(not refs, key)
         anchors = ", ".join(map(text, refs)) or tr("Sin comparación", "No comparison")
         if item.get("comparison_pending"):
             anchors = tr("Comparación pendiente", "Comparison pending")
-        sections.append(f'<h2>{text(key)} · {weight}%</h2><p>{text(item["threshold"])}</p>'
+        # Only proposed marks for actual answers can establish a reference.
+        if item.get("comparison_pending") or any(r["status"] == "pending" for r in rows.values()):
+            group = "pending"
+        elif len(scores) < 2:
+            group = "few"
+        elif best == limit:
+            group = "full"
+        else:
+            group = "below"
+        anchor_id = f"criterion-{len(sections)+1}"
+        by_group[group].append(f'<a href="#{anchor_id}">{text(key)}</a>')
+        detail = groups[group]
+        if group in ("full", "below"):
+            tied = ", ".join(text(code) for code, score in scores.items() if score == best)
+            detail += f' · {tr("Mejor puntuación", "Highest score")} {best} / {limit} · {tied}'
+        sections.append(f'<h2>{text(key)} · {weight}%</h2><p id="{anchor_id}"><strong>{detail}</strong><br>{text(item["threshold"])}</p>'
                         f'<p>{tr("Referencias", "References")} · {anchors} · {text(item["rationale"])}</p><table><tr><th>'
                         + headers.replace("|", "</th><th>") + "</th></tr>" + "".join(body) + "</table>")
     title = tr("Calibración privada · Propuestas", "Private calibration · Proposals")
@@ -165,6 +194,10 @@ def report(data, language="es"):
         for selector, titles in (("table:first-of-type", summary), ("h2+p+p+table", headers))
         for index, label in enumerate(titles.split("|")[1:], 2)
     )
+    overview = "".join(
+        f'<li><strong>{groups[name]} ({len(items)})</strong> · {" · ".join(items)}</li>'
+        for name, items in by_group.items() if items
+    )
     out = [f'<!doctype html><html lang="{language}"><meta charset="utf-8"><title>{title}</title>',
            '<meta name="viewport" content="width=device-width, initial-scale=1">',
            '<style>body{font:1rem/1.5 system-ui;margin:3%;color:#17324b}table{border-collapse:collapse;'
@@ -173,6 +206,7 @@ def report(data, language="es"):
            '@media(max-width:760px){table,tbody,tr,th,td{display:block;box-sizing:border-box;overflow-wrap:anywhere}'
            'tr:first-child{display:none}tr{margin-bottom:1rem}' + labels + '}</style>',
            f'<h1>{title}</h1><p>{text(data["basis"])} · {tr("Máximo","Maximum")} {maximum}</p>',
+           f'<h2>{tr("Criterios antes de los ajustes docentes", "Criteria before teacher adjustments")}</h2><ul>{overview}</ul>',
            '<table><tr><th>' + summary.replace("|", "</th><th>") + "</th></tr>"]
     for code in codes:
         prefix = tr("Subtotal", "Subtotal") + " " if missing[code] else ""

@@ -104,6 +104,10 @@ vigente se documenta en `docs/PROYECTO-DOCENTE.md`.
   flujos inicio → mapa, actividad → corrección y banco → cuestionario → feedback.
   Ofrecer apuntes y diapositivas visuales individuales como apoyos. Aplicar español conciso o inglés técnico claro únicamente cuando el docente pida la skill o ese estilo para el texto o el curso. La elección de idioma y la petición de estilo son independientes.
 
+## Calibración de actividades
+
+- Seguir la [normalización de la exigencia](skills/actividades-evaluacion/references/calibracion.md#normalización-de-la-exigencia) por criterio. Verificar los casos equivalentes y justificar los criterios sin máximo. Distinguir las propuestas de los ajustes del profesor y de la evidencia pendiente. Comprobar el informe privado en ambos idiomas.
+
 ## Cierre de exámenes y defensas
 
 - Aplicar la [revisión comprensiva](skills/actividades-evaluacion/references/interpretaciones.md#revisión-comprensiva) tras calibrar los exámenes presenciales y las defensas, también en casos individuales sin lote. Justificar cada descuento con evidencia y revisar todos los casos equivalentes si cambia la interpretación. Mantener separados los ajustes docentes y las propuestas.

@@ -1,5 +1,10 @@
 # Historial
 
+## 0.36.0
+
+- La calibración contrasta las mejores respuestas de cada criterio con la rúbrica y reconoce todas las soluciones equivalentes. El informe privado identifica los criterios sin máximo y separa los casos pendientes o sin suficientes respuestas comparables. Los ajustes docentes se mantienen aparte.
+- Calibration checks the strongest answers against the rubric and recognizes equivalent solutions. The private report distinguishes criteria without full marks from pending or insufficient evidence for comparison. Teacher adjustments remain separate.
+
 ## 0.35.0
 
 - Revisión final de los descuentos en exámenes presenciales y defensas. Reconoce las explicaciones concisas o repartidas entre apartados y comprueba la aplicación del mismo criterio a todo el grupo.
