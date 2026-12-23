@@ -1,5 +1,10 @@
 # Historial
 
+## 0.35.0
+
+- Revisión final de los descuentos en exámenes presenciales y defensas. Reconoce las explicaciones concisas o repartidas entre apartados y comprueba la aplicación del mismo criterio a todo el grupo.
+- Final review of deductions in timed exams and defenses. Accept concise explanations supported across sections and check consistent treatment of comparable responses.
+
 ## 0.34.0
 
 - Histogramas de notas, ayuda de rúbrica y cabecera fija con identidad y puntuación. Comentario breve para Moodle separado de los apartados en exámenes y defensas. Comprobación de informes vigentes y retirada autorizada de versiones sustituidas.
