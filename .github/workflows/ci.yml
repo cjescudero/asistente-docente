@@ -35,6 +35,7 @@ jobs:
       - run: python tests/check_manuscripts_browser.py
       - run: python tests/check_annotations_browser.py
       - run: python tests/check_summary_browser.py
+      - run: python tests/check_portal_browser.py
       - run: python scripts/build_release.py --source
       - uses: actions/upload-artifact@v4
         with:

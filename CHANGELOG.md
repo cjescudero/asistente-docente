@@ -2,6 +2,9 @@
 
 ## 0.34.0
 
+- Histogramas de notas, ayuda de rúbrica y cabecera fija con identidad y puntuación. Comentario breve para Moodle separado de los apartados en exámenes y defensas. Comprobación de informes vigentes y retirada autorizada de versiones sustituidas.
+- Grade distributions, rubric hints and a sticky student and grade header. Separate short Moodle feedback for exams and written defenses. Verify current reports before retiring superseded files with permission.
+
 - Consulta por actividad o estudiante, con una cabecera común. Cada evaluación incluye resúmenes ejecutivos, comparación de criterios y una vista de revisión que solo carga datos de una persona. Informes generales en Markdown y PDF y fichas individuales descargables sin conexión.
 - Review by activity or student with shared navigation, executive summaries, criterion comparisons and an isolated student view. Generate class reports in Markdown and PDF and download individual PDFs offline.
 

@@ -79,3 +79,15 @@ Keep linked evidence and its sources together. Revalidate changed records before
 Si una actividad anterior utiliza un adaptador local, comprueba su procedencia y revisa el código antes de habilitar la edición en ese equipo. Tras un cambio, repite la comprobación. Solo para un adaptador revisado y autorizado, ejecuta `python scripts/portal.py autorizar-adaptador CURSO --actividad MODALIDAD/ID`. Para abrir la revisión de manuscritos compatible usa `python scripts/portal.py escaneos CURSO --actividad MODALIDAD/ID`. Las actividades ordinarias no necesitan adaptador.
 
 For a legacy local adapter, verify its origin and inspect the code before enabling editing on that device. Repeat the check after changes. Run `autorizar-adaptador` only for an explicitly trusted adapter. Use `escaneos` for compatible manuscript review. Standard activities need no adapter.
+
+## Resultados vigentes
+
+1. Contrasta los datos de revisión con la decisión docente. Conserva el resumen ejecutivo y las explicaciones por apartado en la ficha. En exámenes y defensas, el comentario de Moodle ocupa un párrafo de dos o tres frases sobre los motivos generales de la nota. Comprueba que aparece al final de la ficha y en su PDF.
+2. Genera el informe general en Markdown y PDF y las fichas individuales bajo demanda. Revisa los accesos y los enlaces desde la actividad y el índice. Comprueba también los CSV vigentes, si existen.
+3. Identifica los derivados sustituidos por su contenido y procedencia. Cuando se haya autorizado su retirada, elimina solo los duplicados y las versiones que ya tengan sustituto comprobado. Conserva originales, evidencias, anotaciones vigentes y decisiones docentes. Guarda las comprobaciones internas en gestión y actualiza sus enlaces. Ante una duda, conserva el archivo e indica qué falta por comprobar.
+4. Cada barra cuenta las notas de un intervalo. Comprueba que la suma coincide con las notas numéricas, incluidos los ceros. Cada límite pertenece al intervalo que empieza en él, salvo el máximo, que entra en el último. Las notas pendientes sin valor se excluyen.
+5. Con una ficha desplazada hasta un criterio, pulsa **Siguiente** y **Anterior**. Comprueba el criterio común, la nota sobre el máximo y el estado. Activa y oculta los nombres y repite en móvil. La ficha global identifica a la persona sin atribuirle una nota conjunta.
+
+### Current results
+
+Keep the current class reports in Markdown and PDF. Generate individual PDFs on demand. Check links and compare the final Moodle comment with the individual view, PDF and any authorized CSV. Only remove verified superseded outputs when authorized. Preserve evidence and teacher decisions. Test the histogram counts, including zero and the maximum, and switch students at a shared criterion on desktop and mobile with names hidden and shown.

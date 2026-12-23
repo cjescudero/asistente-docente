@@ -104,6 +104,11 @@ vigente se documenta en `docs/PROYECTO-DOCENTE.md`.
   flujos inicio → mapa, actividad → corrección y banco → cuestionario → feedback.
   Ofrecer apuntes y diapositivas visuales individuales como apoyos. Aplicar español conciso o inglés técnico claro únicamente cuando el docente pida la skill o ese estilo para el texto o el curso. La elección de idioma y la petición de estilo son independientes.
 
+## Portal de correcciones
+
+- Mantener separados los resúmenes ejecutivos, las observaciones por apartado y el comentario breve de Moodle en exámenes y defensas. Aplicar el [control de resultados vigentes](docs/PORTAL.md#resultados-vigentes).
+- Tras modificar el portal, ejecutar `python tests/check_portal_browser.py`. Verificar los histogramas y la navegación entre estudiantes en escritorio y móvil. La cabecera fija debe respetar el anonimato, mostrar la nota de la ficha activa y dejar visible el criterio seleccionado.
+
 ## Comprobaciones
 
 Desde esta carpeta, con el intérprete del entorno preparado (en macOS/Linux,
