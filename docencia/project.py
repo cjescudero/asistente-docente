@@ -211,6 +211,10 @@ si su aplicación no lo carga, pídele expresamente que lo lea.
 def project_directories(config: dict) -> tuple[str, ...]:
     """Directorios del proyecto docente actual."""
     if config["structure"] == "curso-v4":
+        if config.get("layout") == "numbered":
+            from .portable import layout
+            # The management directory is resolved separately, including existing aliases.
+            return tuple(layout(config["naming"]["language"])[:-1])
         return tuple(path for paths in config["spaces"].values() for path in paths)
     return PROJECT_DIRECTORIES_V3
 
@@ -782,6 +786,16 @@ def check_project(root, *, language=None) -> dict:
         english = (supported_language(language) if language else configured_language(config, "conversation")) == "en"
         if config["structure"] == "curso-v4":
             from .spaces import corpus_policy
+            if "layout" not in config and config.get("naming"):
+                from .portable import compatible_roles, layout
+                lang = config["naming"]["language"]
+                if compatible_roles(config["spaces"], lang):
+                    missing = [d for d in layout(lang)[:-1] if not _safe_path(root, d).is_dir()]
+                    if missing:
+                        report["optional_directories"] = missing
+                        report["warnings"].append(
+                            "Confirm numbered or custom layout before adding folders." if english else
+                            "Confirma el esquema numerado o personalizado antes de añadir carpetas.")
             policy = corpus_policy(root, config)
             config["sources"] = policy
             if policy.get("review"):
@@ -829,10 +843,10 @@ def plan_migration(root, moves) -> dict:
 
 
 def initialize_course(root, *, spaces=None, notes=None, include=None, exclude=None, dry_run=False, adopt_v3=False,
-                      language=None, output_language=None, portable=False, wiki_mode=None, layout_language=None):
+                      language=None, output_language=None, portable=False, wiki_mode=None, layout_language=None, layout_mode=None):
     """Preparar o adoptar un curso v4. Ver initialize_project para el contrato v3."""
     from .spaces import initialize
     with use_language(course_language(root, language=language, purpose="conversation")):
         return initialize(root, spaces=spaces, notes=notes, include=include, exclude=exclude,
                           dry_run=dry_run, adopt_v3=adopt_v3, language=language, output_language=output_language,
-                          portable=portable, wiki_mode=wiki_mode, layout_language=layout_language)
+                          portable=portable, wiki_mode=wiki_mode, layout_language=layout_language, layout_mode=layout_mode)

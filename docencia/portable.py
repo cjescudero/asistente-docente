@@ -71,7 +71,7 @@ def setup(root, language, *, apply=False, layout_language=None, output_language=
     if p.project_config_path(root) or p._implicit_v4(root):
         previous = p.load_project(root)
         if previous.get("naming", {}).get("language") == layout_language:
-            if not (root / "AGENTS.md").exists():
+            if previous.get("layout") == "numbered" or not (root / "AGENTS.md").exists():
                 return p.initialize_course(root, dry_run=not apply)
             return {"status": "unchanged", "config": previous, "created": []}
         raise ValueError("Existing course / Curso existente")
@@ -81,6 +81,12 @@ def setup(root, language, *, apply=False, layout_language=None, output_language=
                              exclude=exclude, wiki_mode=wiki_mode, dry_run=not apply,
                              adopt_v3=False, language=language, portable=True,
                              layout_language=layout_language, output_language=output_language)
+
+
+def compatible_roles(roles, language):
+    """Standard roots, including the three-role mapping used before layout was recorded."""
+    expected = standard_roles(layout(language))
+    return roles == expected or roles == {k: v for k, v in expected.items() if k != "notes"}
 
 
 def standard_roles(paths):

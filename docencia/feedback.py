@@ -353,7 +353,8 @@ def _write_report(output, report):
 
 @with_diagnostics
 def build_feedback(manifest_path, input_paths, config_path, output_dir, *,
-                   detailed=False, consolidated=False, gradebook_path=None, language="es"):
+                   detailed=False, consolidated=False, gradebook_path=None, language="es",
+                   legacy_base=None, legacy_evidence=None):
     """Return an audit report and write only fully validated UTF-8-BOM CSVs.
 
     Any ambiguous input blocks every CSV in this batch. Existing CSVs also block
@@ -395,20 +396,35 @@ def build_feedback(manifest_path, input_paths, config_path, output_dir, *,
         config = json.loads(Path(config_path).read_text(encoding="utf-8-sig"))
         if not isinstance(manifest, dict) or not isinstance(config, dict):
             raise ValueError(diagnostic("El manifiesto y la configuración deben ser objetos JSON."))
-        if manifest.get("schema_version") != 1 or config.get("schema_version", 1) != 1:
-            raise ValueError(diagnostic("Versión de contrato no compatible."))
-        snapshot_relative = Path(manifest["bank_snapshot"])
-        if snapshot_relative.is_absolute() or ".." in snapshot_relative.parts:
-            raise ValueError(diagnostic("El snapshot debe usar una ruta relativa dentro de la carpeta del manifiesto."))
-        snapshot = (manifest_file.parent / snapshot_relative).resolve()
-        if manifest_file.parent not in snapshot.parents:
-            raise ValueError(diagnostic("El snapshot se resuelve fuera de la carpeta del manifiesto."))
-        snapshot_bytes = snapshot.read_bytes()
-        if hashlib.sha256(snapshot_bytes).hexdigest() != manifest.get("bank_sha256"):
-            incident("SNAPSHOT_HASH_MISMATCH", diagnostic("La huella del banco snapshot no coincide con el manifiesto."))
-            return finish()
-        from .gift import parse_gift
-        source_questions = parse_gift(snapshot_bytes.decode("utf-8-sig"))
+        if "versions" in manifest and "schema_version" not in manifest:
+            from .legacy_quizzes import read_legacy
+            manifest, source_questions, audit = read_legacy(manifest_path, legacy_base, legacy_evidence)
+            snapshot = None  # The legacy format carries no authenticated snapshot.
+            report["legacy"] = audit
+            if audit["sha256"].get(manifest_file.relative_to(Path(legacy_base).resolve()).as_posix()) != report["manifest_sha256"]:
+                raise ValueError("El manifiesto ha cambiado / Manifest changed")
+            if not audit["verified"]:
+                incident("UNVERIFIED_LEGACY", audit["required"][0])
+                return finish()
+            if config.get("schema_version", 1) != 1:
+                raise ValueError(diagnostic("Versión de contrato no compatible."))
+        else:
+            if legacy_base is not None or legacy_evidence is not None:
+                raise ValueError("Se esperaba un manifiesto heredado / Expected legacy manifest")
+            if manifest.get("schema_version") != 1 or config.get("schema_version", 1) != 1:
+                raise ValueError(diagnostic("Versión de contrato no compatible."))
+            snapshot_relative = Path(manifest["bank_snapshot"])
+            if snapshot_relative.is_absolute() or ".." in snapshot_relative.parts:
+                raise ValueError(diagnostic("El snapshot debe usar una ruta relativa dentro de la carpeta del manifiesto."))
+            snapshot = (manifest_file.parent / snapshot_relative).resolve()
+            if manifest_file.parent not in snapshot.parents:
+                raise ValueError(diagnostic("El snapshot se resuelve fuera de la carpeta del manifiesto."))
+            snapshot_bytes = snapshot.read_bytes()
+            if hashlib.sha256(snapshot_bytes).hexdigest() != manifest.get("bank_sha256"):
+                incident("SNAPSHOT_HASH_MISMATCH", diagnostic("La huella del banco snapshot no coincide con el manifiesto."))
+                return finish()
+            from .gift import parse_gift
+            source_questions = parse_gift(snapshot_bytes.decode("utf-8-sig"))
         source_by_id = {question["id"]: question for question in source_questions}
         if len(source_by_id) != len(source_questions):
             raise ValueError(diagnostic("El snapshot contiene identificadores de pregunta duplicados."))

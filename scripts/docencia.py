@@ -31,6 +31,8 @@ def main(argv=None):
     project.add_argument("--spaces", type=Path, help="JSON con raíces de sources, generated, submissions y notes opcional")
     project.add_argument("--wiki-mode", choices=("manual", "cumulative", "automatic"), help="Mejora continua del mapa / Course map improvement mode")
     project.add_argument("--portable", action="store_true", help="Usar el árbol numerado o adaptar las raíces acordadas en --spaces")
+    project.add_argument("--layout", choices=("numbered", "custom"),
+                         help="Esquema numerado completo o personalizado / Complete numbered or custom layout")
     project.add_argument("--notes", nargs="?", const=True, metavar="CARPETA",
                          help="Asignar una carpeta de notas del profesor (por defecto «Notas del curso»)")
     project.add_argument("--adopt-v3", action="store_true", help="Aplicar una adopción previamente aceptada")
@@ -62,6 +64,7 @@ def main(argv=None):
     register.add_argument("map_dir", type=Path)
     register.add_argument("--dry-run", action="store_true")
     bank = commands.add_parser("validate-bank", help="Validar un banco GIFT sin modificarlo")
+    bank.add_argument("--legacy-html", action="store_true")
     bank.add_argument("bank", type=Path)
     catalog = commands.add_parser("validate-catalog", help="Validar catálogo, procedencia y metadatos de bancos")
     catalog.add_argument("catalog", type=Path)
@@ -105,6 +108,9 @@ def main(argv=None):
     moodle.add_argument("manifest", type=Path)
     moodle.add_argument("--model", required=True, help="ID técnico / Form ID")
     moodle.add_argument("--order", nargs="+", help="Referencias en el orden observado / Observed references in slot order")
+    for tool in (moodle, feedback):
+        tool.add_argument("--legacy-base", type=Path)
+        tool.add_argument("--legacy-evidence", type=Path)
     review = commands.add_parser("check-moodle-feedback", help="Verificar comentarios y notas / Check quiz feedback and grades offline")
     for field in ("config", "report", "before", "upload", "after"):
         review.add_argument("--" + field, type=Path, required=field != "after")
@@ -144,6 +150,8 @@ def main(argv=None):
                            output_language=args.output_language, wiki_mode=args.wiki_mode,
                            layout_language=args.layout_language)
             if not args.spaces and not isinstance(args.notes, str) and empty_course(args.root):
+                if args.layout == "custom":
+                    raise ValueError("Custom layout requires --spaces / Indica las raíces con --spaces.")
                 result = setup(args.root, args.language or "es", apply=not args.dry_run, **options)
             else:
                 if args.portable and not args.spaces:
@@ -152,7 +160,8 @@ def main(argv=None):
                         raise ValueError("Existing or custom folders require --spaces / Indica las raíces con --spaces.")
                 result = initialize_course(args.root, language=args.language, **options,
                                            spaces=read_json(args.spaces) if args.spaces else None, notes=args.notes,
-                                           adopt_v3=args.adopt_v3, dry_run=args.dry_run, portable=args.portable)
+                                           adopt_v3=args.adopt_v3, dry_run=args.dry_run, portable=args.portable,
+                                           layout_mode=args.layout)
             status = 2 if result["status"] == "pending_approval" else 0
         elif args.command.startswith("coherence-"):
             from docencia import coherence, coherence_preview, course_baselines
@@ -190,8 +199,11 @@ def main(argv=None):
             from docencia.project_map import register_map
             result = register_map(args.root, args.map_dir, dry_run=args.dry_run, language=args.language)
         elif args.command == "validate-bank":
-            from docencia.gift import parse_gift
-            from docencia.banks import validate_course_bank_files
+            if args.legacy_html:
+                from docencia.legacy_gift import parse_legacy_gift as parse_gift, validate_location as validate_course_bank_files
+            else:
+                from docencia.gift import parse_gift
+                from docencia.banks import validate_course_bank_files
             language = course_language(args.bank, language=args.language)
             validate_course_bank_files(args.bank, language=language)
             questions = parse_gift(args.bank.read_text(encoding="utf-8-sig"), language=language)
@@ -221,7 +233,8 @@ def main(argv=None):
             status = 2 if pending else 0
         elif args.command == "check-moodle":
             from docencia.moodle import check_moodle
-            result = check_moodle(args.manifest, args.model, args.order)
+            result = check_moodle(args.manifest, args.model, args.order, legacy_base=args.legacy_base,
+                                  legacy_evidence=args.legacy_evidence)
             status = 0 if result["status"] == "ok" else 1
         elif args.command == "check-moodle-feedback":
             from docencia.moodle import check_feedback
@@ -230,6 +243,7 @@ def main(argv=None):
         elif args.command == "build-feedback":
             from docencia.feedback import build_feedback
             result = build_feedback(args.manifest, args.input, args.config, args.output,
+                                    legacy_base=args.legacy_base, legacy_evidence=args.legacy_evidence,
                                     detailed=args.detailed, consolidated=args.consolidated,
                                     gradebook_path=args.gradebook, language=course_language(args.manifest, language=args.language))
             status = 0 if result["status"] == "ok" else 1

@@ -11,9 +11,10 @@ from .feedback import _check_question
 from .gift import parse_gift
 
 
-def check_moodle(manifest_path, model_id, order=None):
+def check_moodle(manifest_path, model_id, order=None, *, legacy_base=None, legacy_evidence=None):
     """No login or remote state. Observations must come from the quiz, not the bank."""
-    manifest_path = Path(manifest_path).resolve()
+    original_path = Path(manifest_path)
+    manifest_path = original_path.resolve()
     directory = manifest_path.parent
     base = directory.parent if directory.name == "_datos_internos" else directory
 
@@ -24,6 +25,15 @@ def check_moodle(manifest_path, model_id, order=None):
         return path
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+    legacy = None
+    if isinstance(manifest, dict) and "versions" in manifest and "schema_version" not in manifest:
+        from .legacy_quizzes import read_legacy
+        manifest, questions, legacy = read_legacy(original_path, legacy_base, legacy_evidence)
+        bank = {q["id"]: q for q in questions}
+    elif legacy_base is not None or legacy_evidence is not None:
+        raise ValueError("Se esperaba un manifiesto heredado / Expected legacy manifest")
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("models"), list):
+        raise ValueError("Faltan modelos / Missing models")
     models = manifest["models"]
     matches = [model for model in models if model["id"] == model_id]
     if len(matches) != 1:
@@ -31,29 +41,32 @@ def check_moodle(manifest_path, model_id, order=None):
     model = matches[0]
     if sum(m["moodle_category"] == model["moodle_category"] for m in models) != 1:
         raise ValueError("Categoría duplicada / Duplicate category")
-    raw = local_file(manifest["bank_snapshot"]).read_bytes()
-    if hashlib.sha256(raw).hexdigest() != manifest["bank_sha256"]:
-        raise ValueError("Banco congelado alterado / Changed bank snapshot")
-    bank = {q["id"]: q for q in parse_gift(raw.decode("utf-8-sig"))}
+    if legacy is None:
+        raw = local_file(manifest["bank_snapshot"]).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != manifest["bank_sha256"]:
+            raise ValueError("Banco congelado alterado / Changed bank snapshot")
+        bank = {q["id"]: q for q in parse_gift(raw.decode("utf-8-sig"))}
     slots = []
     for n, question in enumerate(model["questions"], 1):
         if question["number"] != n:
             raise ValueError("Numeración discontinua / Non-consecutive numbering")
         _check_question(question, bank[question["source_id"]], model["language"])
-        slots.append({"position": n, "reference": reference(model_id, n), "type": question["type"],
+        slots.append({"position": n, "reference": question["reference"] if legacy else reference(model_id, n), "type": question["type"],
                       "labels": [o["label"] for o in question.get("options", [])]})
-    gift = local_file(model["files"]["gift"])
-    text = gift.read_text(encoding="utf-8-sig")
-    # Previously issued quizzes may have a separate file for each form.
-    group = [m for m in models if m["files"]["gift"] == model["files"]["gift"]]
-    if not slots or text != moodle_gift(group):
-        raise ValueError("GIFT distinto del modelo generado / GIFT differs from generated form")
+    gift = Path(model["files"]["gift"]) if legacy else local_file(model["files"]["gift"])
+    if legacy is None:
+        text = gift.read_text(encoding="utf-8-sig")
+        # Previously issued quizzes may have a separate file for each form.
+        group = [m for m in models if m["files"]["gift"] == model["files"]["gift"]]
+        if not slots or text != moodle_gift(group):
+            raise ValueError("GIFT distinto del modelo generado / GIFT differs from generated form")
     differences = []
     if order is not None:
         for i, (expected, observed) in enumerate(zip_longest((s["reference"] for s in slots), order), 1):
             if expected != observed:
                 differences.append({"position": i, "expected": expected, "observed": observed})
-    return {"status": "mismatch" if differences else "ok", "model": model_id,
+    status = "unverified" if legacy and not legacy["verified"] else "ok"
+    return {**({"legacy": legacy} if legacy else {}), "status": "mismatch" if differences else status, "model": model_id,
             "name": model["name"], "category": model["moodle_category"], "gift": gift.name,
             "slots": slots, "order_checked": order is not None, "differences": differences,
             "moodle_verified": False}

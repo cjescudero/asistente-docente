@@ -1,5 +1,12 @@
 # Historial
 
+## 0.37.0
+
+- La inicialización distingue el árbol numerado completo de una organización personalizada. Permite previsualizar y completar carpetas sin mover originales. La ayuda y las instrucciones del curso detallan los espacios privados.
+- Nuevo diagnóstico por metadatos y traslado de conjuntos heredados a evaluaciones privadas con aprobación por pareja de rutas, comprobación de dependencias y reanudación.
+- Lectura opcional de bancos GIFT con código y fórmulas HTML. El contraste de modelos antiguos admite categorías compartidas en un GIFT y conserva el orden de las opciones. La exportación de comentarios requiere evidencia independiente de los archivos distribuidos.
+- Course setup supports complete numbered and custom layouts, previews missing folders and documents private areas. Legacy assessment sets can be checked and moved with individual approval. The optional HTML GIFT reader and legacy quiz checks preserve option order and require independent evidence before feedback export.
+
 ## 0.36.0
 
 - La calibración contrasta las mejores respuestas de cada criterio con la rúbrica y reconoce todas las soluciones equivalentes. El informe privado identifica los criterios sin máximo y separa los casos pendientes o sin suficientes respuestas comparables. Los ajustes docentes se mantienen aparte.

@@ -234,3 +234,53 @@ el cuestionario con las preguntas de ese modelo en su orden, sin barajar opcione
 Importar preguntas no crea ni configura la actividad cuestionario.
 Los títulos GIFT internos conservan el ID de modelo para evitar colisiones; el
 texto visible continúa siendo «Pregunta 01», «Respuesta A», etc.
+
+## Comprobar cuestionarios heredados sin modificar los originales
+
+Los manifiestos antiguos con `input` y `versions` carecen de copia congelada verificable. El adaptador solo construye una vista en memoria. Nunca regenera modelos ni convierte un banco editable en prueba de distribución. Trabajar en privado desde la raíz del plugin. Sustituir las rutas y el identificador de ejemplo por los reales.
+
+### Lectura y diagnóstico
+
+```sh
+python scripts/docencia.py validate-bank CONJUNTO/banco.gift --legacy-html
+python scripts/docencia.py check-moodle CONJUNTO/demo_manifest.json --legacy-base CONJUNTO --model v01
+```
+
+Ambas operaciones son de lectura. El segundo comando devuelve `unverified` y código 1 si todo concuerda pero falta evidencia. Examinar `legacy.required`, `legacy.sha256`, la categoría y las posiciones. Un error de lectura o una discrepancia también devuelve código 1. Consultar el estado y el mensaje. La opción de HTML heredado se limita a este diagnóstico y al lector histórico. La validación ordinaria sigue siendo estricta.
+
+- Para cada conjunto elegir la raíz desde la que se resuelven a la vez el banco, el GIFT y los PDF. Debe contener también el manifiesto. No buscar coincidencias por nombre en otros conjuntos. Si hay duda, pedir confirmación de la base. No se admiten rutas externas, enlaces ni recorridos ascendentes.
+- Usar `version_slug` como modelo, también en el CSV. Comprobar todas las categorías del GIFT compartido. Cada una reinicia la numeración. En verdadero/falso comparar por etiqueta y mantener el orden observado, incluso B antes de A. Contrastar las opciones **y su orden** en la vista previa de Moodle y en el papel. Los títulos por sí solos no identifican una categoría.
+- Comparar con las copias distribuidas, el GIFT realmente importado y el banco de la fecha de emisión. Revisar textos, índices, signos, pesos, tolerancias, correspondencia de idiomas y modelos. El programa comprueba las referencias, la cabecera PDF y los bytes mediante huellas. No interpreta visualmente los PDF ni consulta Moodle. Si solo queda un banco editable sin corroboración, detenerse. Si faltan archivos, recuperar copias acreditadas en un conjunto separado, manteniendo las rutas relativas.
+- Registrar en un JSON privado externo al conjunto las huellas SHA-256 de las copias contrastadas y una declaración concreta de procedencia. No copiar las huellas actuales del diagnóstico como si probasen el origen. Conservar la evidencia independiente. El programa comprueba coincidencias, no puede autenticar la declaración del docente.
+
+Ejemplo abreviado de `evidencia.json`. Sustituir cada valor de muestra por los 64 caracteres hexadecimales correspondientes. Incluir **todos** los archivos referenciados, una vez por ruta, aunque se comparta un GIFT. Añadir los PDF de otros idiomas por modelo en `extra_pdfs` y en `sha256`. Omitir `extra_pdfs` si no procede. El idioma es el del modelo de referencia.
+
+```json
+{
+  "language": "es",
+  "attestation": "Se cotejaron los modelos entregados y la importación con el archivo de la convocatoria y su banco de origen.",
+  "sha256": {
+    "demo_manifest.json": "<huella>",
+    "banco.gift": "<huella>",
+    "ofuscado.gift": "<huella>",
+    "v01.pdf": "<huella>",
+    "v01-en.pdf": "<huella>"
+  },
+  "extra_pdfs": {"v01": ["v01-en.pdf"]}
+}
+```
+
+### Contraste y comentarios
+
+```sh
+python scripts/docencia.py check-moodle CONJUNTO/demo_manifest.json --legacy-base CONJUNTO --legacy-evidence evidencia.json --model v01 --order "Pregunta 01" "Pregunta 02"
+python scripts/docencia.py build-feedback CONJUNTO/demo_manifest.json --legacy-base CONJUNTO --legacy-evidence evidencia.json --input resultados.csv --config perfil.json --output SALIDA_PRIVADA
+```
+
+El primer ejemplo supone dos posiciones. Sustituirlas por **todo** el orden observado en el cuestionario, respetando ceros iniciales. Sin `--order`, `order_checked` queda desactivado. Repetir por modelo. `moodle_verified` siempre es falso. Ninguna comprobación local acredita la configuración remota.
+
+El segundo comando escribe en una carpeta nueva de corrección fuera del conjunto, dentro de evaluaciones si hay curso configurado. No usarlo para una consulta exclusivamente de lectura. El perfil habitual debe identificar las columnas reales, máximos y modelos. Añadir `--detailed` solo si se solicitaron comentarios por opción y hay columnas `answer_columns` con las letras seleccionadas. No se deducen conceptos de un nombre de taller. Sin metadatos pedagógicos los comentarios generales son limitados. Revisar el informe privado y el CSV antes de cualquier importación manual. Una incidencia puede producir un informe de bloqueo sin CSV.
+
+### Archived quizzes in English
+
+Use the same commands with the actual base directory, model slug and observed titles. The first two commands are read-only. An unverified audit cannot authorise feedback. Independently compare the issued PDFs, imported GIFT, historical bank and manifest. Record their hashes, language and provenance in a separate evidence file. Include additional PDFs by model. Hashes of current editable files alone do not prove what students received. Review every category and option order in Moodle. Feedback writes separate private files and never changes grades or uploads results.

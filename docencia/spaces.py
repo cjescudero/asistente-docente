@@ -50,12 +50,21 @@ def validate_config(root, data, *, preview_index=None):
     required = set(p.DEFAULT_SPACES)
     if not isinstance(spaces, dict) or not required <= spaces.keys() <= required | {"notes"}:
         raise ValueError(diagnostic("spaces requiere sources, generated y submissions; notes es opcional."))
+    from .portable import compatible_roles, layout
+    if "layout" in result and result["layout"] not in ("custom", "numbered"):
+        raise ValueError("Invalid layout / Esquema no válido")
+    if result.get("layout") == "numbered" and not compatible_roles(
+            spaces, result.get("naming", {}).get("language")):
+        raise ValueError("Numbered layout requires standard roots / Usa las raíces del esquema numerado")
+    organization = [layout(lang)[1] for lang in ("es", "en")]
     roots = []
     for role, values in spaces.items():
         paths = p._paths(values, role)
         if not paths:
             raise ValueError(diagnostic("Elegir al menos una carpeta para el espacio {role}.", role=role))
         for relative in paths:
+            if role in ("sources", "generated") and any(under(relative, d) for d in organization):
+                raise ValueError("Private course administration / Organización del curso reservada")
             if reserved(relative) or key(relative.split("/")[0]) in {"agents.md", "leeme.md", key(p.CONFIG_NAME)}:
                 raise ValueError(diagnostic("Espacio reservado: {relative}", relative=relative))
             if any(under(relative, other) or under(other, relative) for other in roots):
@@ -322,6 +331,30 @@ def resolve_space(root, role, destination=None, *, config=None):
     return p._safe_path(root, destination)
 
 
+def _layout_rule(config, *, en):
+    mode = config.get("layout")
+    if mode == "numbered":
+        from .portable import layout
+        area = layout(config["naming"]["language"])[1]
+        rule = (f"Complete numbered layout (numbered). Check 01–07, including empty subfolders. "
+                f"Keep course administration in `{area}/`." if en else
+                f"Árbol numerado completo (numbered). Comprobar 01–07 y sus subcarpetas vacías. "
+                f"Guardar la organización del curso en `{area}/`.")
+    elif mode == "custom":
+        rule = ("Custom layout (custom). Keep the agreed paths. Check only assigned folders." if en else
+                "Estructura personalizada (custom). Respetar las rutas acordadas. Comprobar solo las asignadas.")
+    else:
+        rule = ("Layout unspecified. Preserve existing paths and ask before adopting the numbered tree." if en else
+                "Modalidad sin registrar. Conservar las rutas y consultar antes de adoptar el árbol numerado.")
+    return rule + (" Preview missing folders before repair. Preserve originals and source selection. "
+                   "Keep course administration, assessments, submissions and private reports out of the "
+                   "teaching catalogue, course map and student views, even through links. Check storage permissions separately."
+                   if en else
+                   " Previsualizar las carpetas faltantes antes de reparar. Conservar originales y selección de fuentes. "
+                   "Excluir organización del curso, evaluaciones, entregas e informes privados del catálogo docente, "
+                   "el mapa y las vistas del alumnado, incluso por enlaces. Comprobar aparte los permisos de almacenamiento.")
+
+
 def instructions(config):
     if p.configured_language(config, "conversation") == "en":
         return _english_instructions(config)
@@ -338,6 +371,7 @@ def instructions(config):
                       "Mantener estas notas fuera del catálogo docente, el mapa y las vistas del alumnado. "
                       "Incorporar una nota concreta como referencia solo por encargo expreso, acordando "
                       "su destino y audiencia. La carpeta conserva sus permisos de almacenamiento."])
+    lines.extend(["", _layout_rule(config, en=False)])
     if config.get("languages"):
         lines.append(f"\nIdioma predeterminado de los materiales: {p.configured_language(config)}. "
                      "Respetar las excepciones para cada encargo y citar los títulos y localizadores originales.")
@@ -369,6 +403,7 @@ def _english_instructions(config):
     lines = [p.START_MARKER, marker, "## Teaching project", ""]
     for role, paths in config["spaces"].items():
         lines.append(f"- {labels[role]}: " + ", ".join(f"`{path}/`" for path in paths) + ".")
+    lines.extend(["", _layout_rule(config, en=True), ""])
     if "notes" in config["spaces"]:
         lines.append("Keep the teacher's notes outside the catalogue, course map and student views. "
                      "Consolidate a specific note only on request after agreeing its audience and destination. "
@@ -428,7 +463,7 @@ def _pending(root, reason, **detail):
 
 
 def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, language=None,
-               output_language=None, portable=False, wiki_mode=None, layout_language=None):
+               output_language=None, portable=False, wiki_mode=None, layout_language=None, layout_mode=None):
     root = p._root(root)
     control = p.project_config_path(root)
     previous = p.load_project(root) if control or p._implicit_v4(root) else None
@@ -476,6 +511,16 @@ def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, lang
         if relative not in assigned_notes:
             assigned_notes.append(relative)
         config["spaces"]["notes"] = assigned_notes
+    if layout_mode is not None:
+        if layout_mode == "numbered" and not config.get("naming"):
+            raise ValueError("Use --portable for numbered layout / Usa --portable para el esquema numerado")
+        config["layout"] = layout_mode
+    if previous is None and config.get("naming"):
+        from .portable import compatible_roles, layout
+        lang = config["naming"]["language"]
+        config.setdefault("layout", "numbered" if compatible_roles(config["spaces"], lang) else "custom")
+        if config["layout"] == "numbered":
+            config["spaces"].setdefault("notes", [layout(lang)[4]])
     if previous is None and root.is_dir() and spaces is None:
         allowed = {i for values in config["spaces"].values() for i in values}
         allowed.update({"AGENTS.md", "LEEME.md", "README.md", *p.IGNORED_FILENAMES})
@@ -513,16 +558,15 @@ def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, lang
     dirs = list(p.project_directories(config))
     prepare_portal = False
     if config.get("naming"):
-        from .portable import empty_course, layout, standard_roles
+        from .portable import empty_course, layout
         portable_paths = layout(config["naming"]["language"])
         preferred_management = portable_paths[-1]
         assessments = portable_paths[3]
-        if previous is None and config["spaces"] == standard_roles(portable_paths) and empty_course(root):
-            # Validate the entire numbered tree before writing any file. Management is added below.
-            dirs = portable_paths[:-1]
+        if config.get("layout") == "numbered":
             # Existing courses opt in separately. Never scan pre-existing submissions during setup.
-            prepare_portal = proposal is None
-        elif portable and spaces is not None and assessments in config["spaces"]["submissions"]:
+            prepare_portal = previous is None and proposal is None and empty_course(root)
+        elif (previous is None and layout_mode is None and portable and spaces is not None
+              and assessments in config["spaces"]["submissions"]):
             dirs.extend(path for path in portable_paths if path.startswith(assessments + "/"))
     management = p.management_dir(root, preferred=preferred_management)
     config_path = f"{management}/{p.CONFIG_NAME}"
@@ -558,6 +602,8 @@ def initialize(root, *, spaces, notes, include, exclude, dry_run, adopt_v3, lang
                 p.ensure_management_dir(root, preferred=management)
                 continue
             p._safe_path(root, d).mkdir(parents=True, exist_ok=True)
+        if any(not p._safe_path(root, d).is_dir() for d in dirs):
+            raise ValueError("Incomplete layout / Estructura incompleta")
         if not agents.exists():
             heading = "# Teaching project instructions" if english else "# Instrucciones del proyecto docente"
             p._write_new(agents, heading + "\n\n" + block + "\n")
