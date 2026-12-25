@@ -1,5 +1,11 @@
 # Historial
 
+## 0.37.1
+
+- Las instrucciones de curso dan preferencia en Codex a la copia instalada y habilitada de Asistente docente. Cada habilidad usa los scripts y referencias de su propia versión. Se respeta la selección del anfitrión y la petición expresa de probar otra copia.
+- Al adaptar un curso, se conserva la regla manual conocida y se pide aclaración ante preferencias en conflicto. Los cambios en instrucciones existentes requieren revisión y aprobación.
+- Course instructions prefer the installed and enabled plugin in Codex and keep each skill with its own scripts and references. They respect host selection and explicit requests to test another copy. Existing instructions remain subject to review and approval, with checks for duplicate or conflicting preferences.
+
 ## 0.37.0
 
 - La inicialización distingue el árbol numerado completo de una organización personalizada. Permite previsualizar y completar carpetas sin mover originales. La ayuda y las instrucciones del curso detallan los espacios privados.

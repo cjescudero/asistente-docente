@@ -8,6 +8,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import re
 import stat
 import subprocess
 import sys
@@ -51,6 +52,29 @@ MATERIAL_TYPES = frozenset({"material", "actividad", "banco", "cuestionario", "a
                             "diapositivas", "infografia"})
 MATERIAL_STATUSES = frozenset({"borrador", "revisado", "listo-para-entregar"})
 CORPUS_MATERIAL_STATUSES = frozenset({"revisado", "listo-para-entregar"})
+PLUGIN_PREFERENCE = {
+    "es": ("En Codex, dar preferencia a la versión instalada y habilitada de `asistente-docente`. "
+           "Si hay habilidades homónimas, usar la de la copia activa con sus propios scripts y referencias."),
+    "en": ("In Codex, prefer the installed and enabled version of `asistente-docente`. "
+           "When skills share a name, use the active copy’s skill with its own scripts and references."),
+}
+PLUGIN_OVERRIDE = {
+    "es": ("Respetar la selección del anfitrión. Si el docente pide expresamente probar otra copia y el anfitrión lo permite, "
+           "usar esa copia para la prueba sin mezclar versiones."),
+    "en": ("Respect the host’s selection. If the teacher explicitly requests a test of another copy and the host allows it, "
+           "use that copy for the test without mixing versions."),
+}
+_MANUAL_PREFERENCE = (
+    "En este curso, dar preferencia a la versión de `asistente-docente` instalada y habilitada en Codex. "
+    "Si una habilidad también está disponible en una copia de desarrollo, usar la del plugin activo "
+    "con sus propios scripts y referencias."
+)
+
+
+def plugin_rule(language):
+    return PLUGIN_PREFERENCE[language] + " " + PLUGIN_OVERRIDE[language]
+
+
 AGENTS_BLOCK_V3 = """<!-- asistente-docente:proyecto:inicio -->
 ## Proyecto docente
 
@@ -124,7 +148,8 @@ AGENTS_BLOCK_V3 = """<!-- asistente-docente:proyecto:inicio -->
   Si falta una entrada, explicar cuál y no dar por completada la fase anterior.
   Ofrecer también apuntes y diapositivas visuales individuales o infografías.
   No repetir fases ya acreditadas salvo petición de revisión o actualización.
-<!-- asistente-docente:proyecto:fin -->"""
+
+""" + plugin_rule("es") + "\n\n" + END_MARKER
 LEEME_CONTENT_V3 = """# Mi proyecto docente
 
 Trabaja con el agente en esta carpeta. Las instrucciones están en `AGENTS.md` y
@@ -587,10 +612,51 @@ def source_allowed(root, config: dict, file) -> bool:
         return False
 
 
+def _preference_proposal(manual, block, language):
+    """Deduplicate known external rules. Refer uncertain instructions to the teacher."""
+    def normalize(text):
+        return " ".join(text.translate(str.maketrans("", "", "`*")).casefold().split())
+
+    outside = normalize(manual)
+    remaining = []
+    for part, variants in ((PLUGIN_PREFERENCE, (*PLUGIN_PREFERENCE.values(), _MANUAL_PREFERENCE)),
+                           (PLUGIN_OVERRIDE, PLUGIN_OVERRIDE.values())):
+        for rule in variants:
+            if normalize(rule) in outside:
+                outside = outside.replace(normalize(rule), "", 1)
+                break
+        else:
+            remaining.append(part[language])
+    if len(remaining) < 2:
+        replacement = " ".join(remaining) + "\n\n" if remaining else ""
+        block = block.replace(plugin_rule(language) + "\n\n", replacement, 1)
+    # A local rule can conflict even when the managed block is up to date.
+    for sentence in re.split(r"[.!?;]", outside):
+        if (re.search(r"copia de desarrollo|development copy", sentence)
+                or (re.search(r"asistente-docente|plugin|habilidad|skill|codex", sentence)
+                    and re.search(r"copia|copy|versi[oó]n|instalad[ao]|installed|repositorio|repository", sentence)
+                    and re.search(r"prefer|priori|us[ae]|utiliz|choos|select|elegir|ignora|avoid", sentence))):
+            return block, True
+    return block, False
+
+
 def _proposal(content: str, block: str = AGENTS_BLOCK_V3, *, language="es") -> dict | None:
-    if block in content and content.count(START_MARKER) == content.count(END_MARKER) == 1:
-        return None
     starts, ends = content.count(START_MARKER), content.count(END_MARKER)
+    if not starts and not ends:
+        manual = content
+    elif starts == ends == 1 and content.index(START_MARKER) < content.index(END_MARKER):
+        manual = content.partition(START_MARKER)[0] + "\n" + content.partition(END_MARKER)[2]
+    else:
+        manual = ""
+    if plugin_rule(language) in block:
+        block, conflict = _preference_proposal(manual, block, language)
+        if conflict:
+            return {"path": "AGENTS.md", "block": block, "proposed_content": None,
+                    "reason": ("Confirm which plugin copy to use with the teacher before editing AGENTS.md."
+                               if language == "en" else
+                               "Confirmar con el docente qué copia del plugin usar antes de editar AGENTS.md.")}
+    if block in content and starts == ends == 1:
+        return None
     if starts == ends == 1 and content.index(START_MARKER) < content.index(END_MARKER):
         start = content.index(START_MARKER)
         end = content.index(END_MARKER) + len(END_MARKER)
@@ -602,7 +668,7 @@ def _proposal(content: str, block: str = AGENTS_BLOCK_V3, *, language="es") -> d
                                               "Marcadores incompletos o duplicados: resolver el conflicto con el docente."),
                 "proposed_content": None, "block": block}
     else:
-        proposed = content.rstrip() + "\n\n" + block + "\n"
+        proposed = content + ("\n" if content.endswith("\n") else "\n\n") + block + "\n"
         reason = ("Add the project block, preserve existing instructions and discuss conflicts." if language == "en" else
                   "Incorporar el bloque del proyecto respetando el contenido existente; consultar conflictos.")
     return {"path": "AGENTS.md", "reason": reason, "proposed_content": proposed,

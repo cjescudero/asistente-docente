@@ -371,7 +371,7 @@ def instructions(config):
                       "Mantener estas notas fuera del catálogo docente, el mapa y las vistas del alumnado. "
                       "Incorporar una nota concreta como referencia solo por encargo expreso, acordando "
                       "su destino y audiencia. La carpeta conserva sus permisos de almacenamiento."])
-    lines.extend(["", _layout_rule(config, en=False)])
+    lines.extend(["", p.plugin_rule("es"), "", _layout_rule(config, en=False)])
     if config.get("languages"):
         lines.append(f"\nIdioma predeterminado de los materiales: {p.configured_language(config)}. "
                      "Respetar las excepciones para cada encargo y citar los títulos y localizadores originales.")
@@ -403,7 +403,7 @@ def _english_instructions(config):
     lines = [p.START_MARKER, marker, "## Teaching project", ""]
     for role, paths in config["spaces"].items():
         lines.append(f"- {labels[role]}: " + ", ".join(f"`{path}/`" for path in paths) + ".")
-    lines.extend(["", _layout_rule(config, en=True), ""])
+    lines.extend(["", p.plugin_rule("en"), "", _layout_rule(config, en=True), ""])
     if "notes" in config["spaces"]:
         lines.append("Keep the teacher's notes outside the catalogue, course map and student views. "
                      "Consolidate a specific note only on request after agreeing its audience and destination. "
